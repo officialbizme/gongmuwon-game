@@ -1,0 +1,1316 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>PERSONNEL, PLEASE — 인사행정과</title>
+<meta name="claude:search" content="공무원 인사행정 기출을 서류 대조와 도장 찍기로 외우는 게임. 서류를 검토대로 끌어놓고 승인 또는 반려 도장을 찍는다. Papers, Please 스타일. 근무일, 급여, 매점, 징계, 해임 게임오버와 이어하기를 지원한다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111a17;--panel:#202d28;--paper:#e9e2cf;--ink:#222720;--gold:#d8b66b;--line:#46564c;--ok:#2f7d3f;--no:#b94b42;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html,body{margin:0;background:radial-gradient(ellipse at top,#293a31,#101714 65%);color:#e9eee8;font-family:'Gowun Dodum','Malgun Gothic','Apple SD Gothic Neo',sans-serif;min-height:100%}
+.shell{max-width:1100px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #627268;padding-bottom:12px}
+.brand{font-family:'Press Start 2P',monospace;font-size:15px;color:var(--gold);line-height:1.7}.sub{font-size:11px;color:#b5c0b5;letter-spacing:2px}
+.badge{border:1px solid #65786a;padding:6px 10px;color:#c8d1c7;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stat{background:#1c2923;border:1px solid var(--line);padding:9px 12px}.stat small{display:block;color:#a7b2a7;font-size:12px}.stat b{font-size:19px;color:#f1d99b}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:14px}
+#desk{position:relative;height:580px;background:#39473d;border:8px solid #26332c;box-shadow:inset 0 0 0 2px #64735f;overflow:hidden}
+#in,#tb{position:absolute;left:10px;right:10px;border:2px dashed #e9e2cf44;font-size:12px;padding:3px 8px;color:#b9c4b6}
+#in{top:10px;height:34%}#tb{bottom:10px;height:58%}
+#bar{display:flex;gap:12px;justify-content:center;padding:12px}
+.st{padding:12px 26px;font-weight:700;font-size:17px;cursor:grab;border:3px solid;background:transparent;touch-action:none;font-family:inherit}
+.st.ok{color:#e7cf92;border-color:#c1a86e;transform:rotate(-2deg)}.st.no{color:#eaa19b;border-color:#c66c64;transform:rotate(2deg)}
+.paper{position:fixed;z-index:5;width:min(84vw,380px);background:var(--paper);color:var(--ink);padding:14px 16px;box-shadow:4px 5px 0 #18211c;cursor:grab;touch-action:none;font-size:15px;line-height:1.55}
+.paper:before{content:'인사행정과 / 내부결재';display:block;font-size:11px;letter-spacing:2px;border-bottom:1px solid #9b978a;padding-bottom:6px;margin-bottom:8px;color:#6d6b60}
+.paper h3{margin:0 0 4px;font-size:17px}.paper p{margin:8px 0 2px;font-weight:700;font-size:16px}
+.gh{position:fixed;opacity:.9;pointer-events:none}
+.mk{position:absolute;font-size:26px;font-weight:900;border:4px double;padding:2px 10px;transform:translate(-50%,-50%) rotate(-12deg);animation:st .45s ease-out;pointer-events:none}
+.mk.ok{color:var(--ok)}.mk.no{color:var(--no)}
+@keyframes st{from{transform:translate(-50%,-50%) scale(3) rotate(-12deg);opacity:0}60%{transform:translate(-50%,-50%) scale(.85) rotate(-12deg);opacity:1}to{transform:translate(-50%,-50%) scale(1) rotate(-12deg)}}
+.shake{animation:sh .2s .35s 2}@keyframes sh{50%{margin-top:3px}}
+.side{display:flex;flex-direction:column;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);padding:13px}
+.panel h3{margin:0 0 8px;color:var(--gold);font-size:14px}.directive{font-size:13px;line-height:1.7;color:#e1e6dc;margin:0;padding-left:0;list-style:none}
+ul.directive li:before{content:'· '}.progress{height:7px;background:#111a16;margin-top:8px}.progress i{display:block;height:100%;background:#d3b56d;width:0;transition:width .3s}
+.log{font-size:12px;line-height:1.7;color:#c9d2c8;max-height:150px;overflow:auto}.log div{border-bottom:1px solid #39483e;padding:3px 0}
+#fb,#rb,#ov{position:fixed;left:50%;transform:translateX(-50%);width:min(92vw,400px);background:var(--paper);color:var(--ink);padding:14px 16px;box-shadow:0 8px 24px #000b;font-size:14px;line-height:1.6;z-index:20;border-left:4px solid var(--gold)}
+#fb{bottom:16px;display:none}#rb{display:none}#ov{top:20%;display:none;z-index:30}#ov h2{margin:0 0 6px;font-family:'Press Start 2P',monospace;font-size:14px;line-height:1.8}
+.b{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;background:var(--gold);color:#1c241e;font-weight:700;cursor:pointer}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#desk{height:520px}.brand{font-size:11px}}
+.fly{transition:left .8s,top .8s,opacity .6s}
+.npc{position:absolute;top:8px;width:70px;text-align:center;transition:left .9s;z-index:6;pointer-events:none}.av{font-size:44px;line-height:1}
+.sp{position:absolute;left:0;top:50px;width:max-content;max-width:165px;background:#f4ecd8;color:#222;font-size:11px;line-height:1.4;padding:4px 7px;border-radius:6px;text-align:left}
+#bk{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,560px);max-height:86vh;display:none;z-index:40;background:#f2ead3;color:#2b2518;border-left:16px solid #6b4a2f;box-shadow:0 10px 40px #000c;padding:16px 18px;overflow:auto;font-size:15px;line-height:1.75}
+#bk h2{margin:0 0 8px;font-size:18px;border-bottom:2px solid #6b4a2f}#bk li{margin-bottom:6px}#bk .nav{margin-top:10px;text-align:center}#bk .tip{background:#e3d7b3;padding:6px 10px;border-radius:6px}
+#in{display:none}#bth{position:absolute;left:10px;top:10px;width:176px;z-index:4}
+#wn{height:86px;background:linear-gradient(#7fa6b8,#d3e5ec);border:4px solid #26332c;border-bottom:0;overflow:hidden;position:relative}
+#wn .av{position:absolute;bottom:0;font-size:62px;line-height:1;transition:left .9s}
+.ctr{height:20px;background:#4a3a28;border:4px solid #26332c;color:#d9c9a3;font-size:11px;text-align:center;line-height:20px}
+#sp{position:absolute;left:196px;top:12px;max-width:calc(100% - 210px);background:#f4ecd8;color:#222;font-size:12px;line-height:1.45;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .3s;z-index:4}
+.hb{padding:10px 12px;border:2px solid #6a7b6d;color:#cfd8cf;cursor:pointer;font-size:13px;align-self:center}
+/* 규정집 */
+.rbx{margin:0 0 4px;font-size:13px;color:#e1e6dc}.mob{display:none}
+#book{position:fixed;z-index:45;top:0;right:0;bottom:0;width:min(100vw,470px);display:flex;flex-direction:column;background:#f4edd9;color:#2a2519;box-shadow:-10px 0 34px #000a;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#book[hidden]{display:none}
+#book button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#book button:focus-visible,#book input:focus-visible{outline:3px solid #2f6f8f;outline-offset:1px}
+#book header{display:flex;gap:10px;align-items:center;background:#5b3f29;color:#f6ead0;padding:8px 10px 8px 16px}
+#book header b{white-space:nowrap}#book input{flex:1;min-width:0;font:inherit;font-size:16px;line-height:1.3;padding:7px 10px;border:0;background:#fffaf0;color:#2a2519;border-radius:3px}
+#book header button{width:44px;height:44px;font-size:18px}
+#book nav{display:flex;overflow-x:auto;background:#e2d5b4;scrollbar-width:thin;flex:none}
+#book nav button{flex:1 0 auto;min-height:42px;padding:0 9px;font-size:14px;color:#5c4d33}
+#book nav .on{background:#f4edd9;color:#2a2519;font-weight:700;box-shadow:inset 0 3px #b94b42}
+#book .pg{flex:1;overflow:auto;padding:16px 20px 28px;outline:0;overscroll-behavior:contain}
+#book .cr{margin:0;font-size:14px;color:#75623f}
+#book h2{margin:0 0 8px;font-size:24px;line-height:1.35;text-wrap:balance}
+#book .ez{margin:0 0 16px;font-size:18px;line-height:1.6;font-weight:700;color:#1f5f35}
+#book .st0,#book .tr0,#book .me{padding:12px 14px;margin:14px 0}
+#book .st0>b:first-child,#book .tr0>b:first-child,#book .me>b:first-child{display:block;font-size:14px;margin-bottom:2px}
+#book .st0{background:#fffaf0}#book .st0>b:first-child{color:#75623f}
+#book .tr0{border:2px solid #b94b42}#book .tr0>b:first-child{color:#a33a32}
+#book .me{background:#f7dd7d}
+#book .bd p{margin:12px 0}#book ul,#book ol{margin:10px 0;padding-left:22px}#book li{margin:6px 0}
+#book table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;line-height:1.6}
+#book th,#book td{border:1px solid #c5b48a;padding:7px 9px;text-align:left;vertical-align:top}
+#book th{background:#eadfc2;font-weight:700}#book tr>th:first-child{min-width:74px}
+#book small{display:block;font-size:13px;line-height:1.5;color:#6a5a3c;font-weight:400}
+#book .g{color:#1f6a35;font-weight:700}#book .r{color:#a33a32;font-weight:700}#book .g small,#book .r small{color:inherit}
+#book .tree{text-align:center;margin:14px 0}#book .tn{display:inline-block;background:#3d4a41;color:#fff;padding:5px 18px;font-weight:700}
+#book .tn.g{background:#1f6a35;color:#fff}#book .tn.r{background:#a33a32;color:#fff}
+#book .t2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#book .t2>div{background:#fffaf0;padding:10px 6px}#book .t2 p{margin:6px 0;font-size:14px;line-height:1.5}
+#book .t2 span{display:inline-block;border:2px solid #75623f;padding:3px 9px;margin:3px;font-weight:700}
+#book .sum{display:flex;gap:6px;align-items:center;text-align:center;font-size:14px;line-height:1.5}#book .sum div{flex:1;background:#fffaf0;padding:10px 4px}#book .sum div b{display:block;font-size:16px}#book .sum i,#book .flow i{font-style:normal;font-weight:700;font-size:18px}
+#book .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#book .chips span{background:#3d4a41;color:#fff;padding:3px 11px;font-size:15px}
+#book .flow{display:flex;gap:8px;align-items:center;margin:12px 0}#book .flow span{flex:1;background:#fffaf0;padding:9px 6px;text-align:center;font-size:15px;line-height:1.5}
+#book .stair{margin:12px 0}#book .stair div{margin:0 0 5px calc(var(--n)*12px);padding:7px 11px;background:color-mix(in srgb,#e79b8d calc(var(--n)*15% + 8%),#fffaf0);line-height:1.6;font-size:15px}#book .stair div>b:first-child{display:inline-block;min-width:40px;font-size:17px;color:#7d241d}
+#book .nest,#book .nest div{border:2px solid #75623f;padding:9px 12px}#book .nest{background:#e8dcba;margin:12px 0}#book .nest div{margin-top:7px;background:#f4edd9}#book .nest div div{background:#fffaf0}#book .nest b{color:#1f6a35;margin-right:4px}
+#book .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}#book .bars p{display:flex;align-items:flex-end;gap:3px;height:84px;margin:0 0 4px;border-bottom:2px solid #75623f}#book .bars i{flex:1;background:#b7792b}#book .cap{font-size:13px;color:#6a5a3c;margin-top:4px!important}
+#book .line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}#book .line div{background:#fffaf0;border-top:5px solid #1f6a35;padding:8px;font-size:14px;line-height:1.5}#book .line b{display:block;font-size:20px}
+#book dl{margin:18px 0 0;border-top:2px solid #c5b48a;padding-top:10px;font-size:15px}#book dl div{display:flex;gap:10px;margin:5px 0}#book dt{font-weight:700;flex:0 0 96px}#book dt.h{color:#75623f;font-size:14px}#book dd{margin:0}
+#book .nt{font-size:14px;color:#5c4d33}
+#book footer{display:flex;justify-content:space-between;align-items:center;background:#e2d5b4;padding:4px 10px;flex:none}#book footer button{min-height:44px;padding:0 14px;font-weight:700}#book footer button:disabled{opacity:.35;cursor:default}
+#book .hit{display:block;width:100%;text-align:left;background:#fffaf0;padding:10px 12px;margin:8px 0}#book mark{background:#f7dd7d;color:inherit}
+.lk{font:inherit;font-size:13px;background:none;border:0;padding:4px 0;color:#1f5f8a;text-decoration:underline;cursor:pointer}
+@media(max-width:800px){.mob{display:block}#bar{flex-wrap:wrap}}
+/* 서류 묶음 */
+#desk.cm #tb{top:118px;height:auto;bottom:8px}
+.doc{position:absolute;background:#f1e9d4;color:#222720;box-shadow:3px 4px 0 #18211c;padding:0 0 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:15px;line-height:1.45;word-break:keep-all;transition:left .5s,top .5s,opacity .4s}
+.doc.rdy{transition:none}.doc h4{margin:0 0 6px;padding:9px 12px;font-size:16px;background:#5b3f29;color:#f6ead0}
+.doc.kb{background:#e6efe2}.doc.kb h4{background:#2f5d46}.doc.kc{background:#e3eaf0}.doc.kc h4{background:#34506a}
+.rw{margin:3px 7px;padding:5px 7px;border:3px solid transparent;border-radius:16px;cursor:pointer}
+.rw span{display:block;font-size:13px;color:#59604f}.rw b{display:block}.rw:hover{background:#0000000d}.rw:focus-visible{outline:2px solid #2f6f8f}
+.rw.sel{border-color:#c8352a}.rw.ans{background:#f7dd7d}
+.doc .mk{background:#f1e9d4cc;white-space:nowrap;z-index:3}
+#fb .og{background:#fffaf0;padding:9px 11px;margin:10px 0 2px;word-break:keep-all}#fb .og small{display:block;font-size:13px;color:#6a5a3c}#fb .og b{display:block;margin-top:3px}#fb .og .y{color:#1f6a35}#fb .og .n{color:#a33a32}
+#fb.cs{font-size:15px;max-height:70vh;overflow:auto;word-break:keep-all;box-sizing:border-box}
+@media(min-width:1100px){#fb.cs{left:auto;right:calc(50vw - 550px);transform:none;bottom:auto;top:168px;width:380px}}
+@media(max-width:800px){#desk.cm{height:520px}}
+#fb.tip{pointer-events:none}
+#desk.cm #tb{display:flex;align-items:flex-end;justify-content:center;text-align:center;word-break:keep-all}
+/* 퇴장 걸음 */
+.doc{transition:left .5s,top .5s,opacity .45s,transform .5s;transform-origin:0 0}
+#wn .av.walk{transition:left 1.2s linear;animation:bob .3s ease-in-out infinite alternate}#wn .av.sad{filter:saturate(.55) brightness(.85)}
+@keyframes bob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-5px) rotate(4deg)}}
+#fb .og i{display:block;font-style:normal;color:#59604f;font-size:14px}
+@media(prefers-reduced-motion:reduce){#wn .av.walk{animation:none}}
+/* 원문 보기 */
+#ogb{font-family:inherit;background:transparent}#ogb[aria-pressed=true]{border-color:#d8b66b;color:#f1d99b}
+#org{border-color:#d8b66b;word-break:keep-all}#org p{margin:0 0 10px;font-size:15px;line-height:1.65}#org small{display:block;font-size:13px;color:#a7b2a7}#org .qo{background:#f4ecd8;color:#222720;padding:9px 11px;font-size:16px}#org .qo small{color:#6a5a3c}#org .qn{font-size:13px;color:#c9d2c8}#org .b{margin-top:0}
+@media(max-width:800px){#bar{gap:9px;padding:10px 0}#bar .hb{padding:9px 8px;font-size:12px}#org{margin-bottom:12px}}
+/* 매점과 책상 */
+.stat{position:relative}.shp{position:absolute;right:8px;top:8px;font:inherit;font-size:13px;padding:6px 9px;background:#d8b66b;color:#1c241e;font-weight:700;border:0;cursor:pointer}
+#ov{max-height:min(78vh,660px);overflow:auto;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;overscroll-behavior:contain}
+#ov h4{margin:14px 0 6px;font-size:15px}#ov h4 small{font-weight:400;color:#6a5a3c}
+.it{display:flex;gap:10px;align-items:center;width:100%;font:inherit;text-align:left;color:inherit;background:#fffaf0;border:0;padding:8px 10px;margin:0 0 5px;cursor:pointer;word-break:keep-all}.it span{font-size:25px;line-height:1}.it b{flex:1;font-size:15px;line-height:1.4}.it small{display:block;font-weight:400;font-size:13px;color:#59604f}.it i{font-style:normal;font-weight:700;white-space:nowrap}
+.it:not(:disabled):hover{background:#f7e7b0}.it:disabled{cursor:default;opacity:.55}.it:focus-visible,.shp:focus-visible{outline:3px solid #2f6f8f}
+@media(max-width:800px){.stat:nth-child(2) b{font-size:16px}.shp{font-size:12px;padding:5px 7px;right:6px;top:6px}#ov{max-height:84vh}}
+/* ── 색 테마: 변수만 바꾸면 화면 전체가 바뀐다 ── */
+:root{--t1:#293a31;--t2:#101714;--tp:#202d28;--tl:#46564c;--ti:#e9eee8;--ts:#b5c0b5;--ta:#d8b66b;--td:#39473d;--tdb:#26332c;--tdl:#64735f;--tb:#d8b66b;--tbi:#1c241e;--tok:#e7cf92;--tno:#eaa19b;--tdk:#c3cdc0}
+[data-theme=pink]{--t1:#ffe9f0;--t2:#f7bfd0;--tp:#fff5f8;--tl:#eba9bf;--ti:#4a2433;--ts:#7d4560;--ta:#ab1f55;--td:#f3b3c8;--tdb:#c96b8c;--tdl:#fbdde7;--tb:#b92c63;--tbi:#fff;--tok:#1c6333;--tno:#a8201c;--tdk:#5c2539}
+[data-theme=sky]{--t1:#e8f5ff;--t2:#b0d9f4;--tp:#f5fbff;--tl:#93c3e3;--ti:#17364a;--ts:#31566d;--ta:#0c568a;--td:#a9d3ee;--tdb:#4f93bf;--tdl:#dcf0fc;--tb:#12639a;--tbi:#fff;--tok:#1c6333;--tno:#a8201c;--tdk:#173f59}
+[data-theme=lav]{--t1:#f3edff;--t2:#cdbff0;--tp:#fbf9ff;--tl:#b5a3e0;--ti:#302352;--ts:#503f7c;--ta:#5536aa;--td:#c8b9ee;--tdb:#7b62bd;--tdl:#e9e2fb;--tb:#5b3db0;--tbi:#fff;--tok:#15522a;--tno:#971712;--tdk:#35235f}
+[data-theme=lemon]{--t1:#fffae6;--t2:#f3dd96;--tp:#fffdf3;--tl:#d9bd62;--ti:#40330f;--ts:#6d5a24;--ta:#735200;--td:#ecd68d;--tdb:#a9862b;--tdl:#fbf0cb;--tb:#7d5a00;--tbi:#fff;--tok:#1c6333;--tno:#a8201c;--tdk:#4a390c}
+[data-theme=navy]{--t1:#1f2d5c;--t2:#0a0f24;--tp:#172042;--tl:#3d4d8c;--ti:#e8ecff;--ts:#a9b4dd;--ta:#ffd66b;--td:#26346b;--tdb:#111a3d;--tdl:#5468b5;--tb:#ffd66b;--tbi:#17204a;--tok:#ffe29a;--tno:#ffaca6;--tdk:#c9d2f5}
+html,body{background:radial-gradient(ellipse at top,var(--t1),var(--t2) 65%);color:var(--ti)}html{background-attachment:fixed}body{background:none}
+.top{border-color:var(--tl)}.brand,.panel h3{color:var(--ta)}.sub,.badge,.stat small,#org small{color:var(--ts)}.badge{border-color:var(--tl)}
+.stat,.panel{background:var(--tp);border-color:var(--tl)}.stat b{color:var(--ta)}.directive,.rbx,.log,#org .qn,#org p{color:var(--ti)}#org .qo{color:#222720}#org .qo small{color:#6a5a3c}#org{border-color:var(--ta)}
+.log div{border-color:var(--tl)}.progress{background:var(--t2)}.progress i{background:var(--tb)}
+#desk{background:var(--td);border-color:var(--tdb);box-shadow:inset 0 0 0 2px var(--tdl)}#in,#tb{border-color:color-mix(in srgb,var(--tdk) 45%,transparent);color:var(--tdk)}#wn,.ctr{border-color:var(--tdb)}
+.hb{border-color:var(--tl);color:var(--ti)}#ogb[aria-pressed=true]{border-color:var(--ta);color:var(--ta)}.side .b,.shp,#org .b{background:var(--tb);color:var(--tbi)}
+.st.ok{color:var(--tok);border-color:var(--tok)}.st.no{color:var(--tno);border-color:var(--tno)}.st{background:color-mix(in srgb,var(--tp) 70%,transparent)}.stat.hot{border-color:var(--tno)}.stat.hot b{color:var(--tno)}
+/* 책상 */
+[data-desk=wood]{--tdk:#24140a}[data-desk=wood] #desk{background:repeating-linear-gradient(0deg,transparent 0 74px,#6b421e 74px 76px),repeating-linear-gradient(2deg,#8a572a26 0 2px,transparent 2px 9px),repeating-linear-gradient(-1deg,#fff2 0 1px,transparent 1px 13px),linear-gradient(90deg,#c9965f,#bd8850 40%,#cb9a64 70%,#b98349);border-color:#6b421e;box-shadow:inset 0 0 0 2px #e0b482}
+[data-desk=marble]{--tdk:#333}[data-desk=marble] #desk{background:linear-gradient(118deg,transparent 30%,#9a979366 30.6%,transparent 32%),linear-gradient(104deg,transparent 58%,#8f8c8855 58.4%,transparent 60.5%),linear-gradient(131deg,transparent 74%,#a5a29e66 74.5%,transparent 75.6%),linear-gradient(62deg,transparent 44%,#b7b4b044 44.5%,transparent 46%),linear-gradient(120deg,#f7f6f3,#e6e4e0 50%,#f4f3f0);border-color:#b9b5ae;box-shadow:inset 0 0 0 2px #fff}
+[data-desk=check]{--tdk:#4a1a22}[data-desk=check] #desk{background:repeating-linear-gradient(0deg,#e8556d55 0 26px,transparent 26px 52px),repeating-linear-gradient(90deg,#e8556d55 0 26px,transparent 26px 52px),#fff8f3;border-color:#c4475c;box-shadow:inset 0 0 0 2px #fff}
+[data-desk] #tb{text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}
+/* 커팅매트: 책상 재질 위에 겹쳐 깐다 */
+[data-mat] #desk #tb{left:12px;right:12px;bottom:12px;border:0;border-radius:13px;background:#1f5a4c;color:#e2f4ec;text-shadow:0 0 3px #1f5a4c,0 0 3px #1f5a4c,0 0 5px #1f5a4c;box-shadow:inset 0 0 0 2px #2d7564,2px 4px 7px #0007;padding-bottom:17px}
+[data-mat] #tb:before{content:'';position:absolute;inset:13px;border:1.5px solid #cfe9dd99;background:linear-gradient(#cfe9dd70 1.2px,transparent 1.2px) 0 -1px/70px 70px,linear-gradient(90deg,#cfe9dd70 1.2px,transparent 1.2px) -1px 0/70px 70px,linear-gradient(#cfe9dd2b 1px,transparent 1px) 0 -1px/14px 14px,linear-gradient(90deg,#cfe9dd2b 1px,transparent 1px) -1px 0/14px 14px}
+[data-mat] #tb:after{content:'인사과 비품';position:absolute;right:14.5px;top:14.5px;padding:3px 9px;background:#1f5a4c;color:#cfe9dd;font-size:12px;letter-spacing:2px;text-shadow:none}
+[data-mat] #tb{isolation:isolate}[data-mat] #tb:before,[data-mat] #tb:after{z-index:-1}
+/* 창밖 */
+#wn:before{content:'';position:absolute;inset:-60px 0 0;pointer-events:none}
+[data-win=night] #wn{background:radial-gradient(circle at 82% 22%,#f6ecc0 0 9px,transparent 10px),radial-gradient(circle,#ffe9a0 1px,transparent 1.6px) 4px 9px/47px 31px,radial-gradient(circle,#fff 1px,transparent 1.5px) 21px 2px/59px 43px,linear-gradient(#131c3d,#3c4470)}
+[data-win=petal] #wn{background:radial-gradient(ellipse at 10% 0,#f59ab8 0 34px,transparent 35px),radial-gradient(ellipse at 34% -8%,#f7aec6 0 30px,transparent 31px),radial-gradient(ellipse at 96% -4%,#f59ab8 0 32px,transparent 33px),linear-gradient(#d9f0fb,#fff1f5)}
+[data-win=petal] #wn:before{background:radial-gradient(ellipse 4px 2.5px,#f2709a 95%,transparent) 0 0/46px 60px,radial-gradient(ellipse 3px 4px,#ff9dbb 95%,transparent) 19px 27px/46px 60px;animation:petal 5s linear infinite}@keyframes petal{to{transform:translateY(60px);background-position:46px 0,65px 27px}}
+[data-win=snow] #wn{background:linear-gradient(transparent 80%,#f5f9ff 81%),linear-gradient(#5f7898,#a9bdd4)}
+[data-win=snow] #wn:before{background:radial-gradient(circle,#fff 0 2.2px,transparent 2.8px) 0 0/30px 30px,radial-gradient(circle,#fff 0 1.4px,transparent 2px) 13px 11px/20px 20px;animation:snow 2.6s linear infinite}@keyframes snow{to{transform:translateY(60px)}}
+[data-win=sea] #wn{background:radial-gradient(circle at 80% 24%,#fff3b0 0 10px,transparent 11px),linear-gradient(#8fd6fb,#dff5ff 52%,#2f8fc4 52%,#1c6d9e)}
+[data-win=sea] #wn:before{inset:50% -40px 0;background:radial-gradient(ellipse 14px 5px at 50% 0,transparent 70%,#e9f8ff 74% 92%,transparent) 0 4px/40px 16px;animation:sea 3s linear infinite}@keyframes sea{to{transform:translateX(40px)}}
+/* 차양 */
+.awn #bth:before{content:'';position:absolute;z-index:3;left:-6px;right:-6px;top:-8px;height:30px;background:repeating-linear-gradient(90deg,#d9483b 0 18.8px,#fffaf2 18.8px 37.6px);clip-path:polygon(0 0,100% 0,100% 66%,95% 100%,90% 66%,85% 100%,80% 66%,75% 100%,70% 66%,65% 100%,60% 66%,55% 100%,50% 66%,45% 100%,40% 66%,35% 100%,30% 66%,25% 100%,20% 66%,15% 100%,10% 66%,5% 100%,0 66%)}
+/* 소품 */
+#dec{position:absolute;inset:0;pointer-events:none;z-index:2}#dec>div{position:absolute;bottom:10px}#dec svg{display:block;width:100%;overflow:visible;filter:drop-shadow(2px 3px 0 #0003)}
+.p-cat{right:20px;width:140px}.p-plant{left:20px;width:66px}.p-lamp{left:100px;width:92px}#dec .p-plant,#dec .p-lamp{bottom:24px}#dec .p-cat{bottom:22px}
+.lamp #desk:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 460px 300px at 200px 92%,#ffe58a88,#ffdf7a33 55%,transparent 75%)}
+.p-cat .awk{display:none}.p-cat.joy .awk,.p-cat.jump .awk{display:block}.p-cat.joy .slp,.p-cat.jump .slp{display:none}.p-cat .tail{transform-origin:122px 62px;animation:tail 2.4s ease-in-out infinite alternate}.p-cat.joy .tail{animation-duration:.35s}@keyframes tail{from{transform:rotate(-6deg)}to{transform:rotate(12deg)}}.p-cat.jump svg{animation:cj .45s ease-out}@keyframes cj{40%{transform:translateY(-22px)}}
+.hrt{position:absolute;top:-6px;color:#e8556d;font-style:normal;font-size:22px;opacity:0;animation:hrt 1.5s ease-out}@keyframes hrt{20%{opacity:1}to{opacity:0;transform:translateY(-52px)}}
+.cft{position:absolute;top:58%;width:9px;height:13px;z-index:15;pointer-events:none;opacity:0;animation:cft 1.8s cubic-bezier(.15,.7,.5,1)}@keyframes cft{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{opacity:0;transform:translate(calc(var(--x)*1.25),220px) rotate(calc(var(--r)*2))}}
+/* 도장 */
+[data-stamp=gold] .st{box-shadow:0 0 0 3px #e3b84a,0 0 12px #e3b84a88}[data-stamp=gold] .mk{outline:4px solid #d9a92f;outline-offset:2px;box-shadow:0 0 0 8px #f7dd8c88}
+.pw,[data-stamp=paw] .mk:after,[data-stamp=paw] .st:after{background:currentColor;-webkit-mask:var(--paw) center/contain no-repeat;mask:var(--paw) center/contain no-repeat}:root{--paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cellipse cx='20' cy='26' rx='10' ry='8'/%3E%3Cellipse cx='6' cy='16' rx='4' ry='5.5'/%3E%3Cellipse cx='15' cy='7' rx='4' ry='6'/%3E%3Cellipse cx='26' cy='7' rx='4' ry='6'/%3E%3Cellipse cx='35' cy='16' rx='4' ry='5.5'/%3E%3C/svg%3E")}
+[data-stamp=paw] .mk:after{content:'';position:absolute;left:calc(100% + 8px);top:-6px;width:46px;height:42px;transform:rotate(14deg)}[data-stamp=paw] .st:after{content:'';display:inline-block;width:20px;height:18px;margin-left:6px;vertical-align:-2px}.pw{width:26px;height:24px;color:#b94b42}
+/* 매점 */
+.mny{margin:4px 0 10px}.msg{color:#1f6a35}.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.tabs button{font:inherit;font-size:14px;padding:8px 10px;border:0;background:#d8cda9;color:#3a3220;cursor:pointer}.tabs .on{background:#3d4a41;color:#fff;font-weight:700}.lst{min-height:290px}
+.it{cursor:default;box-sizing:border-box}.it:hover{background:#fffaf0!important}.it .em{width:42px;text-align:center}.sw{width:42px;height:42px;flex:none;border:1px solid #0003;display:grid;place-items:center}
+.it button{font:inherit;font-size:14px;font-weight:700;line-height:1.3;min-width:88px;padding:8px 8px;border:0;background:#d8b66b;color:#1c241e;cursor:pointer}.it button.bk{background:#3d4a41;color:#fff}.it button.bk small{color:#e9dfc0}.it button.use{background:#1f6a35;color:#fff}.it button:disabled{opacity:.5;cursor:default}
+#pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:48;background:#f4ecd8;color:#222720;padding:11px 16px;box-shadow:0 8px 26px #000a;text-align:center;font-size:15px;width:max-content;max-width:92vw;box-sizing:border-box}#pv[hidden]{display:none}#pv div{display:flex;gap:8px;margin-top:8px;justify-content:center}#pv button{font:inherit;font-weight:700;border:0;padding:10px 14px;background:#d8b66b;color:#1c241e;cursor:pointer}#pv .bk{background:#3d4a41;color:#fff}#pv button:disabled{opacity:.55}
+.it button:focus-visible,.tabs button:focus-visible,#pv button:focus-visible{outline:3px solid #2f6f8f}
+@media(max-width:800px){.props #desk.cm #tb{font-size:0}.stat:nth-child(3) b{font-size:15px}#dec .p-cat{width:96px;bottom:12px;right:10px}#dec .p-plant{width:40px;left:12px;bottom:12px}#dec .p-lamp{width:54px;left:58px;bottom:12px}.lst{min-height:250px}}
+@media(prefers-reduced-motion:reduce){#wn:before,.p-cat .tail{animation:none!important}}
+</style></head><body><div class="shell"><header class="top"><div><div class="brand">PERSONNEL, PLEASE</div><div class="sub">REPUBLIC OF KOREA · PERSONNEL DIVISION</div></div><div class="badge">기출 36문항 · 사건 144건</div></header>
+<div id="hud" class="stats"></div>
+<div class="layout"><main><div id="desk"><div id="bth"><div id="wn"></div><div class="ctr">접수 창구</div></div><div id="sp"></div><div id="dec" aria-hidden="true"></div><div id="tb">검토대 — 서류를 끌어 놓고 도장을 찍으세요</div></div><div id="bar"><button class="hb" id="ogb" aria-pressed="false" onclick="ogTog()">📜 원문 보기</button><div class="hb" id="ht">🔍 힌트</div><div class="hb" onclick="rv()">📝 오답노트</div><div class="hb mob" onclick="openDay()">📖 규정집</div><div class="st ok" data-v="1">승인</div><div class="st no" data-v="0">반려</div></div><section id="org" class="panel" hidden></section></main>
+<aside class="side"><section class="panel"><h3>▣ 상부 업무 지침</h3><div id="dir" class="directive"></div><div class="progress"><i id="pb"></i></div></section><section class="panel"><h3>▣ 규정집</h3><p class="rbx" id="rbx"></p><span class="b" onclick="openDay()">📖 규정집 펼치기</span></section><section class="panel"><h3>▣ 인사과 상황판</h3><div id="log" class="log"><div>신규 임용자 배치 완료.</div></div></section></aside></div></div>
+<div id="bk"></div><section id="book" aria-label="규정집" hidden></section><div id="pv" hidden></div><div id="fb"></div><div id="rb"></div><div id="ov"></div>
+<script>
+/* 근무일 */
+const D=[
+{"t": "1일차 · 공무원 종류 가리기", "o": "인사혁신처", "g": "공무원의 직종을 가려내세요. 서류끼리 맞는지, 규정집 1장과 맞는지 함께 보세요."},
+{"t": "2일차 · 특정직과 별정직 찾기", "o": "한울시청 인사과", "g": "특정직과 별정직, 정무직과 직업관료를 구별하세요. 면담실 일도 함께 봅니다. 서류끼리 맞는지, 규정집 2장과 맞는지 함께 보세요."},
+{"t": "3일차 · 고위공무원단과 연봉·역량", "o": "인사혁신처", "g": "고위공무원단의 연봉, 역량평가, 인사 서류를 심사하세요. 서류끼리 맞는지, 규정집 3장과 맞는지 함께 보세요."},
+{"t": "4일차 · 징계·신분보장", "o": "소청심사위원회", "g": "징계, 퇴직, 소청 서류를 심사하세요. 서류끼리 맞는지, 규정집 4장과 맞는지 함께 보세요."},
+{"t": "5일차 · 인사이동·인사기관", "o": "○○시청 인사과", "g": "발령장과 직렬 이름표, 해외 인사기관 보고서를 심사하세요. 서류끼리 맞는지, 규정집 5장과 맞는지 함께 보세요."},
+{"t": "6일차 · 임용원칙·균형인사", "o": "공무원시험관리과", "g": "채용 원칙과 균형인사 서류를 심사하세요. 면담실에 붉은나라 사절단이 옵니다. 서류끼리 맞는지, 규정집 6장과 맞는지 함께 보세요."},
+{"t": "7일차 · 직위분류·직무평가", "o": "조직진단과", "g": "직위분류와 직무평가 서류를 심사하세요. 서류끼리 맞는지, 규정집 7장과 맞는지 함께 보세요."},
+{"t": "8일차 · 근무성적평정", "o": "○○구청 총무과", "g": "평정표와 오류 진단서를 심사하세요. 평정자의 말에 답이 있습니다. 서류끼리 맞는지, 규정집 8장과 맞는지 함께 보세요."},
+{"t": "9일차 · 계급제·직업공무원제", "o": "공무원시험관리과", "g": "계급제, 직위분류제, 직업공무원제 서류를 심사하세요. 서류끼리 맞는지, 규정집 9장과 맞는지 함께 보세요."},
+{"t": "10일차 · 보수·유연근무", "o": "○○구청 총무과", "g": "보수 방식과 유연근무 신청을 심사하세요. 근무표를 잘 보세요. 서류끼리 맞는지, 규정집 10장과 맞는지 함께 보세요."},
+{"t": "11일차 · 연금·균형인사", "o": "공무원연금공단", "g": "마지막 근무일입니다. 연금과 균형인사 서류를 심사하세요. 서류끼리 맞는지, 규정집 11장과 맞는지 함께 보세요."}];
+/* 서류 [근무일, 서류이름, 내용, 1승인/0반려, 해설, 기출 출처, 규정집 쪽] */
+const C=[
+[0,"인사기록카드","일반직공무원은 경력직과 특수경력직으로 구분된다",0,"경력직·특수경력직은 공무원 전체를 나눈 것이고, 일반직은 경력직 안의 한 종류입니다.","2017 하반기 문9 ①","a2"],
+[0,"인사기록카드","소방공무원: 특수경력직",0,"소방은 특정직, 즉 경력직입니다.","2021 문3 ①","a3"],
+[0,"임용 기준표","국가·지방공무원은 임용주체와 경비부담으로 구분, 지방공무원 임용권자에 지방의회 의장 포함",1,"지방의회 의장도 소속 직원의 임용권자입니다.","2025 문19 ①","a1"],
+[0,"임용장","지방소방사: 특정직공무원",1,"소방공무원은 특정직입니다.","2017 하반기 문9 ②","a3"],
+[0,"임용장","국회 수석전문위원: 일반직",0,"별정직에 해당합니다.","2021 문3 ②","a4"],
+[0,"인사기록카드","별정직: 기술·연구·행정 일반 업무를 하는 경력직",0,"별정직은 특수경력직입니다.","2025 문19 ②","a4"],
+[0,"인사통계서","행정부 국가공무원 중 일반직 수가 가장 많다",0,"교사·경찰 등 특정직이 가장 많습니다.","2017 하반기 문9 ③","a3"],
+[0,"직급표","차관에서 3급 공무원까지는 특정직",0,"차관은 정무직이고, 그 아래 1~3급은 대부분 일반직입니다.","2021 문3 ③","a4"],
+[0,"인사기록카드","특정직(경찰·군무원 등): 특수경력직",0,"특정직은 경력직입니다.","2025 문19 ③","a3"],
+[0,"임용장","국가정보원 7급 직원: 특수경력직",0,"국정원 직원은 특정직(경력직)입니다.","2017 하반기 문9 ④","a3"],
+[0,"신분증명서","경력직: 실적과 자격으로 임용되고 신분 보장",1,"경력직의 핵심 특징입니다.","2021 문3 ④","a2"],
+[0,"인사기록카드","정무직(대통령·국무총리 등): 경력직",0,"정무직은 특수경력직입니다.","2025 문19 ④","a4"],
+[1,"임용장","지방의회 전문위원: 특정직 지방공무원",0,"지방의회 전문위원은 의원을 돕는 자리로, 특정직이 아니라 별정직 또는 일반직입니다.","2018 문17 ①","b1"],
+[1,"인사 운영안","인사혁신처장은 고위공무원단 후보자를 능력·자질 기준으로 평가해 신규채용·승진 등에 활용",1,"고위공무원단 인사관리의 기본입니다.","2016 문16 ①","b3"],
+[1,"성향 비교표","정무직은 단기, 직업관료는 신분보장이라 장기적으로 정책을 본다",1,"재임기간 차이 때문입니다.","2017 상반기 문20 ①","b2"],
+[1,"임용장","교육감 소속 교육전문직원: 특정직 지방공무원",1,"교육공무원은 특정직입니다.","2018 문17 ②","b1"],
+[1,"인사기록카드","국가공무원: 경력직(일반직·특정직)과 특수경력직으로 구분",1,"분류가 맞습니다.","2016 문16 ②","a2"],
+[1,"성향 비교표","정무직은 변화 추구, 직업관료는 중립적 공공봉사 중시",1,"맞는 설명입니다.","2017 상반기 문20 ②","b2"],
+[1,"임용장","자치경찰공무원: 특정직 지방공무원",1,"경찰은 특정직입니다.","2018 문17 ③","b1"],
+[1,"직위 지정서","개방형직위에도 내부 적격자를 임용할 수 있다",1,"개방형은 내부 공무원도 지원할 수 있습니다.","2016 문16 ③","b3"],
+[1,"성향 비교표","정무직은 직업적 전문성, 직업관료는 정치적 이념으로 정책을 본다",0,"반대입니다.","2017 상반기 문20 ③","b2"],
+[1,"임용장","지방소방공무원: 특정직 지방공무원",1,"소방은 특정직입니다.","2018 문17 ④","b1"],
+[1,"임용제청서","고위공무원단: 소속 장관은 타 기관 소속 공무원을 임용제청할 수 없다",0,"소속 장관은 타 기관 공무원도 제청할 수 있습니다.","2016 문16 ④","b3"],
+[1,"성향 비교표","정무직은 정치적 반응, 직업관료는 소속 기관 이익을 중시",1,"맞는 설명입니다.","2017 상반기 문20 ④","b2"],
+[2,"연봉 통지서","직무성과급적 연봉제는 고위공무원단 모든 공무원에 적용",0,"대통령경호처 직원 중 별정직 고위공무원에게는 호봉제를 적용합니다.","2017 상반기 문10 ①","c2"],
+[2,"운영계획","고위공무원단: 역량 중심 인사관리",1,"맞는 특징입니다.","2021 문12 ①","c1"],
+[2,"역량평가 보고서","역량: 조직 평균적 성과자의 행동특성과 태도",0,"우수 성과자의 행동특성입니다.","2018 문19 ㄱ","c3"],
+[2,"연봉 통지서","기본연봉은 기준급과 직무급으로 구성",1,"맞는 구성입니다.","2017 상반기 문10 ②","c2"],
+[2,"운영계획","고위공무원단: 계급 중심 인사관리",0,"계급이 아닌 직무 중심입니다.","2021 문12 ②","c1"],
+[2,"역량평가 보고서","훈련된 다수 평가자가 관찰하고 합의해 결과를 도출",1,"맞는 방식입니다.","2018 문19 ㄴ","c3"],
+[2,"연봉 통지서","기준급은 개인의 경력과 누적성과를 반영",1,"맞는 설명입니다.","2017 상반기 문10 ③","c2"],
+[2,"운영계획","고위공무원단: 성과와 책임 중심",1,"맞는 특징입니다.","2021 문12 ③","c1"],
+[2,"역량평가 보고서","6가지 역량: 문제인식·전략적 사고·성과지향·변화관리·고객만족·조정통합",1,"맞는 구성입니다.","2018 문19 ㄷ","c3"],
+[2,"연봉 통지서","직무급은 직무 곤란성·책임 정도로 직무등급에 따라 책정",1,"맞는 설명입니다.","2017 상반기 문10 ④","c2"],
+[2,"운영계획","고위공무원단: 개방과 경쟁 중심",1,"맞는 특징입니다.","2021 문12 ④","c1"],
+[2,"역량평가 보고서","역량평가를 거친 뒤 반드시 후보자 교육과정을 이수",0,"순서가 거꾸로입니다. 후보자 교육과정을 먼저 이수하고 역량평가를 통과해야 합니다.","2018 문19 ㄹ","c3"],
+[3,"징계처분서","견책: 전과를 훈계하고 회개하게 함",1,"가장 가벼운 징계입니다.","2026 문16 ①","d1"],
+[3,"퇴직 통지서","당연퇴직: 법이 정한 사유가 생기면 별도 처분 없이 공무원 관계 소멸",1,"맞는 정의입니다.","2018 문12 ①","d2"],
+[3,"제안 심사서","우수 제안 공무원에게 인사상 특전은 줄 수 있으나 상여금은 불가",0,"상여금도 지급할 수 있습니다.","2017 상반기 문4 ①","d5"],
+[3,"징계처분서","감봉: 1~3개월, 보수의 3분의 1 감액",1,"기간과 감액 비율이 맞습니다.","2026 문16 ②","d1"],
+[3,"면직 통지서","직권면직: 법이 정한 사유가 있을 때 임용권자가 일방적으로 소멸",1,"맞는 정의입니다.","2018 문12 ②","d2"],
+[3,"소청심사 청구서","소청심사: 징계 등 불이익 처분에 불복해 이의를 제기하면 심사·결정",1,"맞는 정의입니다.","2017 상반기 문4 ②","d4"],
+[3,"징계처분서","정직: 1~3개월, 신분 보유·직무 정지·보수 전액 감액",1,"정직은 신분은 남고 일과 월급이 멈춥니다.","2026 문16 ③","d1"],
+[3,"직위해제서","직위해제: 능력 부족·근무성적 극히 나쁨 등, 신분은 유지하되 직무 정지",1,"신분은 유지되는 조치입니다.","2018 문12 ③","d2"],
+[3,"고충심사 청구서","고충심사를 위해 행정자치부에 중앙고충심사위원회를 둠",0,"행정자치부가 아니라 중앙인사관장기관(인사혁신처)에 두고, 일은 소청심사위원회가 맡습니다.","2017 상반기 문4 ③","d4"],
+[3,"징계처분서","정직·감봉은 휴직기간 중에도 집행",0,"징계처분은 휴직기간 중 집행이 정지됩니다.","2026 문16 ④","d1"],
+[3,"징계처분서","강임: 한 계급 아래로 내리는 징계의 한 종류",0,"강임은 인사이동이고 징계는 강등입니다.","2018 문12 ④","d3"],
+[3,"제도 개편안","성과상여금: 인사·급여체계를 사람과 연공 중심으로 개편",0,"성과 중심으로 개편한 제도입니다.","2017 상반기 문4 ④","d5"],
+[4,"발령장","전직: 직렬을 달리하는 임명",1,"맞는 정의입니다.","2024 문4 ①","e2"],
+[4,"직무 분류표","직류: 같은 직렬 내 담당 분야가 같은 직무의 군",1,"맞는 정의입니다.","2026 문12 ①","e1"],
+[4,"기관 설치안","독립합의형: 실적제에 유리하나 책임소재가 불분명할 수 있음",1,"맞는 장단점입니다.","2016 문18 ①","e3"],
+[4,"발령장","전보: 같은 직급 내 보직변경",1,"맞는 정의입니다.","2024 문4 ②","e2"],
+[4,"직무 분류표","직군: 직무 성질이 유사한 직렬의 군",1,"맞는 정의입니다.","2026 문12 ②","e1"],
+[4,"기관 설치안","비독립단독형: 책임 분명·신속하나 정실화를 막기 어려움",1,"맞는 장단점입니다.","2016 문18 ②","e3"],
+[4,"발령장","강임: 같은 직렬에 하위 직급이 없으면 다른 직렬 하위 직급으로도 강임 불가",0,"다른 직렬 하위 직급으로 강임할 수 있습니다.","2024 문4 ③","e2"],
+[4,"직무 분류표","전직: 같은 직급 내 보직 변경 또는 고위공무원단 직위 간 보직 변경",0,"그것은 전보입니다.","2026 문12 ③","e2"],
+[4,"기관 설치안","독립단독형: 독립합의형과 비독립단독형의 절충형. 예: 미국 인사관리처, 영국 공무원 장관실",0,"절충형이라는 말은 맞지만 보기가 틀렸습니다. 미국 인사관리처와 영국 공무원 장관실은 비독립단독형입니다.","2016 문18 ③","e3"],
+[4,"전입 요청서","전입: 소속 자치단체장 등의 동의를 받아야 함",1,"동의가 필요합니다.","2024 문4 ④","e2"],
+[4,"직무 분류표","직렬: 직무 종류가 유사하고 책임·곤란성이 다른 직급의 군",1,"맞는 정의입니다.","2026 문12 ④","e1"],
+[4,"기관 설치안","전략적 인적자원관리 강조로 중앙인사기관의 기능이 중요해짐",1,"맞는 설명입니다.","2016 문18 ④","e3"],
+[5,"채용 지침","엽관주의: 능력·적성·기술을 임용 기준으로 함",0,"엽관주의는 정치적 충성이 기준입니다.","2021 문11 ①","f1"],
+[5,"채용 지침","실적주의 장점: 공직 취임 기회의 균등 보장",1,"맞는 장점입니다.","2026 문3 ①","f2"],
+[5,"균형인사 계획","소극적 대표가 적극적 대표를 촉진한다는 가정으로 운영",1,"대표관료제의 기본 가정입니다.","2019 문2 ①","f3"],
+[5,"채용 지침","엽관주의: 정치지도자의 국정 지도력을 약화",0,"오히려 강화합니다.","2021 문11 ②","f1"],
+[5,"채용 지침","실적주의 장점: 행정의 능률성 제고",1,"맞는 장점입니다.","2026 문3 ②","f2"],
+[5,"균형인사 계획","엽관주의 폐단을 고치려 등장했고 역차별 문제를 완화",0,"대표관료제는 실적주의의 부족함을 채우려고 나왔고, 역차별 문제를 일으킬 수 있습니다.","2019 문2 ②","f3"],
+[5,"채용 지침","실적주의: 국민에 대한 관료의 대응성을 높임",0,"실적주의는 대응성이 낮아질 수 있습니다.","2021 문11 ③","f2"],
+[5,"채용 지침","실적주의 장점: 행정의 공정성과 안정성 확보",1,"맞는 장점입니다.","2026 문3 ③","f2"],
+[5,"균형인사 계획","소극적 대표성: 사회의 인구 구성적 특성을 관료제에 반영",1,"맞는 설명입니다.","2019 문2 ③","f3"],
+[5,"채용 지침","실적주의: 공직 임용의 기회균등을 보장",1,"실적주의의 장점입니다.","2021 문11 ④","f2"],
+[5,"채용 지침","실적주의 장점: 정당정치 발달에 기여",0,"그것은 엽관주의의 장점입니다.","2026 문3 ④","f2"],
+[5,"균형인사 계획","균형인사제도로 장애인·지방인재·저소득층의 공직진출 지원",1,"우리나라의 적용 사례입니다.","2019 문2 ④","k3"],
+[6,"직무평가 계획","서열법: 주관성 배제에 유리하나 비용이 많이 듦",0,"주관이 개입되기 쉽고 비용은 적게 듭니다.","2017 하반기 문8 ①","g3"],
+[6,"직무평가 계획","분류법: 미리 정한 등급기준표를 쓰는 비계량적 방법",1,"맞는 설명입니다.","2024 문17 ①","g3"],
+[6,"직위분류 보고서","직무의 종류·수준에 따라 공직을 분류해 체계화한 제도",1,"맞는 정의입니다.","2019 문5 ①","g1"],
+[6,"직무평가 계획","점수법: 요소별 점수 합계로 시간과 노력이 적게 듦",0,"시간과 노력이 많이 드는 편입니다.","2017 하반기 문8 ②","g3"],
+[6,"직무평가 계획","서열법: 비계량적이고 직무 수가 적은 소규모 조직에 적절",1,"맞는 설명입니다.","2024 문17 ②","g3"],
+[6,"직위분류 보고서","업무 난이도에 따라 보상이 결정됨",1,"직무급 성격입니다.","2019 문5 ②","g1"],
+[6,"직무평가 계획","요소비교법: 점수법처럼 단순해 가장 널리 사용",0,"단순하다고 보기 어렵고 가장 널리 쓰이지도 않습니다.","2017 하반기 문8 ③","g3"],
+[6,"직무평가 계획","점수법: 계량화로 명확하고 객관적인 이론적 증명이 가능",0,"점수를 써도 항목별 배점은 사람이 정하므로 이론적으로 증명된다고 할 수 없습니다.","2024 문17 ③","g3"],
+[6,"직위분류 보고서","직무분석: 곤란성·책임성 기준으로 상대적 가치를 정함",0,"그것은 직무평가입니다.","2019 문5 ③","g2"],
+[6,"직무평가 계획","분류법: 등급기준표 완성 전에는 직무평가를 해서는 안 됨",1,"등급기준표가 먼저 필요합니다.","2017 하반기 문8 ④","g3"],
+[6,"직무평가 계획","요소비교법: 기준직무와 평가요소를 비교해 상대적 가치 판단",1,"맞는 설명입니다.","2024 문17 ④","g3"],
+[6,"직위분류 보고서","교육훈련 수요 파악과 정원관리 개선에 도움",1,"장점입니다.","2019 문5 ④","g1"],
+[5,"균형인사 보고서","양성채용목표제·장애인 의무고용제로 대표관료제 논리를 반영",1,"우리나라 균형인사제도입니다.","2023 문12 ①","f3"],
+[5,"균형인사 보고서","대표관료제는 다양한 집단 이익을 반영해 실적주의 이념에 부합",0,"실적주의와 충돌할 수 있습니다.","2023 문12 ②","f3"],
+[5,"균형인사 보고서","대표관료제는 할당제를 강요하고 역차별을 낳을 수 있음",1,"대표적 비판입니다.","2023 문12 ③","f3"],
+[5,"균형인사 보고서","임용 전 사회화가 임용 후 행태를 자동으로 보장한다는 가정",1,"대표관료제의 가정입니다.","2023 문12 ④","f3"],
+[6,"직위분류 보고서","직위분류제의 단점: 행정의 전문성 결여",0,"오히려 전문성에는 유리합니다.","2020 문12 ①","g1"],
+[6,"직위분류 보고서","직위분류제의 단점: 조직 내 인력 배치의 신축성 부족",1,"직무 중심이라 배치가 경직됩니다.","2020 문12 ②","g1"],
+[6,"직위분류 보고서","직위분류제의 단점: 계급 간 차별 심화",0,"계급제의 단점에 가깝습니다.","2020 문12 ③","g1"],
+[6,"직위분류 보고서","직위분류제의 단점: 직무경계의 불명확성",0,"직무경계는 명확해집니다.","2020 문12 ④","g1"],
+[7,"근무평정 규정","평정은 근무실적·직무수행능력만 보고 적성·근무태도는 보지 않음",0,"적성·근무태도도 평가합니다.","2019 문18 ①","h1"],
+[7,"근무평정표","“국내 최고 대학 졸업이라 일을 잘했을 것” → 오류: 선입견",1,"학력 등 고정관념에 의한 오류입니다.","2020 문4 ①","h3"],
+[7,"근무평정표","평정자가 피평정자를 잘 모르면 집중화 경향이 생길 수 있음",1,"맞는 설명입니다.","2023 문15 ①","h2"],
+[7,"근무평정 규정","중요사건기록법: 평정대상자가 자신의 실적을 스스로 보고",0,"평정자가 중요 사건을 기록하는 방법입니다.","2019 문18 ②","h1"],
+[7,"근무평정표","“국내 최고 대학 졸업이라 일을 잘했을 것” → 오류: 집중화 경향",0,"집중화는 무난한 점수만 주는 경향입니다.","2020 문4 ②","h2"],
+[7,"근무평정표","평정기준이 일정하지 않으면 총계적 오류가 생길 수 있음",1,"맞는 설명입니다.","2023 문15 ②","h3"],
+[7,"근무평정표","다른 피평정자와 비교해 생기는 오류: 대비오차",1,"대비오차의 정의입니다.","2019 문18 ③","h3"],
+[7,"근무평정표","“국내 최고 대학 졸업이라 일을 잘했을 것” → 오류: 엄격화 경향",0,"엄격화는 점수를 박하게 주는 경향입니다.","2020 문4 ③","h2"],
+[7,"근무평정표","연쇄효과: 초기·최근 실적 중심으로 평가하는 시간적 오류",0,"그것은 시간적 오류입니다.","2023 문15 ③","h3"],
+[7,"근무평정 규정","6급 이하 공무원에게 직무성과계약제 적용",0,"성과계약 등 평가는 4급 이상이 대상이고, 5급 이하는 근무성적평가를 받습니다.","2019 문18 ④","h1"],
+[7,"근무평정표","“국내 최고 대학 졸업이라 일을 잘했을 것” → 오류: 첫머리 효과",0,"첫머리 효과는 처음 인상에 좌우되는 오류입니다.","2020 문4 ④","h3"],
+[7,"근무평정표","관대화 경향을 막으려 강제배분법을 활용",1,"맞는 방법입니다.","2023 문15 ④","h2"],
+[8,"계급제 보고서","계급제: 직무 속성 중심으로 공직 분류",0,"직무 속성 중심은 직위분류제입니다.","2023 문1 ①","i1"],
+[8,"직위분류 보고서","직위분류제: 인사의 탄력성과 융통성이 높다",0,"계급제의 특징입니다.","2025 문1 ㄱ","i1"],
+[8,"공채 개선안","직업공무원제: 젊고 우수한 인재가 평생 성실히 근무하도록 하는 제도",1,"맞는 정의입니다.","2019 문11 ①","i2"],
+[8,"인사 개선안","직업공무원제 단점 보완책: 개방형 인사제도",1,"외부 인재를 들여옵니다.","2020 문10 ①","i3"],
+[8,"계급제 보고서","계급제: 폐쇄형 충원방식이 원칙",1,"맞는 특징입니다.","2023 문1 ②","i1"],
+[8,"직위분류 보고서","직위분류제: 사람보다 일을 기준으로 공직을 분류",1,"맞는 정의입니다.","2025 문1 ㄴ","i1"],
+[8,"공채 개선안","직업공무원제: 폐쇄적 임용으로 보수화 예방, 전문행정가 양성",0,"폐쇄적 임용은 보수화를 불러오고, 전문행정가보다 일반행정가를 기르게 됩니다.","2019 문11 ②","i2"],
+[8,"인사 개선안","직업공무원제 단점 보완책: 계약제 임용제도",1,"맞는 보완책입니다.","2020 문10 ②","i3"],
+[8,"계급제 보고서","계급제: 일반행정가 양성 지향",1,"맞는 특징입니다.","2023 문1 ③","i1"],
+[8,"직위분류 보고서","직위분류제: 동일직무 동일보수 체계 확립이 장점",1,"맞는 장점입니다.","2025 문1 ㄷ","i1"],
+[8,"공채 개선안","직업공무원제: 행정 안정성 확보, 높은 행동규범 유지",1,"맞는 장점입니다.","2019 문11 ③","i2"],
+[8,"인사 개선안","직업공무원제 단점 보완책: 계급정년제 도입",1,"맞는 보완책입니다.","2020 문10 ③","i3"],
+[8,"계급제 보고서","계급제: 탄력적 인사관리에 용이",1,"맞는 장점입니다.","2023 문1 ④","i1"],
+[8,"직위분류 보고서","직위분류제: 신분이 강하게 보장되어 직업공무원제 확립에 유리",0,"직업공무원제에는 계급제가 유리합니다.","2025 문1 ㄹ","i1"],
+[8,"공채 개선안","직업공무원제: 승진적체가 심해지면 불만이 증가",1,"맞는 단점입니다.","2019 문11 ④","i2"],
+[8,"인사 개선안","직업공무원제 단점 보완책: 정치적 중립 강화",0,"정치적 중립은 단점 보완책이 아닙니다.","2020 문10 ④","i3"],
+[9,"보수 기준안","직능급: 자격증을 갖춘 유능한 인재 확보에 유리",1,"맞는 설명입니다.","2022 문14 ①","j1"],
+[9,"유연근무 계획","유연근무: 시간선택제 전환근무·탄력근무·원격근무 포함",1,"맞는 구성입니다.","2018 문20 ①","j2"],
+[9,"유연근무 신청서","주 3.5~4일 근무, 1일 8시간 제한 없음 → 유형: 재택근무형",0,"재택근무형은 장소에 관한 유형입니다.","2022 문19 ①","j3"],
+[9,"보수 기준안","연공급: 근속연수 기준이라 전문기술인력 확보에 유리",0,"햇수가 짧으면 적게 받으므로 전문기술인력을 데려오기에 불리합니다.","2022 문14 ②","j1"],
+[9,"유연근무 계획","원격근무: 재택근무형과 스마트워크 근무형",1,"맞는 구분입니다.","2018 문20 ②","j2"],
+[9,"유연근무 신청서","주 3.5~4일 근무, 1일 8시간 제한 없음 → 유형: 집약근무형",1,"집약근무형의 설명입니다.","2022 문19 ②","j3"],
+[9,"보수 기준안","직무급: 동일노동 동일임금의 합리적 책정 가능",1,"맞는 설명입니다.","2022 문14 ③","j1"],
+[9,"유연근무 계획","심각한 보안위험이 예상되는 업무는 온라인 원격근무 불가",1,"맞는 제한입니다.","2018 문20 ③","j4"],
+[9,"유연근무 신청서","주 3.5~4일 근무, 1일 8시간 제한 없음 → 유형: 시차출퇴근형",0,"시차출퇴근형은 출퇴근 시각만 조정합니다.","2022 문19 ③","j3"],
+[9,"보수 기준안","성과급: 결과를 중시하는 변동급",1,"맞는 설명입니다.","2022 문14 ④","j1"],
+[9,"유연근무 계획","재택근무일에도 시간외근무수당 실적분·정액분 모두 지급",0,"재택근무일에는 정액분은 줄 수 있지만 실적분은 원칙적으로 주지 않습니다.","2018 문20 ④","j4"],
+[9,"유연근무 신청서","주 3.5~4일 근무, 1일 8시간 제한 없음 → 유형: 근무시간선택형",0,"근무시간선택형도 하루 8시간에 매이지 않지만 주 5일을 지킵니다. 주 3.5~4일은 집약근무형입니다.","2022 문19 ④","j3"],
+[10,"연금 기금안","적립방식의 장점: 인구구조·경기 변동의 영향을 덜 받음",1,"맞는 장점입니다.","2017 하반기 문10 ①","k1"],
+[10,"연금 개혁안","2015 개혁: 퇴직연금 지급률 1.7%로 단계적 인하",1,"맞는 내용입니다.","2022 문10 ①","k2"],
+[10,"균형인사 보고서","균형인사 대상: 장애인·지방지역인재·양성평등·이공계·저소득층",1,"맞는 대상입니다.","2025 문3 ①","k3"],
+[10,"연금 기금안","적립방식의 장점: 인플레이션에도 급여의 실질가치 유지",0,"그것은 부과방식의 장점입니다.","2017 하반기 문10 ②","k1"],
+[10,"연금 개혁안","2015 개혁: 퇴직연금 수급 재직요건 20년에서 10년으로 완화",1,"맞는 내용입니다.","2022 문10 ②","k2"],
+[10,"균형인사 보고서","도입 순서: 지방인재 → 전국 지역인재추천 → 양성평등",0,"양성평등(2003) → 전국 지역인재추천(2005) → 지방인재(2007) 순서입니다.","2025 문3 ②","k4"],
+[10,"연금 기금안","적립방식의 장점: 연금재정과 급여의 안정성",1,"맞는 장점입니다.","2017 하반기 문10 ③","k1"],
+[10,"연금 개혁안","2015 개혁: 퇴직연금 기여율 기준소득월액의 9%로 단계적 인상",1,"맞는 내용입니다.","2022 문10 ③","k2"],
+[10,"균형인사 보고서","장애인 구분모집제: 일정 인원을 장애인만 응시하도록 구분 시험",1,"맞는 설명입니다.","2025 문3 ③","k3"],
+[10,"연금 기금안","적립방식의 장점: 기금 수익으로 장기 비용부담을 덜어 안정적 운영",1,"맞는 장점입니다.","2017 하반기 문10 ④","k1"],
+[10,"연금 개혁안","2015 개혁: 퇴직급여 산정기준을 퇴직 전 3년 평균보수월액으로 변경",0,"퇴직 전 3년 평균은 옛 기준입니다. 2009년 개혁(2010년 시행) 때 이미 전 재직기간 평균 기준소득월액으로 바뀌었습니다.","2022 문10 ④","k2"],
+[10,"균형인사 보고서","소수집단 공직진출 지원은 대표관료제의 적용사례",1,"맞는 설명입니다.","2025 문3 ④","k3"]];
+/* 근무일별 이야기 */
+const ST=[
+"오 팀장: “첫날 업무는 신규 임용자의 신분 분류야. 소방관이 어느 쪽인지부터 외워 둬.”",
+"오 팀장: “비서관이랑 지방의회 전문위원, 헷갈리기 쉬운 자리가 오늘 들어온다.”",
+"서 감사관: “고위공무원단 서류는 특히 꼼꼼히 봐요. 간부 인사라 파장이 커요.”",
+"서 감사관이 다녀갔다. “오늘 하루는 중앙부처 합동점검반으로 와 주세요. 징계 서류가 몰렸습니다. 처분이 틀리면 억울한 직원이 생깁니다.”",
+"한울시 전역에서 인사이동 철이 시작되었다. 발령장이 쏟아진다.",
+"채용 시즌! 공정한 선발 원칙을 지키는 것이 오늘의 임무다.",
+"조직진단 주간. 어떤 일을 하는 자리인지 따져 급여를 정하는 서류가 온다.",
+"마지막 근무일. 연말 평정과 보수 정산이 끝나면 정식 주무관이 된다.",
+"오 팀장: “계급제냐 직위분류제냐, 시험에 늘 나오는 단골이야. 확실히 구분해 둬.”",
+"급여 담당 직원이 서류 더미를 들고 왔다. 보수와 근무제도를 정확히 가려내야 한다.",
+"마지막 근무일. 연금과 균형인사 서류까지 끝내면 정식 주무관이 된다."];
+/* ───────── 규정집 ─────────
+   장(章) 하나 = 근무일 하루.  쪽마다
+   t 제목 / ez 한 줄 요약 / st 비유 이야기 / b 본문 / tr 함정 / me 외우기 / w 낱말풀이 / nt 참고 */
+const BOOK=[
+{c:'공무원 종류',p:[
+{id:'a1',t:'국가공무원과 지방공무원',
+ez:'누가 뽑고, 누가 월급을 주는지로 나눠요.',
+st:'학교에 선생님이 두 분 있어요. 한 분은 나라가 뽑고 나라가 월급을 줘요. 다른 한 분은 우리 시가 뽑고 우리 시가 월급을 줘요. 하는 일이 비슷해도 <b>뽑은 곳과 돈 주는 곳</b>이 다르면 소속이 달라요.',
+b:`<table><tr><th></th><th>국가공무원</th><th>지방공무원</th></tr><tr><th>뽑는 곳<small>임용주체</small></th><td>나라</td><td>시·도·군·구</td></tr><tr><th>월급 주는 곳<small>경비부담</small></th><td>나라 돈</td><td>지방자치단체 돈</td></tr></table>
+<p>지방공무원을 뽑을 힘이 있는 사람은 <b>두 명</b>이에요.</p>
+<ul><li><b>지방자치단체의 장</b>: 시장, 도지사, 군수, 구청장. 시청·도청 직원을 뽑아요.</li><li><b>지방의회의 의장</b>: 시의회·도의회에서 일하는 직원을 뽑아요.</li></ul>`,
+tr:'“지방공무원은 시장님만 뽑는다”고 생각하기 쉬워요. <b>지방의회 의장도</b> 임용권자예요.',
+w:[['임용','공무원으로 뽑아서 일을 맡기는 것'],['임용권자','뽑을 권리가 있는 사람'],['지방의회','우리 지역의 규칙(조례)을 만드는 곳']]},
+{id:'a2',t:'공무원 가족 지도',
+ez:'공무원은 크게 경력직과 특수경력직, 두 집안이에요.',
+st:'큰 아파트에 두 동이 있어요. <b>경력직 동</b> 사람들은 시험이나 자격으로 들어와서 오래오래 살아요. <b>특수경력직 동</b> 사람들은 선거나 특별한 부탁으로 들어와서, 오래 있을 거라는 약속이 없어요.',
+b:`<div class="tree"><div class="tn">공무원</div><div class="t2"><div><div class="tn g">경력직</div><p>실적과 자격으로 뽑힘<br>신분 보장 ○</p><span>일반직</span><span>특정직</span></div><div><div class="tn r">특수경력직</div><p>선거·임명·특별한 필요<br>신분 보장 약함</p><span>정무직</span><span>별정직</span></div></div></div>
+<p><b>신분이 보장된다</b>는 말은, 법에 적힌 이유가 없으면 마음대로 쫓아낼 수 없다는 뜻이에요.</p>
+<p>경력직과 특수경력직은 <b>공무원 전체</b>를 나눈 거예요. 일반직은 그중 경력직 집에 사는 한 식구이고요. 그래서 일반직을 다시 경력직과 특수경력직으로 나눌 수는 없어요. ‘과일’은 사과와 배로 나누지만, ‘사과’를 사과와 배로 나눌 수 없는 것과 같아요.</p>`,
+tr:'<b>특정직</b>과 <b>특수경력직</b>은 둘 다 ‘특’으로 시작하지만 사는 집이 달라요. 특정직은 <b>경력직</b> 식구예요.',
+me:'경력직은 <b>일·특</b>(일반직, 특정직), 특수경력직은 <b>정·별</b>(정무직, 별정직)',
+w:[['실적','시험 점수나 일한 결과처럼 실제로 보여 준 것'],['자격','그 일을 할 수 있다고 인정받은 조건']]},
+{id:'a3',t:'경력직 식구: 일반직과 특정직',
+ez:'보통 사무는 일반직, 따로 법이 있을 만큼 특별한 일은 특정직이에요.',
+st:'병원에 비유하면, 접수·서류·시설 관리를 맡는 분들이 <b>일반직</b>이고, 하얀 가운을 입고 특별한 훈련을 받은 분들이 <b>특정직</b>이에요. 둘 다 병원의 정식 식구예요.',
+b:`<table><tr><th>일반직</th><td>기술, 연구, 행정 같은 일반 업무를 해요. 시청·구청·주민센터의 주무관이 여기예요. <b>지금 준비하는 9급 일반행정도 일반직!</b></td></tr><tr><th>특정직</th><td>판사·검사, 외교관, <b>경찰</b>, <b>소방관</b>, 선생님(교육공무원), 군인, <b>군무원</b>, 헌법재판소 <b>헌법연구관</b>, <b>국가정보원 직원</b></td></tr></table>
+<p><b>누가 가장 많을까요?</b> 행정부 국가공무원 중에서는 <b>특정직</b>이 가장 많아요. 전국 학교의 선생님과 경찰관을 떠올려 보세요. 학교와 경찰서가 정말 많죠?</p>
+<p>국가정보원 직원은 7급이든 9급이든 급수와 상관없이 특정직이에요.</p>`,
+tr:'소방관·국정원 직원은 하는 일이 특별해 보여서 특수경력직 같지만, <b>경력직 안의 특정직</b>이에요. 시험으로 들어와 오래 일하니까요.',
+me:'제복이나 특별한 법이 떠오르면 → <b>특정직</b> → <b>경력직</b>',
+w:[['군무원','군대에서 일하지만 군인은 아닌 공무원'],['헌법연구관','헌법재판소에서 법을 연구해 재판을 돕는 사람']]},
+{id:'a4',t:'특수경력직 식구: 정무직과 별정직',
+ez:'정무직은 나라의 큰 방향을 정하는 사람, 별정직은 곁에서 돕는 사람이에요.',
+st:'학급 회장은 시험이 아니라 <b>투표</b>로 뽑혀요. 이런 자리가 <b>정무직</b>이에요. 회장이 “내 일을 도와줄 사람이 필요해” 하고 데려온 도우미가 <b>별정직</b>이고요.',
+b:`<table><tr><th>정무직</th><td>① <b>선거</b>로 뽑히는 사람: 대통령, 시장, 도지사<br>② 임명할 때 <b>국회의 동의</b>가 필요한 사람: 국무총리<br>③ 아주 중요한 정책을 정하는 사람: 장관, <b>차관</b></td></tr><tr><th>별정직</th><td>비서관·비서처럼 <b>곁에서 돕는 일</b>을 하거나, 법이 특별히 별정직이라고 정한 자리. <b>국회 수석전문위원</b>이 대표예요.</td></tr></table>
+<p><b>차관까지가 정무직</b>이에요. 그 아래 실장·국장·과장(1~3급과 그 아래)은 대부분 일반직이에요. 그래서 “차관부터 3급까지”를 하나로 묶을 수 없어요.</p>`,
+tr:'“기술·연구·행정 일반 업무”라는 말이 보이면 별정직이 아니라 <b>일반직</b> 설명이에요. 대통령·국무총리가 높은 분이라고 경력직인 것도 아니에요. <b>특수경력직</b>이에요.',
+me:'정무직은 <b>선·동·정</b>: <b>선</b>거, 국회 <b>동</b>의, <b>정</b>책 결정',
+w:[['차관','장관 바로 아래에서 장관을 돕는 사람'],['수석전문위원','국회 위원회에서 법안을 검토해 국회의원을 돕는 사람']]}
+]},
+{c:'특정직·별정직 찾기',p:[
+{id:'b1',t:'헷갈리는 자리 판별표',
+ez:'이름이 비슷해도 하는 일을 보면 갈려요.',
+st:'놀이공원 입구에서 표를 확인하는 직원이 되어 보세요. 이름표만 보지 말고 <b>“이 사람은 무슨 일을 하지?”</b>를 물어보면 줄을 바르게 세울 수 있어요.',
+b:`<table><tr><th>자리</th><th>종류</th><th>왜?</th></tr>
+<tr><td>교육감 소속 교육전문직원<small>장학사, 교육연구사</small></td><td class="g">특정직</td><td>교육 쪽 공무원</td></tr>
+<tr><td>자치경찰공무원</td><td class="g">특정직</td><td>경찰</td></tr>
+<tr><td>지방소방공무원</td><td class="g">특정직</td><td>소방</td></tr>
+<tr><td>군무원, 헌법연구관</td><td class="g">특정직</td><td>따로 정한 특별한 일</td></tr>
+<tr><td><b>지방의회 전문위원</b></td><td class="r">특정직 아님</td><td>의원을 돕는 일. 별정직 또는 일반직</td></tr>
+<tr><td>국회 수석전문위원</td><td class="r">별정직</td><td>국회의원을 돕는 일</td></tr></table>
+<p>‘전문’이라는 말이 똑같이 들어가도 달라요. 교육<b>전문직원</b>은 학교 교육을 맡으니 특정직, 의회 <b>전문위원</b>은 의원을 도우니 특정직이 아니에요.</p>`,
+tr:'<b>전문위원</b>이라는 이름이 특별해 보여도 특정직이 아니에요.',
+me:'지방공무원 특정직은 <b>교·경·소</b>: <b>교</b>육, 자치<b>경</b>찰, <b>소</b>방',
+nt:'소방공무원은 2020년 4월에 모두 <b>국가공무원</b>이 되었어요. 2017·2018년 기출의 ‘지방소방사’, ‘지방소방공무원’은 그 전 이름이에요. 지금도 특정직인 점은 똑같아요.'},
+{id:'b2',t:'정무직과 직업관료의 생각 차이',
+ez:'정무직은 짧고 굵게, 직업관료는 길고 꾸준하게 봐요.',
+st:'반장은 한 학기만 하니까 “이번 학기 안에 체육대회를 멋지게!”를 외쳐요. 학교에 20년 계신 선생님은 “해마다 안전하게 할 수 있는 방법”을 생각해요. 반장이 <b>정무직</b>, 오래 계신 선생님이 <b>직업관료</b>예요.',
+b:`<table><tr><th></th><th>정무직</th><th>직업관료</th></tr>
+<tr><th>있는 기간</th><td>짧아요</td><td>길어요 (신분 보장)</td></tr>
+<tr><th>보는 눈</th><td><b>단기</b></td><td><b>장기</b></td></tr>
+<tr><th>바라는 것</th><td>대통령의 꿈(정책비전)에 맞춘 <b>변화</b></td><td>제도를 튼튼히 지키는 <b>중립적 공공봉사</b></td></tr>
+<tr><th>문제를 보는 안경</th><td><b>정치적 이념</b></td><td><b>직업적 전문성</b></td></tr>
+<tr><th>고를 때 중요한 것</th><td>국민과 정치권의 <b>정치적 반응</b></td><td><b>자기 기관</b>의 이익</td></tr></table>`,
+tr:'서류에서는 <b>안경을 서로 바꿔치기</b>해요. 전문성 안경은 직업관료, 이념 안경은 정무직이 쓰고 있는지 확인하세요.',
+me:'<b>정</b>무직은 <b>정</b>치적 이념, <b>직</b>업관료는 <b>직</b>업적 전문성. 첫 글자가 같아요!',
+w:[['직업관료','시험으로 들어와 오래 일하는 공무원'],['중립적','어느 편도 들지 않는 것']]},
+{id:'b3',t:'높은 자리에 사람 앉히기',
+ez:'고위공무원 자리는 다른 기관 사람에게도, 안에 있는 사람에게도 열려 있어요.',
+st:'우리 반 축구팀 감독이 선수를 고를 때, 우리 반 친구만 볼 수 있다면 좋은 선수를 놓치겠죠? 그래서 <b>옆 반 친구도</b> 추천할 수 있게 했어요. 물론 <b>우리 반 친구도</b> 뽑을 수 있고요.',
+b:`<ol><li><b>실력 기준은 인사혁신처장이 정해요.</b> 고위공무원이 갖춰야 할 능력과 자질을 정하고, 후보자를 평가해서 새로 뽑을 때나 승진시킬 때 써요.</li>
+<li><b>장관은 다른 기관 공무원도 추천할 수 있어요.</b> 고위공무원단 일반직 자리에 “이 사람을 뽑아 주세요” 하는 것을 <b>임용제청</b>이라고 해요. 우리 부처 사람이 아니어도 괜찮아요.</li>
+<li><b>개방형직위는 안팎 모두에게 열려요.</b> 공무원이 아닌 바깥 전문가도, 이미 안에서 일하는 공무원도 지원할 수 있어요.</li></ol>`,
+tr:'① ‘개방형’이니까 바깥 사람만 된다? 아니에요. <b>안쪽 사람도</b> 돼요. ② 다른 기관 사람은 추천할 수 없다? 아니에요. <b>할 수 있어요.</b>',
+w:[['제청','“이렇게 해 주세요” 하고 높은 사람에게 정식으로 부탁하는 것'],['적격자','그 자리에 알맞은 사람'],['인사혁신처','공무원 뽑기·월급·승진을 맡는 나라 기관']]}
+]},
+{c:'고위공무원단·연봉·역량',p:[
+{id:'c1',t:'고위공무원단이란?',
+ez:'나라의 높은 간부들을 부처 구분 없이 한 팀으로 묶은 제도예요.',
+st:'각 반 반장들을 모아 <b>‘학교 대표팀’</b>을 만들었어요. 이 팀에서는 “너 몇 학년이야?”가 아니라 <b>“너 무슨 일을 맡았고, 얼마나 잘했어?”</b>를 물어요.',
+b:`<p>중앙부처의 실장·국장급 간부가 여기에 들어가요. 관리하는 기준이 네 가지예요.</p>
+<table><tr><th class="g">○ 역량</th><td>일을 잘해 낼 능력이 있나?</td></tr><tr><th class="g">○ 성과와 책임</th><td>결과가 어땠고, 책임을 지나?</td></tr><tr><th class="g">○ 개방과 경쟁</th><td>안팎의 사람이 함께 겨루나?</td></tr><tr><th class="r">✕ 계급</th><td>1급, 2급 하는 <b>계급을 없애고</b> 맡은 일(직무)로 봐요.</td></tr></table>`,
+tr:'높은 사람들의 모임이라서 계급이 중요할 것 같죠? 반대예요. <b>계급 중심을 버리려고</b> 만든 제도예요.',
+me:'고위공무원단은 <b>역·성·개</b>: <b>역</b>량, <b>성</b>과와 책임, <b>개</b>방과 경쟁. 계급은 없어요.',
+w:[['직무','맡아서 하는 일'],['성과','일해서 얻은 결과']]},
+{id:'c2',t:'고위공무원의 연봉',
+ez:'기본연봉 = 기준급(나) + 직무급(일)',
+st:'아이스크림 가게에서 일한다고 해 봐요. <b>오래 일하고 잘해 온 만큼</b> 주는 돈이 있고, <b>오늘 맡은 일이 얼마나 힘든지</b>에 따라 주는 돈이 있어요. 앞의 것이 기준급, 뒤의 것이 직무급이에요.',
+b:`<div class="sum"><div><b>기준급</b><small>‘나’를 봐요</small>내 경력과<br>지금까지 쌓은 성과</div><i>+</i><div><b>직무급</b><small>‘일’을 봐요</small>일의 어려움과<br>책임 (직무등급)</div><i>=</i><div><b>기본연봉</b></div></div>
+<p>여기에 그해 성적에 따른 <b>성과연봉</b>이 더해져요. 그래서 이름이 <b>직무성과급적 연봉제</b>예요.</p>
+<p><b>예외가 있어요.</b> 대통령경호처 직원 중 별정직인 고위공무원은 이 연봉제가 아니라 <b>호봉제</b>를 써요. 그러니 “고위공무원단 <b>모두</b>에게 적용”은 틀린 말이에요.</p>`,
+tr:'‘모든’, ‘반드시’, ‘항상’ 같은 말이 보이면 예외가 없는지 꼭 의심하세요.',
+me:'기<b>준</b>급은 내가 쌓아 온 수<b>준</b>, <b>직무</b>급은 맡은 <b>직무</b>',
+w:[['연봉','1년 동안 받는 월급을 모두 합친 것'],['호봉제','해가 지날수록 월급이 계단처럼 오르는 방식'],['곤란성','얼마나 어려운지']]},
+{id:'c3',t:'역량평가',
+ez:'일을 아주 잘하는 사람의 행동을, 여러 평가자가 함께 보고 점수를 매겨요.',
+st:'축구 대표를 뽑을 때 시험지로 뽑지 않죠? 실제로 뛰게 하고, <b>심사위원 여러 명</b>이 지켜본 뒤 <b>서로 의논해서</b> 점수를 정해요.',
+b:`<ul><li><b>역량</b>은 보통 사람이 아니라 <b>우수한 성과를 내는 사람</b>의 행동 특성과 태도예요.</li><li>평가자는 <b>여러 명</b>이고, 모두 <b>훈련</b>을 받았어요. 역할을 맡겨 행동을 관찰한 뒤 <b>합의</b>해서 결과를 정해요.</li></ul>
+<p><b>고위공무원단 역량 6가지</b></p><div class="chips"><span>문제인식</span><span>전략적 사고</span><span>성과지향</span><span>변화관리</span><span>고객만족</span><span>조정·통합</span></div>
+<p><b>순서가 중요해요</b></p><div class="flow"><span>후보자 교육과정</span><i>→</i><span>역량평가 통과</span><i>→</i><span>고위공무원단 후보자</span></div>
+<p>수업을 먼저 듣고, 그다음에 시험을 봐요.</p>`,
+tr:'① ‘<b>평균적인</b> 성과자’가 아니라 <b>우수</b> 성과자예요. ② 역량평가를 먼저 하고 교육을 듣는다고 쓰면 <b>순서가 거꾸로</b>예요.',
+me:'6가지 역량은 <b>문·전·성·변·고·조</b>. “<b>문전성</b>시를 이루니 <b>변</b>하<b>고 조</b>정하자”',
+w:[['합의','서로 이야기해서 생각을 하나로 모으는 것'],['조정·통합','다투는 의견을 맞춰 하나로 묶는 것']]}
+]},
+{c:'징계·신분보장',p:[
+{id:'d1',t:'징계 6단계',
+ez:'잘못한 크기에 따라 벌이 여섯 계단으로 커져요.',
+st:'교실 규칙을 어겼을 때를 떠올려 보세요. 말로 혼나기 → 간식 줄이기 → 잠시 활동 못 하기 → 한 학년 내려가기 → 나가기. 뒤로 갈수록 무거워요.',
+b:`<div class="stair"><div style="--n:0"><b>견책</b> 잘못을 <b>훈계하고 회개</b>하게 해요. 돈도 안 깎이고 일도 계속해요.</div>
+<div style="--n:1"><b>감봉</b> <b>1~3개월</b> 동안 월급의 <b>3분의 1</b>을 깎아요. 일은 계속해요.</div>
+<div style="--n:2"><b>정직</b> <b>1~3개월</b> 동안 일을 못 하고 월급은 <b>전액</b> 깎여요. <b>공무원 신분은 남아요.</b></div>
+<div style="--n:3"><b>강등</b> 계급이 하나 내려가요. 3개월 동안 일도 월급도 없어요.</div>
+<div style="--n:4"><b>해임</b> 공무원을 그만두게 해요. 3년 동안 다시 될 수 없어요.</div>
+<div style="--n:5"><b>파면</b> 가장 무거워요. 5년 동안 다시 될 수 없고 퇴직금과 연금도 깎여요.</div></div>
+<p>감봉은 피자 3조각 중 1조각을 못 먹는 것, 정직은 피자를 통째로 못 먹는 거예요.</p>
+<p><b>휴직 중이면 벌도 잠깐 멈춰요.</b> 이미 쉬면서 일을 안 하는 사람에게 “일하지 마!”라고 하면 벌이 안 되겠죠? 그래서 강등·정직·감봉은 휴직이 끝나고 돌아온 뒤에 이어서 집행해요.</p>`,
+tr:'감봉은 <b>3분의 1</b>, 정직은 <b>전액</b>. 기간은 둘 다 1~3개월이에요. 숫자를 서로 바꿔 놓은 서류를 조심하세요.',
+me:'무거운 순서로 <b>파·해·강·정·감·견</b>',
+w:[['훈계','잘못을 타이르며 가르치는 것'],['전과(前過)','전에 저지른 잘못'],['휴직','공무원 신분은 두고 얼마 동안 쉬는 것'],['집행','정해진 벌을 실제로 하는 것']]},
+{id:'d2',t:'그만두는 것과 잠깐 멈추는 것',
+ez:'당연퇴직과 직권면직은 끝, 직위해제는 잠깐 멈춤이에요.',
+st:'놀이기구를 타는데 ① 이용 시간이 끝나서 <b>저절로</b> 내리는 것, ② 직원이 규칙에 따라 <b>내리게 하는</b> 것, ③ 표는 그대로 두고 <b>잠깐 옆에 서 있게</b> 하는 것은 모두 달라요.',
+b:`<table><tr><th></th><th>어떻게?</th><th>신분은?</th></tr>
+<tr><th>① 당연퇴직</th><td>법에 적힌 일이 생기면 <b>따로 처분하지 않아도 저절로</b> 끝나요.<small>예: 죄를 지어 징역형이 확정됐을 때</small></td><td class="r">사라져요</td></tr>
+<tr><th>② 직권면직</th><td>법에 적힌 일이 생겼을 때 <b>임용권자가 일방적으로</b> 끝내요. 본인이 동의하지 않아도 돼요.<small>예: 자리가 없어지고 옮길 곳도 없을 때</small></td><td class="r">사라져요</td></tr>
+<tr><th>③ 직위해제</th><td>능력이 부족하거나 근무성적이 아주 나쁠 때 등에 <b>일만 못 하게</b> 해요.</td><td class="g">남아 있어요</td></tr></table>
+<p>직위해제에서 ‘직위’는 앉아 있던 <b>자리</b>예요. 의자만 잠깐 빼는 것이지 학교에서 내보내는 것이 아니에요.</p>`,
+tr:'직위해제와 정직은 둘 다 신분이 남고 일을 못 해요. 하지만 <b>직위해제는 징계 6가지에 없어요.</b>',
+me:'<b>당연</b>히 저절로 = 당연퇴직, 임용권자의 <b>직권</b>으로 = 직권면직',
+w:[['소멸','사라져 없어지는 것'],['일방적','상대에게 묻지 않고 한쪽이 정하는 것'],['처분','기관이 공식적으로 내리는 결정']]},
+{id:'d3',t:'강임과 강등은 달라요',
+ez:'둘 다 한 계단 내려가지만, 강등은 벌이고 강임은 벌이 아니에요.',
+st:'동생네 반이 없어져서 동생이 어쩔 수 없이 아래 반으로 옮겼어요. 잘못한 게 없죠? 이게 <b>강임</b>이에요. 규칙을 크게 어겨서 아래 반으로 내려갔다면 <b>강등</b>이고요.',
+b:`<table><tr><th></th><th>강임</th><th>강등</th></tr><tr><th>무엇?</th><td>자리를 옮기는 <b>인사이동</b></td><td>잘못에 대한 <b>징계</b></td></tr><tr><th>왜?</th><td>자리가 없어지거나 본인이 원할 때</td><td>잘못을 했을 때</td></tr><tr><th>결과</th><td>아래 직급으로 임명</td><td>한 계급 아래로 + 3개월 일과 월급 정지</td></tr></table>`,
+tr:'‘한 계급 아래로 내린다’까지만 읽고 도장을 찍으면 안 돼요. 뒤에 <b>징계</b>라고 써 있는지 끝까지 읽으세요.',
+me:'강<b>등</b>은 <b>등</b>짝 맞는 벌, 강<b>임</b>은 <b>임</b>명(새 자리 주기)'},
+{id:'d4',t:'억울할 때: 소청심사와 고충심사',
+ez:'벌이 억울하면 소청, 일터가 힘들면 고충이에요.',
+st:'선생님이 잘못 알고 나에게 벌을 줬다면 “다시 봐 주세요!”라고 하겠죠? 이게 <b>소청</b>이에요. “교실이 너무 추워요, 짝꿍과 힘들어요”는 <b>고충</b>이고요.',
+b:`<table><tr><th></th><th>소청심사</th><th>고충심사</th></tr><tr><th>언제?</th><td>징계처럼 <b>내 뜻과 다른 불이익 처분</b>을 받았을 때</td><td>근무조건, 인사관리, 생활 문제로 힘들 때</td></tr><tr><th>무엇을?</th><td>처분에 불복해 이의를 내면 <b>심사해서 결정</b>해요</td><td>고민을 듣고 고칠 방법을 찾아요</td></tr></table>
+<p><b>중앙고충심사위원회</b>는 공무원 인사를 맡는 중앙인사관장기관(행정부는 <b>인사혁신처</b>)에 두어요. 실제 일은 <b>소청심사위원회</b>가 맡아서 해요.</p>`,
+tr:'고충심사 기관을 <b>행정자치부</b>(지금의 행정안전부)에 둔다고 쓰면 틀려요. 공무원 인사 담당은 <b>인사혁신처</b>예요.',
+w:[['불복','결정을 받아들이지 않는 것'],['이의','“그건 아니에요” 하는 다른 의견'],['고충','괴롭고 힘든 사정']]},
+{id:'d5',t:'힘이 나게 하는 제도: 제안과 성과상여금',
+ez:'좋은 생각을 내면 상을 주고, 잘한 만큼 더 줘요.',
+st:'“급식 줄을 두 줄로 서면 빨라요!”라고 좋은 생각을 낸 친구에게 학교가 <b>칭찬 스티커도 주고 문화상품권도</b> 줬어요. 둘 중 하나만 줘야 한다는 법은 없어요.',
+b:`<ul><li><b>공무원 제안제도</b>: 일을 더 잘할 방법을 내는 제도예요. 우수한 제안을 내면 <b>인사상 특전</b>(승진 등에 유리하게)도, <b>상여금</b>(돈)도 줄 수 있어요.</li><li><b>성과상여금</b>: 오래 다녔다고 똑같이 주지 않고 <b>일을 잘한 사람에게 더</b> 줘요. 사람과 나이(연공) 중심이던 것을 <b>성과 중심</b>으로 바꾸려는 제도예요.</li></ul>`,
+tr:'이름에 ‘<b>성과</b>’가 들어간 제도를 ‘사람과 연공 중심’이라고 설명하면 앞뒤가 안 맞아요.',
+w:[['특전','특별히 주는 좋은 대우'],['상여금','월급과 별도로 더 주는 돈. 보너스'],['연공','한곳에서 오래 일한 햇수와 공']]}
+]},
+{c:'인사이동·인사기관',p:[
+{id:'e1',t:'직군 · 직렬 · 직류 · 직급',
+ez:'직군이 가장 크고, 그 안에 직렬, 그 안에 직류가 있어요.',
+st:'큰 마트를 생각해 보세요. <b>식품관</b>(직군) 안에 <b>과일 코너</b>(직렬)가 있고, 그 안에 <b>사과 칸</b>(직류)이 있어요. 사과마다 붙은 <b>특·상·보통 등급표</b>가 직급이에요.',
+b:`<div class="nest"><b>직군</b> 행정직군<div><b>직렬</b> 행정직렬<div><b>직류</b> 일반행정 직류</div></div></div>
+<table><tr><th>직군</th><td>일의 <b>성질</b>이 비슷한 <b>직렬</b>의 묶음</td></tr><tr><th>직렬</th><td>일의 <b>종류</b>는 비슷하지만 <b>책임과 어려움이 다른 직급</b>의 묶음<small>같은 행정 일이라도 9급과 5급은 책임이 달라요</small></td></tr><tr><th>직류</th><td>같은 직렬 안에서 <b>담당 분야</b>가 같은 일의 묶음</td></tr><tr><th>직급</th><td>일의 종류, 어려움, 책임이 모두 비슷한 자리의 묶음</td></tr></table>`,
+tr:'직렬 설명에서 책임과 어려움이 ‘<b>다른</b>’이 맞아요. 9급부터 위까지 한 줄로 서 있는 <b>사다리</b>라고 생각하면 쉬워요.',
+me:'큰 것부터 <b>군 → 렬 → 류</b>. “<b>군</b>인이 줄(<b>렬</b>)을 서서 종<b>류</b>별로”'},
+{id:'e2',t:'자리를 옮기는 네 가지 방법',
+ez:'직렬이 바뀌면 전직, 자리만 바뀌면 전보예요.',
+st:'축구부 친구가 <b>농구부로</b> 옮기면 전직, 축구부 안에서 <b>공격수가 수비수로</b> 바뀌면 전보예요.',
+b:`<table><tr><th>전직</th><td><b>직렬을 다르게</b> 임명해요.<small>행정직렬 → 사회복지직렬</small></td></tr><tr><th>전보</th><td><b>같은 직급</b> 안에서 맡은 자리(보직)만 바꿔요. <b>고위공무원단 직위끼리</b> 옮기는 것도 전보예요.<small>총무과 7급 → 세무과 7급</small></td></tr><tr><th>강임</th><td>아래 직급으로 내려가요. 같은 직렬에 내려갈 자리가 없으면 <b>다른 직렬의 아래 직급</b>으로도 갈 수 있어요.</td></tr><tr><th>전입</th><td>다른 지방자치단체 공무원을 데려와요. 그 사람이 <b>원래 있던 곳의 장</b>(시장·도지사 또는 지방의회 의장)의 <b>동의</b>가 꼭 필요해요.</td></tr></table>
+<p>전입은 다른 학교 친구를 데려올 때 그 학교 교장 선생님께 허락을 받는 것과 같아요.</p>`,
+tr:'<b>전직과 전보의 뜻을 바꿔치기</b>한 서류가 자주 와요. 그리고 강임은 같은 직렬에 자리가 없다고 <b>막히지 않아요.</b>',
+me:'전<b>직</b>은 <b>직</b>렬이 바뀌고, 전<b>보</b>는 <b>보</b>직이 바뀐다',
+w:[['보직','맡은 자리와 일'],['임명','“이 일을 맡으세요” 하고 정해 주는 것']]},
+{id:'e3',t:'중앙인사기관의 모양',
+ez:'“독립했나?”와 “혼자 정하나, 여럿이 정하나?” 두 가지만 물어보면 돼요.',
+st:'반 규칙을 정할 때, 선생님과 떨어진 <b>학생 위원회가 투표</b>로 정하는 방법이 있고, 선생님이 뽑은 <b>부장 한 명이 바로</b> 정하는 방법이 있어요. 위원회는 공정하지만 느리고, 부장 혼자는 빠르지만 친한 친구 편을 들 수 있어요.',
+b:`<table><tr><th></th><th>여럿이 합의</th><th>한 사람이 결정</th></tr><tr><th>독립 ○</th><td><b>독립합의형</b><br>(위원회형)</td><td>독립단독형<br><small>섞인 모양</small></td></tr><tr><th>독립 ✕</th><td>비독립합의형<br><small>섞인 모양</small></td><td><b>비독립단독형</b><br>(집행부형)</td></tr></table>
+<table><tr><th></th><th>독립합의형</th><th>비독립단독형</th></tr><tr><th>좋은 점</th><td>엽관주의를 막고 <b>실적제</b> 발전에 유리</td><td><b>책임이 분명</b>하고 결정이 <b>빨라요</b></td></tr><tr><th>아쉬운 점</th><td>여럿이 정해서 <b>누구 책임인지 흐릿</b></td><td>아는 사람을 앉히는 <b>정실화를 막기 어려워요</b></td></tr><tr><th>보기</th><td>옛 미국 연방인사위원회</td><td>미국 <b>인사관리처</b>, 영국 <b>공무원 장관실</b>, 우리나라 <b>인사혁신처</b></td></tr></table>
+<p>정부가 커지면 사람을 계획 있게 쓰는 일(전략적 인적자원관리)이 중요해져요. 그래서 중앙인사기관도 더 중요해져요.</p>`,
+tr:'독립단독형이 ‘섞인 모양(절충형)’이라는 말은 <b>맞아요.</b> 틀린 곳은 <b>보기</b>예요. 미국 인사관리처와 영국 공무원 장관실은 <b>비독립단독형</b>이에요.',
+me:'미국·영국·우리나라는 모두 <b>비독립단독형</b>',
+w:[['정실화','실력보다 친한 사이를 먼저 보고 자리를 주는 것'],['절충','두 가지를 알맞게 섞는 것'],['집행부','대통령이나 총리 아래에서 실제 일을 하는 쪽']]}
+]},
+{c:'임용원칙·대표관료제',p:[
+{id:'f1',t:'엽관주의: 선거에서 도운 사람에게 자리를',
+ez:'선거에서 이긴 쪽이 자기를 도운 사람에게 공직을 줘요.',
+st:'회장 선거에서 이긴 친구가 “날 도와준 너희가 총무, 서기를 맡아 줘!”라고 했어요. 시험은 안 봤어요. 손발은 척척 맞지만, 글씨를 못 쓰는 친구가 서기가 될 수도 있어요.',
+b:`<p>‘엽관’은 <b>관직을 사냥한다</b>는 뜻이에요. 선거에서 이기면 관직이 사냥감처럼 이긴 쪽 차지가 돼요.</p>
+<table><tr><th>뽑는 기준</th><td><b>정당에 대한 충성</b>과 선거에서 도운 정도. 능력이나 기술이 기준이 아니에요.</td></tr><tr><th>좋은 점</th><td>① 같은 편이 일하니 지도자의 <b>국정 지도력이 강해져요</b><br>② 선거 결과가 바로 반영되어 <b>국민 요구에 잘 반응</b>(대응성)해요<br>③ <b>정당정치가 발달</b>해요</td></tr><tr><th>나쁜 점</th><td>실력 없는 사람이 들어올 수 있고, 선거 때마다 사람이 바뀌어 행정이 불안정해요</td></tr></table>`,
+tr:'나쁜 제도 같아서 지도력도 약하게 할 것 같죠? 반대로 <b>강하게</b> 해요.',
+me:'엽관주의의 좋은 점은 <b>지·대·정</b>: <b>지</b>도력, <b>대</b>응성, <b>정</b>당정치',
+w:[['정당','정치 생각이 비슷한 사람들의 모임'],['국정 지도력','나라 일을 이끌어 가는 힘'],['대응성','국민이 바라는 것에 잘 답하는 정도']]},
+{id:'f2',t:'실적주의: 시험과 실력으로',
+ez:'누구에게나 기회를 똑같이 주고, 실력으로 뽑아요.',
+st:'이번에는 학교가 “서기를 하고 싶은 사람은 <b>누구나</b> 글씨 시험을 보세요!”라고 했어요. 친한 사이여도 소용없고, 시험을 잘 본 사람이 뽑혀요.',
+b:`<table><tr><th></th><th>엽관주의</th><th>실적주의</th></tr><tr><th>기준</th><td>정당 충성</td><td><b>능력·자격·성적</b></td></tr><tr><th>기회</th><td>이긴 쪽에게</td><td><b>누구나 똑같이</b> (기회균등)</td></tr><tr><th>행정</th><td>자주 바뀜</td><td><b>능률적, 공정, 안정적</b></td></tr><tr><th>대응성</th><td><b>높음</b></td><td>낮아질 수 있음</td></tr><tr><th>정당정치</th><td><b>발달에 도움</b></td><td>도움 안 됨</td></tr></table>
+<p><b>왜 실적주의는 대응성이 낮아질까요?</b> 신분이 보장되니 선거 결과가 어떻든 자리를 지켜요. 그래서 국민의 새로운 요구에 느리게 움직일 수 있어요.</p>`,
+tr:'실적주의의 좋은 점 사이에 <b>정당정치 발달</b>이나 <b>대응성</b>을 슬쩍 끼워 넣어요. 둘은 <b>엽관주의</b>의 좋은 점이에요.',
+me:'실적주의의 좋은 점은 <b>기·능·공·안</b>: <b>기</b>회균등, <b>능</b>률, <b>공</b>정, <b>안</b>정',
+w:[['능률','적은 힘으로 많은 일을 해내는 것'],['공직','공무원의 자리']]},
+{id:'f3',t:'대표관료제: 사회를 닮은 공무원',
+ez:'공무원 모임이 우리 사회의 축소판이 되게 뽑자는 생각이에요.',
+st:'우리 반에 안경 쓴 친구, 키 작은 친구, 전학 온 친구가 있어요. 학급 임원이 모두 키 큰 친구라면 “뒷자리에서는 칠판이 안 보여요”를 모를 수 있어요. 그래서 <b>여러 친구가 골고루</b> 임원이 되게 하자는 거예요.',
+b:`<p><b>왜 나왔을까요?</b> 시험으로만 뽑는 <b>실적주의</b>에서는 형편이 좋은 사람들만 많이 들어올 수 있어요. 그 부족함을 채우려고 나왔어요.</p>
+<div class="flow"><span><b>소극적 대표</b><br>생김새가 닮음<br><small>성별·지역·장애 비율</small></span><i>→</i><span><b>적극적 대표</b><br>행동으로 대변<br><small>그 집단을 위해 일함</small></span></div>
+<p>대표관료제는 두 가지를 <b>그럴 거라고 믿고</b> 시작해요(가정).</p>
+<ul><li>소극적 대표가 되면 적극적 대표로 <b>이어질 것</b>이다.</li><li>공무원이 되기 <b>전에</b> 자라며 배운 것(사회화)이, 된 <b>후의</b> 행동을 <b>자동으로 보장</b>할 것이다.</li></ul>
+<p><b>아쉬운 점</b>: 자리를 미리 나눠 주는 <b>할당제</b>가 될 수 있고, 점수가 높은데 떨어지는 사람이 생기는 <b>역차별</b> 문제가 생겨요. 그래서 실력으로만 뽑자는 <b>실적주의와 부딪쳐요.</b></p>
+<p>우리나라는 <b>균형인사제도</b>로 이 생각을 쓰고 있어요. 양성채용목표제, 장애인 의무고용제, 지방인재·저소득층 지원이 그 예예요. 자세한 것은 11장에 있어요.</p>`,
+tr:'① 역차별을 <b>줄여 주는</b> 게 아니라 <b>일으킬 수</b> 있어요. ② <b>엽관주의</b>가 아니라 <b>실적주의</b>의 부족함을 채우려고 나왔어요. ③ 실적주의 이념에 <b>맞지 않아요.</b>',
+me:'소극은 <b>닮기</b>, 적극은 <b>돕기</b>',
+w:[['관료제','공무원 조직'],['사회화','자라면서 생각과 행동을 배우는 것'],['역차별','한쪽을 도우려다 다른 쪽이 손해를 보는 것']]}
+]},
+{c:'직위분류·직무평가',p:[
+{id:'g1',t:'직위분류제: 일에 이름표 붙이기',
+ez:'사람이 아니라 일의 종류와 수준을 보고 자리를 나눠요.',
+st:'식당 주방에 “<b>칼질 담당</b>, <b>국물 담당</b>, <b>설거지 담당</b>”이라는 이름표가 자리마다 붙어 있어요. 사람이 오기 전에 자리부터 정해 두고, 그 일을 잘하는 사람을 앉혀요.',
+b:`<p><b>좋은 점</b></p><ul><li>일이 어려울수록 많이 받아요. <b>업무 난이도에 따른 보상</b>이에요.</li><li>같은 일만 하니 <b>전문성</b>이 높아져요.</li><li>누가 무슨 일을 하는지 <b>경계가 분명</b>해요.</li><li>누가 무엇을 더 배워야 하는지(<b>교육훈련 수요</b>), 몇 명이 필요한지(<b>정원관리</b>) 알기 쉬워요.</li></ul>
+<p><b>아쉬운 점</b></p><ul><li>칼질 담당에게 “오늘은 국물 좀 봐 줘”가 어려워요. 이것을 <b>인력 배치의 신축성 부족</b>이라고 해요.</li></ul>`,
+tr:'직위분류제의 <b>좋은 점을 나쁜 점처럼</b> 쓴 서류를 조심하세요. 전문성은 높고 경계는 분명해요. ‘계급 간 차별’은 <b>계급제</b>의 아쉬운 점이에요.',
+me:'직위분류제의 약점 하나만 기억! <b>“자리를 못 바꿔요”</b>',
+w:[['신축성','고무줄처럼 늘었다 줄었다 하는 성질'],['난이도','어렵고 쉬운 정도'],['정원','일할 사람 수를 미리 정해 둔 것']]},
+{id:'g2',t:'직무분석과 직무평가',
+ez:'분석은 “무슨 일이야?”, 평가는 “얼마나 중요하고 어려워?”예요.',
+st:'장난감 상자를 정리해요. 먼저 <b>자동차끼리, 인형끼리</b> 종류별로 나눠요(분석). 그다음 자동차끼리 놓고 <b>더 비싼 것, 덜 비싼 것</b> 순서를 매겨요(평가).',
+b:`<table><tr><th></th><th>직무분석</th><th>직무평가</th></tr><tr><th>묻는 것</th><td>무슨 일을 하나?</td><td>얼마나 어렵고 책임이 큰가?</td></tr><tr><th>하는 일</th><td>일의 내용과 <b>종류</b>를 조사</td><td><b>곤란성·책임성</b>으로 <b>상대적 가치</b>를 정함</td></tr><tr><th>만드는 것</th><td>직렬·직군 (세로 줄)</td><td>등급 (가로 줄), 월급의 기준</td></tr><tr><th>순서</th><td>먼저</td><td>나중</td></tr></table>`,
+tr:'‘<b>곤란성, 책임성, 상대적 가치</b>’라는 말이 나오면 무조건 <b>직무평가</b>예요.',
+me:'분석은 <b>종류</b>, 평가는 <b>가치</b>',
+w:[['상대적 가치','다른 것과 견주어 본 중요한 정도']]},
+{id:'g3',t:'직무평가 네 가지 방법',
+ez:'쉬운 방법 두 개(서열·분류)와 점수로 따지는 방법 두 개(점수·요소비교)가 있어요.',
+st:'그림 대회 심사를 네 가지로 해 볼게요. <b>서열법</b>: 그림을 늘어놓고 1등, 2등을 정해요. <b>분류법</b>: “상·중·하” 설명표를 먼저 만들고 맞는 칸에 넣어요. <b>점수법</b>: 색칠 30점, 생각 40점으로 매겨 더해요. <b>요소비교법</b>: 대표 그림 몇 장을 정해 놓고 항목마다 견줘 봐요.',
+b:`<table><tr><th></th><th>숫자 안 씀<small>비계량적</small></th><th>숫자 씀<small>계량적</small></th></tr><tr><th>일과 일을<br>비교</th><td><b>서열법</b></td><td><b>요소비교법</b></td></tr><tr><th>일과 기준표를<br>비교</th><td><b>분류법</b></td><td><b>점수법</b></td></tr></table>
+<ul><li><b>서열법</b>: 간단하고 돈이 적게 들어요. 대신 “내 생각엔 이게 1등” 하는 <b>주관</b>이 끼기 쉬워요. 일의 수가 적은 <b>작은 조직</b>에 알맞아요.</li>
+<li><b>분류법</b>: <b>등급기준표를 먼저</b> 만들어요. 표가 완성되기 전에는 평가하면 안 돼요. 칸도 없는데 넣을 수는 없으니까요.</li>
+<li><b>점수법</b>: 항목마다 점수를 매겨 <b>더해요</b>. 표를 만들고 하나하나 매기느라 <b>시간과 노력이 많이</b> 들어요. 그리고 “왜 색칠은 30점이야?”에 딱 떨어지는 답이 없어요. 숫자를 써도 <b>이론적으로 증명되지는 않아요.</b></li>
+<li><b>요소비교법</b>: <b>기준직무</b>(대표가 되는 일)를 정하고, 평가할 일과 항목마다 비교해요. 복잡해서 널리 쓰이지는 않아요.</li></ul>`,
+tr:'① 서열법이 주관을 <b>없애 준다</b>? 아니에요. ② 점수법이 시간이 <b>적게</b> 든다? 아니에요. ③ 요소비교법이 간단해서 <b>가장 많이</b> 쓰인다? 아니에요.',
+me:'숫자 없는 <b>서·분</b>, 숫자 쓰는 <b>점·요</b>. 기준표 쓰는 건 <b>분·점</b>',
+w:[['주관','자기 혼자만의 생각'],['계량','수로 재는 것'],['기준직무(key job)','비교의 잣대가 되는 대표 일']]}
+]},
+{c:'근무성적평정',p:[
+{id:'h1',t:'근무성적평정이란?',
+ez:'공무원의 성적표예요. 실적과 능력은 물론 적성과 태도도 봐요.',
+st:'통지표에 국어·수학 점수만 있나요? “수업 태도가 바릅니다”, “만들기를 잘합니다”도 적혀 있죠. 공무원 성적표도 비슷해요.',
+b:`<p><b>누가 어떤 평가를 받나요?</b></p>
+<table><tr><th>4급 이상<small>높은 자리</small></th><td><b>성과계약 등 평가</b> (직무성과계약제)<small>윗사람과 “올해 이걸 해낼게요” 약속하고 지켰는지 봐요</small></td></tr><tr><th>5급 이하<small>6급 이하도 여기</small></th><td><b>근무성적평가</b></td></tr></table>
+<p><b>적는 방법 두 가지</b></p>
+<ul><li><b>중요사건기록법</b>: <b>평정하는 윗사람</b>이 “3월 2일, 민원인을 끝까지 도와줌”처럼 중요한 사건을 적어 두었다가 평가해요.</li><li><b>자기평정법</b>: <b>평정받는 본인</b>이 자기가 한 일을 스스로 보고해요.</li></ul>`,
+tr:'“스스로 보고한다”는 <b>자기평정법</b>이에요. 중요사건기록법은 <b>윗사람</b>이 적어요. 그리고 성과계약은 <b>높은 자리</b>만 해요.',
+w:[['평정','평가해서 점수를 정하는 것'],['평정자','점수를 주는 사람'],['피평정자·평정대상자','점수를 받는 사람'],['적성','어떤 일이 잘 맞는 성질']]},
+{id:'h2',t:'점수가 한쪽에 몰리는 실수',
+ez:'다들 가운데면 집중화, 다들 높으면 관대화, 다들 낮으면 엄격화예요.',
+st:'선생님이 전학 온 친구들을 잘 몰라요. 그래서 모두에게 “보통”을 줬어요. 이게 <b>집중화</b>예요. 마음이 약해서 모두 “참 잘했어요”면 <b>관대화</b>, 무서운 선생님이라 모두 “노력 필요”면 <b>엄격화</b>고요.',
+b:`<div class="bars"><div><p>${[8,20,92,20,8].map(h=>`<i style="height:${h}%"></i>`).join('')}</p><b>집중화</b><small>가운데로 몰림</small></div><div><p>${[4,8,18,60,92].map(h=>`<i style="height:${h}%"></i>`).join('')}</p><b>관대화</b><small>높은 쪽으로 몰림</small></div><div><p>${[92,60,18,8,4].map(h=>`<i style="height:${h}%"></i>`).join('')}</p><b>엄격화</b><small>낮은 쪽으로 몰림</small></div></div><p class="cap">막대는 왼쪽이 낮은 점수, 오른쪽이 높은 점수</p>
+<p><b>집중화는 언제 생기나요?</b> 평정자가 그 사람을 <b>잘 모를 때</b> 생기기 쉬워요. 모르니까 안전하게 가운데를 주는 거예요.</p>
+<p><b>어떻게 막나요?</b> <b>강제배분법</b>을 써요. “수 20%, 우 40%, 양 30%, 가 10%”처럼 <b>등급마다 사람 비율을 미리 정해</b> 두면 모두에게 높은 점수를 줄 수 없어요.</p>`,
+me:'<b>집중</b>은 가운데, <b>관대</b>는 후하게, <b>엄격</b>은 짜게',
+w:[['관대','마음이 너그러운 것'],['경향','한쪽으로 기우는 버릇']]},
+{id:'h3',t:'마음이 일으키는 실수',
+ez:'어떤 이유로 잘못 봤는지를 찾으면 오류 이름이 나와요.',
+st:'돋보기에 얼룩이 묻어 있으면 세상이 다 얼룩져 보여요. 평가하는 사람 마음에도 이런 <b>얼룩</b>이 생겨요. 얼룩마다 이름이 있어요.',
+b:`<table><tr><th>이름</th><th>마음속 말</th></tr>
+<tr><th>선입견</th><td>“<b>좋은 대학</b>을 나왔으니 일도 잘할 거야.” 학교, 성별, 고향 같은 <b>고정관념</b>으로 짐작해요.</td></tr>
+<tr><th>연쇄효과<small>halo, 후광효과</small></th><td>“인사를 잘하네? 그럼 <b>일도, 책임감도</b> 다 좋겠지.” <b>한 항목</b>의 점수가 <b>다른 항목</b>으로 번져요.</td></tr>
+<tr><th>시간적 오류</th><td>“<b>처음</b>에 잘했어” = <b>첫머리 효과</b><br>“<b>요즘</b> 잘하네” = 막바지 효과<br>가운데 기간을 잊어요.</td></tr>
+<tr><th>대비오차</th><td>“<b>앞사람</b>보다 훨씬 낫네!” <b>다른 피평정자와 비교</b>해서 생겨요.</td></tr>
+<tr><th>총계적 오류<small>total error</small></th><td>어제는 후하게, 오늘은 짜게. <b>기준이 왔다 갔다</b> 해요.</td></tr>
+<tr><th>규칙적 오류</th><td>나는 <b>언제나</b> 짜게(또는 후하게) 줘. 버릇이 <b>일정</b>해요.</td></tr></table>`,
+tr:'<b>연쇄효과</b>는 항목이 번지는 것이고, <b>시간적 오류</b>는 처음이나 최근만 보는 거예요. 두 설명을 자주 섞어 놓아요.',
+me:'번지면 <b>연쇄</b>, 시간은 <b>첫·끝</b>, 옆사람과 비교는 <b>대비</b>, 들쭉날쭉은 <b>총계</b>',
+w:[['고정관념','사실을 보지 않고 미리 굳게 믿는 생각'],['연쇄','사슬처럼 줄줄이 이어지는 것']]}
+]},
+{c:'계급제·직업공무원제',p:[
+{id:'i1',t:'계급제와 직위분류제 비교',
+ez:'계급제는 사람, 직위분류제는 일을 봐요.',
+st:'<b>계급제</b>는 태권도 띠예요. 검은 띠면 어느 도장에 가도 검은 띠죠. 띠는 <b>사람</b>에게 붙어요. <b>직위분류제</b>는 극장 좌석표예요. 좌석 번호는 <b>자리</b>에 붙고, 앉는 사람이 바뀌어도 그대로예요.',
+b:`<table><tr><th></th><th>계급제</th><th>직위분류제</th></tr>
+<tr><th>기준</th><td><b>사람</b>의 자격·능력</td><td><b>일</b>(직무)의 속성</td></tr>
+<tr><th>키우는 사람</th><td><b>일반행정가</b><small>두루두루 아는 사람</small></td><td><b>전문행정가</b><small>한 가지를 깊이 아는 사람</small></td></tr>
+<tr><th>뽑는 문</th><td><b>폐쇄형</b><small>맨 아래부터 들어와 올라감</small></td><td><b>개방형</b><small>중간에도 들어옴</small></td></tr>
+<tr><th>자리 옮기기</th><td><b>쉬움</b> (탄력적, 융통성)</td><td>어려움</td></tr>
+<tr><th>월급</th><td>계급과 햇수</td><td><b>같은 일이면 같은 월급</b></td></tr>
+<tr><th>신분 보장</th><td><b>강함</b></td><td>약함</td></tr>
+<tr><th>직업공무원제</th><td><b>유리</b></td><td>불리</td></tr></table>
+<p><b>왜 직위분류제는 신분 보장이 약할까요?</b> 사람이 아니라 일에 자리가 붙어 있으니, 그 일이 없어지면 자리도 흔들리기 때문이에요.</p>`,
+tr:'표의 왼쪽 칸과 오른쪽 칸을 <b>통째로 바꿔</b> 놓은 서류가 와요. 먼저 “<b>사람이야, 일이야?</b>”를 물어보세요.',
+me:'계급제는 <b>사람·두루·닫힘·쉽게·강함</b>. 직위분류제는 모두 반대',
+w:[['폐쇄','문을 닫아 두는 것'],['융통성','상황에 맞게 바꿀 수 있는 것'],['속성','원래 가지고 있는 성질']]},
+{id:'i2',t:'직업공무원제',
+ez:'젊고 우수한 사람이 공직을 평생 직업으로 삼게 하는 제도예요.',
+st:'어릴 때 축구단에 들어와 은퇴할 때까지 한 팀에서 뛰는 선수를 떠올려 보세요. 팀을 사랑하고 규칙도 잘 지켜요. 그런데 <b>새 선수가 안 들어오면</b> 늘 하던 대로만 하게 돼요.',
+b:`<table><tr><th class="g">좋은 점</th><td>① 사람이 자주 안 바뀌어 <b>행정이 안정</b>돼요<br>② 평생 직업이라는 자부심으로 <b>높은 행동규범</b>을 지켜요</td></tr><tr><th class="r">아쉬운 점</th><td>① 바깥 사람이 중간에 못 들어와(폐쇄적 임용) 새 생각이 막히고 <b>보수화</b>돼요<br>② 여러 부서를 돌며 두루 배우니 <b>전문행정가</b>는 자라기 어려워요<br>③ 위로 갈 자리가 적어 <b>승진이 밀리고</b> 불만이 커져요</td></tr></table>`,
+tr:'<b>문을 닫으면 고여요.</b> 폐쇄적 임용이 보수화를 ‘막아 준다’거나 전문행정가를 ‘길러 준다’고 쓰면 틀려요. 자라는 것은 <b>일반행정가</b>예요.',
+me:'닫힌 문 → 고인 물 → <b>보수화</b>',
+w:[['보수화','새로운 것을 싫어하고 하던 대로만 하려는 것'],['승진적체','올라갈 사람은 많은데 자리가 없어 밀려 있는 것'],['행동규범','지켜야 할 바른 행동의 기준']]},
+{id:'i3',t:'직업공무원제의 약점 고치기',
+ez:'고인 물을 흐르게 하는 방법만 정답이에요.',
+st:'어항 물이 고이면 냄새가 나요. 고치려면 <b>새 물을 넣거나 묵은 물을 빼야</b> 해요. 어항에 뚜껑을 덮는 건 도움이 안 돼요.',
+b:`<table><tr><th>개방형 인사제도</th><td>바깥의 전문가가 중간 자리에도 들어와요. <b>새 물 넣기</b></td></tr><tr><th>계약제 임용</th><td>기간을 정해 계약하고 일해요. 평생 보장이 아니니 <b>긴장감</b>이 생겨요.</td></tr><tr><th>계급정년제</th><td>한 계급에서 정해진 기간 안에 승진하지 못하면 물러나요. <b>묵은 물 빼기</b></td></tr></table>
+<p><b>정치적 중립은 왜 아닐까요?</b> 정치적 중립은 “정권이 바뀌어도 공무원을 함부로 못 쫓아낸다”는 뜻과 이어져요. 신분을 <b>더 단단히 지켜</b> 주니, 고인 물을 흐르게 하지 못해요. 좋은 원칙이지만 <b>약점 보완책은 아니에요.</b></p>`,
+tr:'‘정치적 중립’은 좋은 말이라 맞는 것처럼 보여요. 질문이 <b>“약점을 고치나?”</b>라는 걸 잊지 마세요.',
+me:'약점 보완은 <b>개·계·계</b>: <b>개</b>방형, <b>계</b>약제, <b>계</b>급정년제',
+w:[['정년','정해진 나이나 기간이 되면 물러나는 것'],['정치적 중립','어느 정당 편도 들지 않는 것']]}
+]},
+{c:'보수·유연근무',p:[
+{id:'j1',t:'월급의 네 가지 종류',
+ez:'무엇을 보고 주는지에 따라 이름이 달라요.',
+st:'용돈을 주는 네 가지 방법이에요. <b>나이</b>가 많으니 더 준다(연공급), <b>자격증</b>을 땄으니 더 준다(직능급), <b>힘든 집안일</b>을 맡았으니 더 준다(직무급), <b>결과</b>가 좋으니 더 준다(성과급).',
+b:`<table><tr><th>이름</th><th>보는 것</th><th>특징</th></tr>
+<tr><th>연공급</th><td><b>근속연수</b><small>오래 다닌 햇수</small></td><td>생활이 안정돼요. 하지만 실력 있는 젊은 기술자는 햇수가 짧아 적게 받아요. 그래서 <b>전문기술인력을 데려오기 불리</b>해요.</td></tr>
+<tr><th>직능급</th><td><b>능력</b><small>할 수 있는 힘</small></td><td><b>자격증</b>을 갖춘 유능한 인재를 데려오기 좋아요.</td></tr>
+<tr><th>직무급</th><td><b>맡은 일</b>의 가치</td><td>같은 일이면 같은 돈. <b>동일노동 동일임금</b></td></tr>
+<tr><th>성과급</th><td><b>결과</b></td><td>잘하면 많이, 못하면 적게. 해마다 달라지는 <b>변동급</b></td></tr></table>`,
+tr:'“기술자는 오래 다녀야 하니까 연공급이 유리하겠지?” 아니에요. <b>처음 올 때 적게 주니</b> 안 오려고 해요.',
+me:'<b>연</b>공은 햇수(<b>年</b>), 직<b>능</b>은 <b>능</b>력, 직<b>무</b>는 업<b>무</b>, <b>성과</b>는 결과',
+w:[['보수','일하고 받는 돈 모두'],['근속','한곳에서 계속 일하는 것'],['변동','바뀌고 달라지는 것']]},
+{id:'j2',t:'유연근무제 지도',
+ez:'시간을 줄이거나, 시간을 옮기거나, 장소를 바꿔요.',
+st:'학교에 꼭 9시에 와서 교실에만 있어야 할까요? <b>반나절만</b> 오는 친구, <b>10시에</b> 오는 친구, <b>집에서</b> 화상 수업을 듣는 친구가 있다면 그게 유연근무예요.',
+b:`<table><tr><th>시간선택제 전환근무제</th><td>주 40시간보다 <b>짧게</b> 일해요.</td></tr><tr><th>탄력근무제</th><td>주 40시간은 채우되 <b>시간을 옮겨요.</b> 네 가지가 있어요(다음 쪽).</td></tr><tr><th>원격근무제</th><td><b>장소</b>를 바꿔요.<br>· <b>재택근무형</b>: 집에서<br>· <b>스마트워크 근무형</b>: 집 근처 스마트워크센터에서</td></tr></table>`,
+tr:'<b>재택근무형</b>은 ‘원격근무제’ 식구예요. 탄력근무제의 종류를 고를 때 재택근무형이 끼어 있으면 걸러 내세요.',
+me:'<b>시·탄·원</b>: 시간을 줄이면 <b>시</b>간선택제, 시간을 옮기면 <b>탄</b>력, 장소를 옮기면 <b>원</b>격',
+w:[['탄력','용수철처럼 늘었다 줄었다 하는 힘'],['원격','멀리 떨어져 있는 것']]},
+{id:'j3',t:'탄력근무제 네 가지',
+ez:'“하루 8시간?”과 “주 5일?” 두 가지만 확인하면 구별돼요.',
+st:'일주일 숙제가 40쪽이에요. 매일 8쪽씩 하되 <b>시작 시간만</b> 바꿀 수도 있고(시차출퇴근), 월요일 10쪽, 화요일 6쪽처럼 <b>하루 양을</b> 바꿀 수도 있고(근무시간선택), 하루에 많이 해서 <b>4일 만에</b> 끝낼 수도 있어요(집약근무).',
+b:`<table><tr><th>이름</th><th>하루 8시간</th><th>며칠 나가나</th></tr>
+<tr><th>시차출퇴근형</th><td class="g">지켜요<small>출퇴근 시각만 조정</small></td><td>주 5일</td></tr>
+<tr><th>근무시간선택형</th><td class="r">안 지켜도 돼요<small>하루 4~12시간</small></td><td><b>주 5일</b></td></tr>
+<tr><th>집약근무형</th><td class="r">안 지켜도 돼요<small>하루 4~12시간</small></td><td><b>주 3.5~4일</b></td></tr>
+<tr><th>재량근무형</th><td colspan="2">출퇴근 의무 없이 결과로 일한 시간을 인정. 전문적인 일에만</td></tr></table>`,
+tr:'근무시간선택형과 집약근무형은 둘 다 하루 8시간에 매이지 않아요. <b>주 며칠인지</b>가 열쇠예요.',
+me:'3.5~4일로 <b>집</b>중해서 줄<b>약</b>(줄이기) → <b>집약</b>근무형',
+w:[['집약','한데 모아서 묶는 것'],['시차','시간의 차이']]},
+{id:'j4',t:'원격근무의 규칙',
+ez:'위험한 비밀 업무는 안 되고, 재택일에는 초과근무 ‘실적분’을 주지 않아요.',
+st:'집에서 일하는 날 “저 밤 10시까지 일했어요!”라고 하면 정말인지 확인하기 어려워요. 그래서 <b>일한 시간만큼 따로 주는 돈</b>은 원칙적으로 주지 않아요.',
+b:`<p>시간외근무수당은 두 조각이에요.</p>
+<table><tr><th></th><th>무엇?</th><th>재택근무일</th></tr><tr><th>정액분</th><td>매달 <b>정해진 만큼</b> 주는 돈</td><td class="g">줄 수 있어요</td></tr><tr><th>실적분</th><td><b>실제로 더 일한 시간만큼</b> 주는 돈</td><td class="r">원칙적으로 못 줘요</td></tr></table>
+<p><b>예외</b>: 갑자기 급한 일이 생겨 부서장이 <b>미리</b> 긴급 초과근무 명령을 했다면 실적분도 줄 수 있어요.</p>
+<p><b>보안</b>: 새어 나가면 큰일 나는, 심각한 보안위험이 예상되는 업무는 온라인 원격근무를 <b>할 수 없어요.</b></p>`,
+tr:'“정액분과 실적분을 <b>모두 지급해야 한다</b>”는 틀려요. 빠지는 쪽은 <b>실적분</b>이에요. 정액분과 헷갈리지 마세요.',
+me:'집에서는 <b>실적</b>을 <b>실</b>제로 못 보니 <b>실적분 ✕</b>',
+w:[['정액','정해진 금액'],['시간외근무','정해진 시간보다 더 일하는 것']]}
+]},
+{c:'연금·균형인사',p:[
+{id:'k1',t:'연금 돈을 모으는 두 가지 방법',
+ez:'미리 저금하면 적립방식, 그때그때 걷어서 주면 부과방식이에요.',
+st:'<b>적립방식</b>은 돼지저금통이에요. 젊을 때 넣어 두고 나이 들면 꺼내 써요. <b>부과방식</b>은 이어달리기예요. 지금 일하는 사람이 낸 돈을 지금 은퇴한 분께 바로 드려요.',
+b:`<table><tr><th></th><th>적립방식<small>저금통</small></th><th>부과방식<small>이어달리기</small></th></tr>
+<tr><th>인구·경기가 변하면</th><td class="g"><b>영향을 덜 받아요</b><small>내 저금통이니까</small></td><td class="r">크게 흔들려요<small>낼 사람이 줄면 힘듦</small></td></tr>
+<tr><th>돈의 안정</th><td class="g">재정과 급여가 <b>안정적</b></td><td>그때그때 달라요</td></tr>
+<tr><th>불리기</th><td class="g"><b>기금을 굴려 번 돈</b>으로 나중 부담을 덜어요</td><td>굴릴 돈이 거의 없어요</td></tr>
+<tr><th>물가가 크게 오르면</th><td class="r">저금한 돈의 <b>가치가 떨어져요</b></td><td class="g">오른 월급에서 걷으니 <b>실질가치를 지키기 쉬워요</b></td></tr></table>
+<p>저금통에 천 원을 넣어 뒀는데 과자가 천 원에서 이천 원이 됐어요. 천 원은 그대로지만 과자는 반 개밖에 못 사요. 이것이 <b>실질가치가 떨어진다</b>는 뜻이에요.</p>`,
+tr:'적립방식은 좋은 점이 많지만 <b>물가 상승(인플레이션)</b>에는 약해요. 여기만 부과방식이 이겨요.',
+me:'저금통의 적은 <b>물가</b>, 이어달리기의 적은 <b>인구</b>',
+w:[['인플레이션','물건값이 계속 오르는 것'],['실질가치','그 돈으로 실제로 살 수 있는 힘'],['기금','목적을 정해 모아 둔 큰돈'],['경기','나라 살림살이가 좋고 나쁜 상태']]},
+{id:'k2',t:'2015년 공무원연금 개혁',
+ez:'더 내고, 덜 받고, 대신 더 빨리 자격이 생겨요.',
+st:'동아리 간식 통이 비어 가요. 그래서 <b>회비는 올리고</b>, <b>한 번에 먹는 양은 줄였어요.</b> 대신 “20번 나와야 먹을 수 있다”는 규칙을 <b>“10번”</b>으로 낮춰 줬어요.',
+b:`<table><tr><th>바뀐 것</th><th>전</th><th></th><th>후</th></tr>
+<tr><th>기여율<small>내는 비율</small></th><td>7%</td><td>↑</td><td><b>9%</b><small>기준소득월액의</small></td></tr>
+<tr><th>지급률<small>받는 비율</small></th><td>1.9%</td><td>↓</td><td><b>1.7%</b></td></tr>
+<tr><th>재직요건<small>받으려면 일할 햇수</small></th><td>20년</td><td>↓</td><td><b>10년</b></td></tr></table>
+<p>기여율과 지급률은 한꺼번에가 아니라 <b>조금씩(단계적으로)</b> 바꿔요.</p>
+<p><b>계산의 바탕이 되는 월급은 2015년에 바뀐 게 아니에요.</b></p>
+<div class="flow"><span>퇴직 전 3년 평균<br>보수월액</span><i>→</i><span><b>전 재직기간</b> 평균<br>기준소득월액</span></div>
+<p>이 변화는 <b>2009년 개혁</b>(2010년 시행) 때 일어났어요. 마지막 3년 시험만 보다가 <b>1학년부터 전부 평균</b>을 내는 것으로 바뀐 셈이에요.</p>`,
+tr:'‘퇴직 전 3년 평균’은 <b>옛날 방식</b>이에요. 그쪽으로 ‘변경했다’고 쓰면 방향도 거꾸로이고 연도도 틀려요.',
+me:'<b>9</b>를 내고 <b>1.7</b>을 받고 <b>10</b>년이면 자격',
+w:[['기준소득월액','연금을 계산할 때 쓰는 한 달 소득'],['재직','그 직장에서 일하고 있는 것'],['완화','조건을 느슨하게 하는 것']]},
+{id:'k3',t:'균형인사: 누구를 돕나요?',
+ez:'공직에 들어오기 어려웠던 다섯 갈래 사람들에게 문을 넓혀요.',
+st:'모두 같은 담장 앞에 섰는데 키 작은 친구는 경기가 안 보여요. <b>발판을 하나 놓아 주면</b> 함께 볼 수 있어요. 균형인사는 이런 발판이에요.',
+b:`<div class="chips"><span>장애인</span><span>지방·지역인재</span><span>양성평등</span><span>이공계</span><span>저소득층</span></div>
+<ul><li><b>장애인 구분모집제</b>: 뽑을 사람 중 일부를 떼어 <b>장애인만 응시</b>하는 시험을 따로 봐요.</li><li><b>장애인 의무고용제</b>: 일정한 비율 이상을 꼭 고용해야 해요.</li><li><b>양성평등채용목표제</b>: 남자든 여자든 <b>한쪽이 30%보다 적지 않게</b> 해요. 여자만 돕는 제도가 아니에요.</li></ul>
+<p>사회에서 수가 적거나 약한 사람들이 공직에 들어오게 돕는 것이라서 <b>대표관료제를 실제로 쓴 예</b>예요.</p>`,
+me:'<b>장·지·양·이·저</b>: 장애인, 지방·지역인재, 양성, 이공계, 저소득층',
+w:[['이공계','과학이나 기술을 공부한 사람들'],['저소득층','버는 돈이 적은 사람들'],['응시','시험을 보는 것']]},
+{id:'k4',t:'균형인사 제도가 생긴 순서',
+ez:'양성평등(2003) → 지역인재추천(2005) → 지방인재(2007)',
+st:'계단을 두 칸씩 올라가요. 3, 5, 7! 홀수 계단마다 제도가 하나씩 생겼어요.',
+b:`<div class="line"><div><b>2003</b>양성평등채용목표제<small>한쪽 성별이 너무 적지 않게</small></div><div><b>2005</b>전국 지역인재<br>추천채용제<small>학교장이 추천 → 수습 → 임용</small></div><div><b>2007</b>지방인재<br>채용목표제<small>공채 합격자 중 지방 학교 출신 목표 비율</small></div></div>
+<p><b>지역인재와 지방인재는 다른 제도예요.</b></p>
+<ul><li><b>지역인재추천</b>: 전국 학교에서 <b>추천</b>을 받아 수습으로 일해 본 뒤 뽑아요.</li><li><b>지방인재목표</b>: 5급·7급 공채 <b>시험</b>에서 지방 학교 출신이 목표보다 적으면 더 뽑아요.</li></ul>`,
+tr:'지방인재가 <b>맨 앞</b>이나 <b>가운데</b>에 있으면 의심하세요. 지방인재는 셋 중 <b>맨 마지막</b>이에요.',
+me:'<b>3·5·7, 양·역·방</b>: 2003 <b>양</b>성, 2005 지<b>역</b>, 2007 지<b>방</b>',
+w:[['수습','정식으로 일하기 전에 배우며 일해 보는 것'],['공채','누구나 볼 수 있게 열어 놓은 시험으로 뽑는 것']]}
+]}
+];
+/* ───────── 서류 묶음(사건) ─────────
+   CASES[근무일번호] = [사건, ...]  사건 하나가 기출 지문 하나를 맡는다.
+   src 출처 / o 기출 원문 / x 원문이 맞으면 1 / pg 규정집 쪽 / n 변형 수(0번은 늘 정상 서류)
+   mk(v,R) → {t,in,say,docs:[[서류이름,모양,[[항목,내용,id],...]]],bad:[틀린 칸 id],why} */
+const won=n=>n.toLocaleString()+'원';
+const CASES={3:[
+{src:'2026 문16 ①',x:1,pg:'d1',n:3,o:'견책은 전과(前過)에 대하여 훈계하고 회개하게 한다.',
+mk(v,R){const a=R.name(),p=R.pay();return{t:'견책 처분 집행',say:`민원 서류를 사흘 늦게 처리해서 견책을 받았습니다. 이대로 집행되는 게 맞나요?`,
+docs:[['징계처분서','a',[['성명',a],['잘못한 일','민원 서류 3일 지연'],['징계 종류','견책','k'],['집행 내용',v==2?'1개월 동안 직무에 종사하지 못함':'지난 잘못을 훈계하고 회개하게 함','w']]],
+['급여명세서','b',[['성명',a],['보수',won(p)],['징계 감액',v==1?won(p/3):'0원','c'],['실지급액',won(v==1?p*2/3:p),'d']]]],
+bad:[[],['c','d'],['w','k']][v],why:['견책은 훈계하고 회개하게 하는 징계라 보수도 일도 그대로입니다.','견책은 훈계하고 회개하게 하는 징계입니다. 보수를 깎으면 안 됩니다.','일을 못 하게 하는 것은 정직입니다. 견책은 훈계하고 회개하게 하는 데서 그칩니다.'][v]}}},
+{src:'2026 문16 ②',x:1,pg:'d1',n:4,o:'감봉은 1개월 이상 3개월 이하의 기간 동안 보수의 3분의 1을 감한다.',
+mk(v,R){const a=R.name(),b=R.name(),p=R.pay(),c=v==1?p/2:p/3;return{t:'감봉 급여 정산',in:1,say:'급여 담당이 감봉자 급여 정산서를 올렸습니다.',
+docs:[['징계처분서','a',[['성명',a,'n'],['징계 종류','감봉'],['기간',v==2?'2026. 3. 1. ~ 7. 31.':'2026. 3. 1. ~ 4. 30.','w'],['사유','출장비 부풀려 청구']]],
+['3월 급여명세서','b',[['성명',v==3?b:a,'m'],['보수',won(p)],['징계 감액',won(c),'c'],['실지급액',won(p-c),'d']]]],
+bad:[[],['c','d'],['w'],['n','m']][v],why:['기간 2개월, 감액 3분의 1. 모두 규정대로입니다.',`감봉은 보수의 3분의 1(${won(p/3)})을 깎습니다. 절반을 깎았습니다.`,'감봉은 1~3개월입니다. 3월 1일부터 7월 31일까지는 5개월입니다.','처분받은 사람과 급여가 깎인 사람의 이름이 다릅니다. 엉뚱한 사람의 보수를 깎을 뻔했습니다.'][v]}}},
+{src:'2026 문16 ③',x:1,pg:'d1',n:4,o:'정직은 1개월 이상 3개월 이하의 기간으로 하고, 정직 처분을 받은 자는 그 기간 중 공무원의 신분은 보유하나 직무에 종사하지 못하며 보수는 전액을 감한다.',
+mk(v,R){const a=R.name(),p=R.pay(),c=v==1?p/3:p;return{t:'정직자 4월 정산',in:1,say:'정직 중인 직원의 4월분 서류 세 장이 올라왔습니다.',
+docs:[['징계처분서','a',[['성명',a],['징계 종류','정직'],['기간','2026. 4. 1. ~ 6. 30.']]],
+['4월 급여명세서','b',[['성명',a],['보수',won(p)],['징계 감액',won(c),'c'],['실지급액',won(p-c),'d']]],
+['4월 근무상황부','c',[['성명',a],['공무원 신분',v==3?'잃음':'보유','s'],['출근 일수',v==2?'14일 (민원 업무)':'0일 (직무 정지)','w']]]],
+bad:[[],['c','d'],['w'],['s']][v],why:['신분은 남고, 일은 못 하고, 보수는 전액 깎였습니다. 규정대로입니다.','3분의 1을 깎는 것은 감봉입니다. 정직은 전액을 깎습니다.','정직 기간에는 직무에 종사하지 못합니다. 14일을 출근시켰습니다.','정직이어도 공무원 신분은 보유합니다. 신분을 잃는 것은 해임과 파면입니다.'][v]}}},
+{src:'2026 문16 ④',x:0,pg:'d1',n:2,o:'정직 및 감봉의 징계처분은 휴직기간 중에 그 집행을 정지하지 아니한다.',
+mk(v,R){const a=R.name(),k=R.pick(['감봉 2개월','정직 2개월']);return{t:'휴직자 징계 집행',in:1,say:'질병휴직 중인 직원의 징계 집행계획서입니다.',
+docs:[['인사기록카드','c',[['성명',a],['상태','질병휴직'],['휴직 기간','2026. 3. 1. ~ 8. 31.','h']]],
+['징계 집행계획서','a',[['성명',a],['징계',k],['집행 기간',v?'2026. 4. 1. ~ 5. 31.':'2026. 9. 1. ~ 10. 31.','w'],['비고',v?'휴직과 관계없이 바로 집행':'복직한 다음 날부터 집행','r']]]],
+bad:v?['w','r','h']:[],why:v?'휴직기간에는 정직과 감봉의 집행을 멈춥니다. 8월 31일 휴직이 끝난 뒤에 집행해야 합니다.':'휴직기간에는 집행을 멈추었다가 복직한 뒤에 집행합니다. 규정대로입니다.'}}},
+{src:'2018 문12 ①',x:1,pg:'d2',n:3,o:'당연퇴직은 법이 정한 사유가 발생한 경우 별도의 처분 없이 공무원 관계가 소멸되는 것을 말한다.',
+mk(v,R){const a=R.name();return{t:'형이 확정된 직원',in:1,say:'법원 통지가 왔습니다. 인사 처리서도 함께 봐 주세요.',
+docs:[['법원 판결 통지','b',[['성명',a],['결과','징역형 확정'],['확정일','2026. 5. 12.'],['참고','법이 정한 퇴직 사유에 해당']]],
+['인사 처리서','a',[['성명',a],['처리 종류',v==2?'직위해제':'당연퇴직','k'],['공무원 관계',v==2?'유지 (직무만 정지)':'소멸','s'],['처리 방법',v==1?'면직 처분을 따로 내려야 퇴직됨':v==2?'처분서 교부':'별도 처분 없이 5. 12.자로 퇴직','w']]]],
+bad:[[],['w'],['k','s']][v],why:['법이 정한 사유가 생기면 별도 처분 없이 저절로 공무원 관계가 끝납니다.','당연퇴직은 별도의 처분이 필요 없습니다. 법이 정한 사유가 생긴 때 저절로 끝납니다.','법이 정한 퇴직 사유가 생겼으니 잠깐 멈추는 직위해제가 아니라 당연퇴직입니다.'][v]}}},
+{src:'2018 문12 ②',x:1,pg:'d2',n:3,o:'직권면직은 법이 정한 사유가 발생한 경우 임용권자가 일방적으로 공무원 관계를 소멸시키는 것을 말한다.',
+mk(v,R){const a=R.name();return{t:'없어진 자리',say:'제가 일하던 자리가 없어졌다고 합니다. 저는 동의한 적이 없는데, 이 처리서가 맞습니까?',
+docs:[['조직개편 통보서','c',[['없어지는 자리','필름 보존 담당'],['담당자',a],['옮길 자리','없음'],['참고','법이 정한 면직 사유에 해당']]],
+['면직 처리서','a',[['성명',a],['종류','직권면직'],['결정하는 사람','임용권자'],['본인 동의',v==1?'동의해야만 효력이 생김':'필요 없음','w'],['공무원 관계',v==2?'유지 (직무만 정지)':'소멸','s']]]],
+bad:[[],['w'],['s']][v],why:['안타깝지만 법이 정한 사유가 있으면 임용권자가 일방적으로 공무원 관계를 끝낼 수 있습니다.','직권면직은 임용권자가 일방적으로 하는 것입니다. 본인이 동의해야 효력이 생기는 것이 아닙니다.','직권면직은 공무원 관계를 소멸시킵니다. 신분을 두고 직무만 멈추는 것은 직위해제입니다.'][v]}}},
+{src:'2018 문12 ③',x:1,pg:'d2',n:4,o:'직위해제는 직무수행능력이 부족하거나 근무성적이 극히 나쁜 경우 공무원의 신분은 유지하지만 강제로 직무를 담당하지 못하게 하는 것이다.',
+mk(v,R){const a=R.name();return{t:'직위해제 처분',in:1,say:'직위해제 처분서와 근거 자료입니다.',
+docs:[['근무성적 통보서','b',[['성명',a],['직무수행능력',v==3?'뛰어남':'크게 부족','g'],['근무성적',v==3?'최상위':'극히 나쁨','h']]],
+['직위해제 처분서','a',[['성명',a],['사유','능력 부족, 근무성적 불량','r'],['공무원 신분',v==1?'소멸':'유지','s'],['직무',v==2?'하던 일을 계속 담당':'담당하지 못함','w']]]],
+bad:[[],['s'],['w'],['g','h','r']][v],why:['신분은 유지하고 직무만 담당하지 못하게 했습니다. 규정대로입니다.','직위해제는 공무원 신분을 유지합니다. 자리에서만 잠깐 물러나는 것입니다.','직위해제는 강제로 직무를 담당하지 못하게 하는 것입니다.','성적이 최상위인 사람을 능력 부족으로 직위해제했습니다. 사유와 근거가 어긋납니다.'][v]}}},
+{src:'2018 문12 ④',x:0,pg:'d3',n:4,o:'강임은 한 계급 아래로 직급을 내리는 것으로 징계의 종류 중 하나이다.',
+mk(v,R){const a=R.name(),m=v==0||v==2;/*0 강임 인사이동 정상,1 징계의결서에 강임,2 강임을 징계로 기록,3 강등 정상*/
+return m?{t:'한 계급 내려간 직원',say:'부서가 없어져서 아래 직급으로 옮기기로 했습니다. 기록이 이렇게 남는 게 맞나요?',
+docs:[['조직개편 통보서','c',[['성명',a],['없어지는 자리','홍보기획 7급'],['본인 의견','8급 자리로 옮기는 데 동의']]],
+['발령장','a',[['성명',a],['발령 종류','강임','k'],['직급','7급 → 8급'],['기록할 곳',v==2?'징계처분 기록부':'인사이동 기록부','w']]]],
+bad:v==2?['w','k']:[],why:v==2?'강임은 벌이 아니라 인사이동입니다. 징계처분 기록부에 올리면 안 됩니다.':'강임은 징계가 아니라 인사이동입니다. 인사이동 기록부에 남긴 것이 맞습니다.'}
+:{t:'한 계급 내리는 징계',in:1,say:'징계위원회 의결서가 올라왔습니다.',
+docs:[['비위 조사보고서','b',[['성명',a],['잘못한 일','업체에서 선물을 받음'],['의견','한 계급 내리는 징계가 필요']]],
+['징계의결서','a',[['성명',a],['징계 종류',v==1?'강임':'강등','k'],['직급','7급 → 8급']]]],
+bad:v==1?['k']:[],why:v==1?'강임은 징계의 종류가 아닙니다. 한 계급 내리는 징계의 이름은 강등입니다.':'한 계급 내리는 징계는 강등입니다. 강임이라고 썼다면 반려해야 합니다.'}}},
+{src:'2017 상반기 문4 ①',x:0,pg:'d5',n:3,o:'공무원 제안 규정 상 우수한 제안을 제출한 공무원에게 인사상 특전을 부여할 수 있지만, 상여금은 지급할 수 없다.',
+mk(v,R){const a=R.name();return{t:'우수 제안 포상',say:'제 제안이 우수 제안으로 뽑혔어요! 포상 계획서를 확인해 주세요.',
+docs:[['제안 심사결과서','c',[['제안자',a],['제안','민원 번호표를 하나로 통합'],['효과','대기 시간 절반으로 감소'],['결과','우수 제안 채택']]],
+['포상 계획서','a',[['성명',a],['인사상 특전',v==2?'없음 (제안자에게 줄 수 없음)':'승진 심사에 반영','s'],['상여금',v==1?'없음 (제안자에게 줄 수 없음)':'500,000원','w']]]],
+bad:[[],['w'],['s']][v],why:['우수 제안자에게는 인사상 특전도, 상여금도 줄 수 있습니다.','상여금도 줄 수 있습니다. 줄 수 없다는 이유로 빼면 안 됩니다.','우수 제안자에게는 인사상 특전을 줄 수 있습니다.'][v]}}},
+{src:'2017 상반기 문4 ②',x:1,pg:'d4',n:3,o:'소청심사제도는 징계처분과 같이 의사에 반하는 불이익 처분을 받은 공무원이 그에 불복하여 이의를 제기했을 때 이를 심사하여 결정하는 절차이다.',
+mk(v,R){const a=R.name();return{t:'억울한 감봉',say:'저는 정말 억울합니다! 감봉 처분을 다시 심사받고 싶어요. 접수증이 제대로 됐나요?',
+docs:[['징계처분서','a',[['성명',a],['징계 종류','감봉 1개월'],['본인 의견','받아들일 수 없음 (불복)']]],
+['이의 접수증','b',[['청구인',a],['청구 이유','징계처분에 불복'],['접수한 제도',v==1?'고충심사':'소청심사','k'],['처리 방법',v==2?'의견만 듣고 결정은 하지 않음':'심사하여 결정','w']]]],
+bad:[[],['k'],['w']][v],why:['징계 같은 불이익 처분에 불복하면 소청심사로 심사하여 결정합니다.','징계처분에 불복하는 절차는 소청심사입니다. 고충심사는 근무조건처럼 힘든 사정을 다룹니다.','소청심사는 듣기만 하는 제도가 아닙니다. 심사하여 결정까지 합니다.'][v]}}},
+{src:'2017 상반기 문4 ③',x:0,pg:'d4',n:3,o:'우리나라는 공무원의 고충을 심사하기 위하여 행정자치부에 중앙고충심사위원회를 둔다.',
+mk(v,R){const a=R.name();return{t:'고충심사 보내기',in:1,say:'중앙부처 5급 직원의 고충심사 청구서를 보내는 공문입니다.',
+docs:[['고충심사 청구서','b',[['청구인',a+' (중앙부처 5급)'],['내용','사무실 소음으로 근무가 힘듦'],['바라는 것','자리 이동']]],
+['이송 공문','a',[['받는 위원회','중앙고충심사위원회'],['위원회를 둔 곳',v==1?'행정자치부':'인사혁신처','w'],['심사를 맡는 곳',v==2?'보통징계위원회':'소청심사위원회','s']]]],
+bad:[[],['w'],['s']][v],why:['중앙고충심사위원회는 인사혁신처에 두고, 일은 소청심사위원회가 맡습니다.','중앙고충심사위원회는 행정자치부가 아니라 인사를 맡는 인사혁신처에 둡니다.','중앙고충심사위원회의 일은 소청심사위원회가 맡습니다. 징계위원회는 벌을 정하는 곳입니다.'][v]}}},
+{src:'2017 상반기 문4 ④',x:0,pg:'d5',n:3,o:'성과상여금제도는 공직의 경쟁력을 높이기 위하여 공무원 인사와 급여체계를 사람과 연공 중심으로 개편한 것이다.',
+mk(v,R){const a=R.name(),b=R.name();return{t:'성과상여금 지급안',in:1,say:'급여 담당이 성과상여금 기안문과 지급명단을 올렸습니다.',
+docs:[['성과상여금 기안문','a',[['목적','공직의 경쟁력 높이기'],['개편 방향',v==1?'사람과 연공 중심':'성과 중심','w']]],
+['지급명단','b',[[a,'근속 22년 · 성과 최하','e'],['지급액',v==2?'4,800,000원':'0원','f'],[b,'근속 3년 · 성과 최우수','g'],['지급액',v==2?'0원':'4,800,000원','h']]]],
+bad:[[],['w'],['f','h','e','g']][v],why:['오래 다닌 순서가 아니라 성과에 따라 지급했습니다. 제도의 취지에 맞습니다.','성과상여금은 사람과 연공 중심이던 것을 성과 중심으로 바꾸려는 제도입니다.','성과가 아니라 근속연수 순서로 지급했습니다. 성과상여금은 성과 중심이어야 합니다.'][v]}}}
+]};
+/* ── 나머지 근무일의 사건 ── */
+/* 기출 원문 */
+const ORG={"2017 하반기 문9 ①": "일반직공무원은 경력직과 특수경력직으로 구분된다.",
+"2021 문3 ①": "소방 공무원은 특수경력직 공무원에 해당한다.",
+"2025 문19 ①": "임용주체와 경비부담을 기준으로 국가공무원과 지방공무원으로 나누며 지방공무원의 임용권자에는 지방의회의 의장도 포함된다.",
+"2017 하반기 문9 ②": "지방소방사는 특정직공무원에 해당된다.",
+"2021 문3 ②": "국회 수석전문위원은 일반직 공무원에 해당한다.",
+"2025 문19 ②": "별정직공무원은 기술·연구 또는 행정 일반에 대한 업무를 담당하는 경력직공무원이다.",
+"2017 하반기 문9 ③": "행정부 국가공무원 중에서는 일반직공무원의 수가 가장 많다.",
+"2021 문3 ③": "차관에서 3급 공무원까지는 특정직 공무원에 해당한다.",
+"2025 문19 ③": "특정직공무원은 헌법재판소 헌법연구관, 경찰공무원, 군무원 등 특수 분야의 업무를 담당하는 특수경력직공무원이다.",
+"2017 하반기 문9 ④": "국가정보원 7급 직원은 특수경력직공무원에 해당된다.",
+"2021 문3 ④": "경력직 공무원은 실적과 자격에 의해 임용되고 신분이 보장된다.",
+"2025 문19 ④": "정무직공무원은 대통령, 국무총리 등 선거로 취임하거나 임명할 때 국회의 동의가 필요한 경력직공무원이다.",
+"2018 문17 ①": "지방의회 전문위원",
+"2016 문16 ①": "인사혁신처장은 고위공무원단에 속하는 공무원이 갖추어야 할 능력과 자질을 설정하고 이를 기준으로 고위공무원단 직위에 임용되려는 자를 평가하여 신규채용·승진임용 등 인사관리에 활용할 수 있다.",
+"2017 상반기 문20 ①": "정무직 공무원은 재임기간이 짧기 때문에 정책의 필요성이나 성패를 단기적으로 바라보지만, 직업관료는 신분보장이 되어 있기 때문에 장기적으로 바라보는 경향이 있다.",
+"2018 문17 ②": "교육감 소속의 교육전문직원",
+"2016 문16 ②": "국가공무원은 경력직공무원과 특수경력직공무원으로 구분하고, 경력직공무원은 다시 일반직공무원과 특정직공무원으로 나뉜다.",
+"2017 상반기 문20 ②": "정무직 공무원은 행정수반의 정책비전에 따른 변화를 추구하고, 직업관료는 제도적 건전성을 통한 중립적 공공봉사를 중시한다.",
+"2018 문17 ③": "자치경찰공무원",
+"2016 문16 ③": "개방형직위로 지정된 직위에는 외부 적격자뿐만 아니라 내부 적격자도 임용할 수 있다.",
+"2017 상반기 문20 ③": "정무직 공무원은 직업적 전문성(professionalism)에 따라 정책문제를 바라보고, 직업관료는 정치적 이념에 따라 정책문제를 정의한다.",
+"2018 문17 ④": "지방소방공무원",
+"2016 문16 ④": "고위공무원단에 속하는 일반직공무원의 경우 소속 장관은 해당 기관에 소속되지 아니한 공무원에 대하여 임용제청을 할 수 없다.",
+"2017 상반기 문20 ④": "정책대안을 평가할 때 정무직 공무원은 조직 내부의 이익보다 정치적 반응에 더 큰 비중을 두고, 직업관료는 본인이 소속된 기관의 이익을 중시하는 경향이 있다.",
+"2017 상반기 문10 ①": "고위공무원단에 속하는 모든 공무원에 대하여 적용한다.",
+"2021 문12 ①": "역량 중심의 인사관리",
+"2018 문19 ㄱ": "역량은 조직의 평균적인 성과자의 행동특성과 태도를 의미한다.",
+"2017 상반기 문10 ②": "기본연봉은 기준급과 직무급으로 구성된다.",
+"2021 문12 ②": "계급 중심의 인사관리",
+"2018 문19 ㄴ": "다수의 훈련된 평가자가 평가대상자가 수행하는 역할과 행동을 관찰하고 합의하여 평가결과를 도출한다.",
+"2017 상반기 문10 ③": "기준급은 개인의 경력 및 누적성과를 반영하여 책정된다.",
+"2021 문12 ③": "성과와 책임 중심의 인사관리",
+"2018 문19 ㄷ": "고위공무원단 역량평가의 대상은 문제인식, 전략적 사고, 성과지향, 변화관리, 고객만족, 조정·통합의 6가지 역량으로 구성되어 있다.",
+"2017 상반기 문10 ④": "직무급은 직무의 곤란성 및 책임의 정도를 반영하여 직무등급에 따라 책정된다.",
+"2021 문12 ④": "개방과 경쟁 중심의 인사관리",
+"2018 문19 ㄹ": "고위공무원단 후보자가 되기 위해서는 역량평가를 거친 후 반드시 고위공무원단 후보자 교육과정을 이수해야 한다.",
+"2026 문16 ①": "견책은 전과(前過)에 대하여 훈계하고 회개하게 한다.",
+"2018 문12 ①": "당연퇴직은 법이 정한 사유가 발생한 경우 별도의 처분 없이 공무원 관계가 소멸되는 것을 말한다.",
+"2017 상반기 문4 ①": "공무원 제안 규정 상 우수한 제안을 제출한 공무원에게 인사상 특전을 부여할 수 있지만, 상여금은 지급할 수 없다.",
+"2026 문16 ②": "감봉은 1개월 이상 3개월 이하의 기간 동안 보수의 3분의 1을 감한다.",
+"2018 문12 ②": "직권면직은 법이 정한 사유가 발생한 경우 임용권자가 일방적으로 공무원 관계를 소멸시키는 것을 말한다.",
+"2017 상반기 문4 ②": "소청심사제도는 징계처분과 같이 의사에 반하는 불이익 처분을 받은 공무원이 그에 불복하여 이의를 제기했을 때 이를 심사하여 결정하는 절차이다.",
+"2026 문16 ③": "정직은 1개월 이상 3개월 이하의 기간으로 하고, 정직 처분을 받은 자는 그 기간 중 공무원의 신분은 보유하나 직무에 종사하지 못하며 보수는 전액을 감한다.",
+"2018 문12 ③": "직위해제는 직무수행능력이 부족하거나 근무성적이 극히 나쁜 경우 공무원의 신분은 유지하지만 강제로 직무를 담당하지 못하게 하는 것이다.",
+"2017 상반기 문4 ③": "우리나라는 공무원의 고충을 심사하기 위하여 행정자치부에 중앙고충심사위원회를 둔다.",
+"2026 문16 ④": "정직 및 감봉의 징계처분은 휴직기간 중에 그 집행을 정지하지 아니한다.",
+"2018 문12 ④": "강임은 한 계급 아래로 직급을 내리는 것으로 징계의 종류 중 하나이다.",
+"2017 상반기 문4 ④": "성과상여금제도는 공직의 경쟁력을 높이기 위하여 공무원 인사와 급여체계를 사람과 연공 중심으로 개편한 것이다.",
+"2024 문4 ①": "전직은 직렬을 달리하는 임명을 말한다.",
+"2026 문12 ①": "직류란 같은 직렬 내에서 담당 분야가 같은 직무의 군을 말한다.",
+"2016 문18 ①": "독립합의형은 엽관주의를 배제하고 실적제를 발전시키는데 유리하지만, 책임소재가 불분명해질 수 있는 단점이 있다.",
+"2024 문4 ②": "전보는 같은 직급 내에서 보직변경을 말한다.",
+"2026 문12 ②": "직군이란 직무의 성질이 유사한 직렬의 군을 말한다.",
+"2016 문18 ②": "비독립단독형은 집행부형태로 인사행정의 책임이 분명하고 신속한 의사결정을 가능하게 해주지만, 인사행정의 정실화를 막기 어렵다.",
+"2024 문4 ③": "강임의 경우, 같은 직렬의 하위 직급이 없는 경우 다른 직렬의 하위 직급으로는 이동할 수 없다.",
+"2026 문12 ③": "전직이란 같은 직급 내에서의 보직 변경 또는 고위공무원단 직위 간의 보직 변경을 말한다.",
+"2016 문18 ③": "독립단독형은 독립합의형과 비독립단독형의 절충적 성격을 가진 형태로서 대표적인 예는 미국의 인사관리처나 영국의 공무원 장관실 등이다.",
+"2024 문4 ④": "지방자치단체의 장 또는 지방의회의 의장은 공무원을 전입시키려고 할 때에는 해당 공무원이 소속된 지방자치단체의 장 또는 지방의회의 의장의 동의를 받아야 한다.",
+"2026 문12 ④": "직렬이란 직무의 종류가 유사하고, 그 책임과 곤란성의 정도가 다른 직급의 군을 말한다.",
+"2016 문18 ④": "정부 규모의 확대로 전략적 인적자원관리가 강조되어 중앙인사기관의 설치 및 기능이 중요시 된다.",
+"2021 문11 ①": "엽관주의는 개인의 능력, 적성, 기술을 공직 임용 기준으로 한다.",
+"2026 문3 ①": "공직 취임에 대한 기회의 균등 보장",
+"2019 문2 ①": "소극적 대표가 적극적 대표를 촉진한다는 가정 하에 제도를 운영해 왔다.",
+"2021 문11 ②": "엽관주의는 정치지도자의 국정 지도력을 약화한다.",
+"2026 문3 ②": "행정의 능률성 제고",
+"2019 문2 ②": "엽관주의 폐단을 시정하기 위해 등장하였으며 역차별의 문제를 완화할 수 있다.",
+"2021 문11 ③": "실적주의는 국민에 대한 관료의 대응성을 높인다.",
+"2026 문3 ③": "행정의 공정성과 안정성 확보",
+"2019 문2 ③": "소극적 대표성은 전체 사회의 인구 구성적 특성과 가치를 반영하는 관료제의 인적 구성을 강조한다.",
+"2021 문11 ④": "실적주의는 공직 임용에 대한 기회의 균등을 보장한다.",
+"2026 문3 ④": "정당정치 발달에 기여",
+"2019 문2 ④": "우리나라는 균형인사제도를 통해 장애인·지방인재·저소득층 등에 대한 공직진출 지원을 하고 있다.",
+"2017 하반기 문8 ①": "서열법은 직무와 직무를 직접 비교하기 때문에 주관성 배제에는 유리하지만 비용이 많이 든다는 단점이 있다.",
+"2024 문17 ①": "분류법은 미리 정해진 등급기준표를 이용하는 비계량적 방법이다.",
+"2019 문5 ①": "직무의 종류나 수준에 따라 공직을 분류하여 체계화한 제도를 말한다.",
+"2017 하반기 문8 ②": "점수법은 직무평가표에 따라 구성요소별 점수를 매기고, 이를 합계해 총점을 계산하므로 시간과 노력이 적게 든다는 장점이 있다.",
+"2024 문17 ②": "서열법은 비계량적 방법으로, 직무의 수가 적은 소규모 조직에 적절하다.",
+"2019 문5 ②": "업무 난이도에 따라 보상이 결정된다.",
+"2017 하반기 문8 ③": "요소비교법은 점수법과 같이 시행의 단순성과 편의성으로 인해 가장 광범위하게 사용되고 있다.",
+"2024 문17 ③": "점수법은 직무와 관련된 평가요소를 선정하고 각 요소별로 중요도를 부여하는 과정에서 계량화를 통해 명확하고 객관적인 이론적 증명이 가능하다.",
+"2019 문5 ③": "직무분석이란 직무의 곤란성과 책임성을 기준으로 상대적 가치를 정하는 것이다.",
+"2017 하반기 문8 ④": "분류법에서는 등급기준표가 완성되기까지 직무평가가 이루어져서는 안 된다.",
+"2024 문17 ④": "요소비교법은 조직 내 기준직무(key job)를 선정하여 평가하려는 직무와 기준직무의 평가요소를 상호비교하여 상대적 가치를 판단하는 방법이다.",
+"2019 문5 ④": "교육훈련 수요의 파악과 정원관리의 개선에 도움을 준다.",
+"2023 문12 ①": "우리나라는 양성채용목표제, 장애인 의무고용제 등 다양한 균형인사제도를 통해 대표관료제의 논리를 반영하고 있다.",
+"2023 문12 ②": "다양한 집단의 이익을 반영하는 실적주의 이념에 부합하는 인사 제도이다.",
+"2023 문12 ③": "할당제를 강요하는 결과를 초래하고, 특정 집단에 대한 역차별 문제를 야기할 수 있다.",
+"2023 문12 ④": "임용 전 사회화가 임용 후 행태를 자동적으로 보장한다는 가정하에 전개되어 왔다.",
+"2020 문12 ①": "행정의 전문성 결여",
+"2020 문12 ②": "조직 내 인력 배치의 신축성 부족",
+"2020 문12 ③": "계급 간 차별 심화",
+"2020 문12 ④": "직무경계의 불명확성",
+"2019 문18 ①": "평정대상자의 근무실적과 직무수행능력을 평가하지만 적성, 근무태도 등은 평가하지 않는다.",
+"2020 문4 ①": "선입견에 의한 오류",
+"2023 문15 ①": "평정자가 피평정자를 잘 모르는 경우 집중화 경향이 발생할 수 있다.",
+"2019 문18 ②": "중요사건기록법은 평정대상자로 하여금 자신의 근무실적을 스스로 보고하도록 하는 방법이다.",
+"2020 문4 ②": "집중화 경향으로 인한 오류",
+"2023 문15 ②": "평정자의 평정기준이 일정하지 않은 경우 총계적 오류(total error)가 발생할 수 있다.",
+"2019 문18 ③": "평정자가 평정대상자를 다른 평정대상자와 비교함으로써 발생하는 오류는 대비오차이다.",
+"2020 문4 ③": "엄격화 경향으로 인한 오류",
+"2023 문15 ③": "연쇄효과(halo effect)는 초기 실적이나 최근의 실적을 중심으로 평가함으로써 발생하는 시간적 오류를 의미한다.",
+"2019 문18 ④": "우리나라의 6급 이하 공무원에게는 직무성과계약제가 적용되고 있다.",
+"2020 문4 ④": "첫머리 효과에 의한 오류",
+"2023 문15 ④": "관대화 경향의 폐단을 막기 위해 강제배분법을 활용할 수 있다.",
+"2023 문1 ①": "직무의 속성을 중심으로 공직을 분류하는 제도이다.",
+"2025 문1 ㄱ": "인사의 탄력성과 융통성이 높다.",
+"2019 문11 ①": "젊고 우수한 인재가 공직을 직업으로 선택해 일생을 바쳐 성실히 근무하도록 운영하는 인사제도이다.",
+"2020 문10 ①": "개방형 인사제도",
+"2023 문1 ②": "폐쇄형 충원방식을 원칙으로 한다.",
+"2025 문1 ㄴ": "사람보다는 일을 기준으로 공직을 분류한다.",
+"2019 문11 ②": "폐쇄적 임용을 통해 공무원집단의 보수화를 예방하고 전문행정가 양성을 촉진한다.",
+"2020 문10 ②": "계약제 임용제도",
+"2023 문1 ③": "일반행정가 양성을 지향한다.",
+"2025 문1 ㄷ": "동일직무에 동일보수를 지급하는 보수체계 확립이 장점이다.",
+"2019 문11 ③": "행정의 안정성을 확보할 수 있고, 높은 수준의 행동규범을 유지하는 데 도움이 된다.",
+"2020 문10 ③": "계급정년제의 도입",
+"2023 문1 ④": "탄력적 인사관리에 용이하다.",
+"2025 문1 ㄹ": "신분이 강하게 보장되어 직업공무원제 확립에 유리하다.",
+"2019 문11 ④": "조직 내에 승진적체가 심화되면서 직원들의 불만이 증가할 수 있다.",
+"2020 문10 ④": "정치적 중립의 강화",
+"2022 문14 ①": "직능급은 자격증을 갖춘 유능한 인재의 확보에 유리하다.",
+"2018 문20 ①": "유연근무제도에는 시간선택제 전환근무제, 탄력근무제, 원격근무제가 포함된다.",
+"2022 문19 ①": "재택근무형",
+"2022 문14 ②": "연공급은 근속연수를 기준으로 하기 때문에 전문기술인력 확보에 유리하다.",
+"2018 문20 ②": "원격근무제는 재택근무형과 스마트워크 근무형으로 구분된다.",
+"2022 문19 ②": "집약근무형",
+"2022 문14 ③": "직무급은 동일노동에 대한 동일임금이라는 합리적인 보수 책정이 가능하다.",
+"2018 문20 ③": "심각한 보안위험이 예상되는 업무는 온라인 원격근무를 할 수 없다.",
+"2022 문19 ③": "시차출퇴근형",
+"2022 문14 ④": "성과급은 결과를 중시하며 변동급의 성격을 가진다.",
+"2018 문20 ④": "재택근무자의 재택근무일에도 시간외근무수당 실적분과 정액분을 모두 지급하여야 한다.",
+"2022 문19 ④": "근무시간선택형",
+"2017 하반기 문10 ①": "인구구조의 변화나 경기 변동에 영향을 덜 받는다.",
+"2022 문10 ①": "퇴직연금 지급률을 1.7%로 단계적 인하",
+"2025 문3 ①": "장애인, 지방·지역인재, 양성평등, 이공계, 저소득층을 주요 대상으로 한다.",
+"2017 하반기 문10 ②": "인플레이션이 심하더라도 연금급여의 실질가치를 유지할 수 있다.",
+"2022 문10 ②": "퇴직연금 수급 재직요건을 20년에서 10년으로 완화",
+"2025 문3 ②": "지방인재채용목표제, 전국 지역인재추천채용제, 양성평등채용목표제 순으로 도입하였다.",
+"2017 하반기 문10 ③": "연금재정 및 급여의 안정성을 꾀할 수 있다.",
+"2022 문10 ③": "퇴직연금 기여율을 기준소득월액의 9%로 단계적 인상",
+"2025 문3 ③": "장애인 구분모집제는 선발예정인원의 일정 규모를 장애인만 응시할 수 있도록 구분하여 시험을 실시한다.",
+"2017 하반기 문10 ④": "기금 수익을 통해 장기 비용부담을 덜어 제도의 안정적인 운영이 가능하다.",
+"2022 문10 ④": "퇴직급여 산정 기준은 퇴직 전 3년 평균보수월액으로 변경",
+"2025 문3 ④": "사회적 소수집단의 공직진출을 위한 지원정책으로 대표관료제의 적용사례라고 할 수 있다."};
+/* 지문만으로 뜻이 안 통할 때 앞에 붙이는 문제 설명 */
+const QH={"2021 문12": "고위공무원단제도", "2026 문3": "실적주의의 장점", "2020 문10": "직업공무원제의 단점을 보완하는 것", "2020 문12": "직위분류제의 단점", "2017 하반기 문10": "부과방식과 비교한 적립방식의 장점", "2022 문10": "2015년 공무원연금 개혁", "2022 문19": "탄력근무제의 한 유형. 1일 8시간에 구애받지 않고 주 3.5~4일 근무", "2018 문17": "지방공무원법상 특정직 지방공무원", "2020 문4": "국내 최고 대학을 졸업했기 때문에 일을 잘했을 것이라 생각해 높은 등급을 줄 때의 오류", "2023 문1": "계급제", "2025 문1": "직위분류제", "2019 문11": "직업공무원제", "2019 문2": "대표관료제", "2023 문12": "대표관료제", "2019 문5": "직위분류제", "2016 문16": "국가공무원법상 인사제도", "2017 상반기 문10": "직무성과급적 연봉제"};
+const RAW={};function K_(src,t,room,say,docs,ok,...bad){RAW[src]={src,t,in:room,say,docs:docs.map(d=>[d[1],d[0],d.slice(2).map(r=>{const i=r.indexOf(':'),j=r.lastIndexOf('#');return j>i?[r.slice(0,i),r.slice(i+1,j),r.slice(j+1)]:[r.slice(0,i),r.slice(i+1)]})]),ok,bad,n:bad.length+1}}
+/* K_(출처, 제목, 장소 0창구 1결재함 2면담실, 말, [서류...], 정상 해설, [바꿀 칸, 해설, 함께 인정할 칸], ...)
+   서류 = [색, 이름, '항목:내용#칸이름', ...]   {A}{B} = 사람 이름 */
+// ── 1일차
+K_('2017 하반기 문9 ①','분류 메뉴 고치기',1,'인사시스템 첫 화면의 분류 메뉴를 새로 만들었습니다.',[['c','개선 요청서','요청한 곳:민원실','이유:분류가 헷갈린다는 민원이 많음'],['a','메뉴 설계서','첫 화면:공무원','‘공무원’을 누르면:경력직 / 특수경력직#a','‘경력직’을 누르면:일반직 / 특정직#b','‘일반직’을 누르면:기술·연구·행정 업무 안내#c']],'공무원 전체를 경력직과 특수경력직으로 나누고, 일반직은 경력직 안에 두었습니다.',[{c:'경력직 / 특수경력직'},'경력직과 특수경력직은 공무원 전체를 나눈 것입니다. 일반직은 경력직 안의 한 식구라 다시 그렇게 나눌 수 없습니다.'],[{b:'일반직 / 별정직'},'경력직 식구는 일반직과 특정직입니다. 별정직은 특수경력직입니다.']);
+K_('2017 하반기 문9 ②','새내기 소방관',0,'오늘부터 소방서에서 일합니다! 인사기록을 만들어 주세요.',[['a','임용장','성명:{A}','직급:지방소방사','임용일:2017. 11. 1.#d'],['c','인사기록카드','성명:{A}','임용일:2017. 11. 1.#e','직종:특정직#k','큰 분류:경력직#g']],'소방공무원은 특정직이고, 특정직은 경력직입니다.',[{k:'일반직'},'지방소방사는 일반직이 아니라 특정직입니다.'],[{g:'특수경력직'},'이름에 ‘특’이 있지만 특정직은 경력직입니다.'],[{e:'2017. 12. 1.'},'임용장과 인사기록카드의 임용일이 다릅니다.','d']);
+K_('2017 하반기 문9 ③','공무원 수 보도자료',1,'행정부 국가공무원 통계 보도자료 초안입니다.',[['b','푸른나라 인원표','교사·경찰 등:52만 명','부처 사무 직원 등:17만 명'],['a','보도자료 초안','가장 많은 직종:특정직#k','이유:교사와 경찰이 많아서#r']],'행정부 국가공무원은 교사와 경찰이 속한 특정직이 가장 많습니다.',[{k:'일반직'},'교사와 경찰은 특정직입니다. 가장 많은 직종은 일반직이 아니라 특정직입니다.'],[{r:'시장·도지사가 많아서'},'특정직이 많은 이유는 교사와 경찰이 많기 때문입니다. 시장·도지사는 정무직입니다.']);
+K_('2017 하반기 문9 ④','말 못 할 직장',0,'소속은 크게 말하지 말아 주세요… 분류만 확인해 주세요.',[['a','재직증명서','성명:{A}','소속:국가정보원','급수:7급'],['c','인사기록카드','성명:{A}','직종:특정직#k','큰 분류:경력직#g']],'국가정보원 직원은 급수와 상관없이 특정직이고, 경력직입니다.',[{g:'특수경력직'},'국가정보원 직원은 특정직, 곧 경력직입니다. 특수경력직이 아닙니다.'],[{k:'별정직',g:'특수경력직'},'국가정보원 직원은 별정직이 아니라 특정직입니다.']);
+K_('2021 문3 ①','신규자 교육 반 배정',0,'교육 첫날인데 제가 어느 반인지 모르겠어요.',[['b','교육 신청서','성명:{A}','소속:한울소방서','하는 일:화재 진압'],['a','반 배정표','성명:{A}','직종:특정직#k','배정 반:경력직 반#g']],'소방공무원은 특정직이니 경력직 반이 맞습니다.',[{g:'특수경력직 반'},'소방공무원은 특수경력직이 아니라 경력직(특정직)입니다.'],[{k:'별정직'},'소방공무원은 별정직이 아니라 특정직입니다.']);
+K_('2021 문3 ②','국회에서 온 전문가',0,'국회에서 법안을 검토하고 있습니다. 제 기록이 맞나요?',[['a','임용장','성명:{A}','직위:국회 수석전문위원','하는 일:법안을 검토해 의원을 도움'],['c','인사기록카드','성명:{A}','직종:별정직#k','큰 분류:특수경력직#g']],'국회 수석전문위원은 별정직입니다.',[{k:'일반직',g:'경력직'},'국회 수석전문위원은 일반직이 아니라 별정직입니다.'],[{k:'특정직',g:'경력직'},'국회 수석전문위원은 특정직이 아니라 별정직입니다.']);
+K_('2021 문3 ③','조직도 색칠하기',1,'부처 조직도에 직종을 적어 넣었습니다.',[['c','부처 조직도','맨 위:장관','그 아래:차관','그 아래:국장, 3급 과장'],['a','직종 표시','차관:정무직#a','국장:일반직#b','3급 과장:일반직#c']],'차관까지는 정무직, 그 아래 국장과 과장은 대부분 일반직입니다.',[{a:'특정직',b:'특정직',c:'특정직'},'차관은 정무직이고 그 아래는 대부분 일반직입니다. 차관부터 3급까지를 특정직으로 묶을 수 없습니다.'],[{a:'일반직'},'차관은 일반직이 아니라 정무직입니다.']);
+K_('2021 문3 ④','경력직 채용 안내문',1,'경력직 채용 안내문을 붙이기 전에 검토해 주세요.',[['c','채용 계획','뽑는 자리:일반행정 9급','큰 분류:경력직'],['a','안내문','뽑는 방법:시험 실적과 자격#a','뽑힌 뒤:법으로 신분 보장#b']],'경력직은 실적과 자격으로 임용되고 신분이 보장됩니다.',[{a:'시장 선거를 도운 순서'},'경력직은 실적과 자격으로 임용합니다.'],[{b:'언제든 마음대로 내보냄'},'경력직은 신분이 보장됩니다. 법에 정한 이유 없이 내보낼 수 없습니다.']);
+K_('2025 문19 ①','시의회 새 직원',0,'시의회 사무국에 합격했어요. 임용장을 확인해 주세요.',[['b','합격 통지서','성명:{A}','일할 곳:한울시의회 사무국','월급 주는 곳:한울시'],['a','임용장','성명:{A}','구분:지방공무원#k','임용권자:한울시의회 의장#w']],'한울시가 경비를 부담하니 지방공무원이고, 의회 직원의 임용권자는 의장입니다.',[{w:'국회의장'},'시의회 직원의 임용권자는 그 지방의회의 의장입니다.'],[{k:'국가공무원'},'지방자치단체가 뽑고 월급도 주니 지방공무원입니다.']);
+K_('2025 문19 ②','시장님의 비서',0,'시장님 일정 관리를 맡게 됐습니다. 직종이 맞게 적혔나요?',[['a','임용장','성명:{A}','하는 일:시장 비서#j'],['c','인사기록카드','성명:{A}','직종:별정직#k','큰 분류:특수경력직#g']],'비서처럼 곁에서 돕는 자리는 별정직이고, 특수경력직입니다.',[{g:'경력직'},'별정직은 경력직이 아니라 특수경력직입니다.'],[{j:'기술·연구·행정 일반 업무'},'기술·연구·행정 일반 업무를 맡는 사람은 별정직이 아니라 일반직입니다.','k g']);
+K_('2025 문19 ③','서류함 이름표',1,'특정직 서류함에 붙일 이름표와 명단입니다.',[['c','보관할 명단','{A}:헌법연구관','{B}:경찰공무원','{C}:군무원#m'],['a','서류함 이름표','직종:특정직','큰 분류:경력직#g']],'헌법연구관, 경찰, 군무원은 특정직이고 특정직은 경력직입니다.',[{g:'특수경력직'},'특정직은 특수 분야의 일을 하지만 경력직입니다.'],[{m:'시장 비서관'},'비서관은 별정직입니다. 특정직 서류함에 넣으면 안 됩니다.']);
+K_('2025 문19 ④','새 국무총리 기록',1,'국무총리가 새로 임명되어 인사기록을 만들었습니다.',[['b','국회 통지서','안건:국무총리 임명 동의안','결과:찬성으로 통과'],['c','인사기록카드','직위:국무총리','직종:정무직#k','큰 분류:특수경력직#g']],'임명에 국회 동의가 필요한 국무총리는 정무직이고, 특수경력직입니다.',[{g:'경력직'},'정무직은 경력직이 아니라 특수경력직입니다.'],[{k:'일반직',g:'경력직'},'국회 동의를 받아 임명되는 국무총리는 정무직입니다.']);
+// ── 2일차
+K_('2016 문16 ①','후보자 평가 계획',1,'고위공무원단 후보자 평가 계획서입니다.',[['c','평가 대상','누구:고위공무원단 직위에 오를 사람','볼 것:갖춰야 할 능력과 자질'],['a','평가 계획서','기준을 정하는 사람:인사혁신처장#a','결과를 쓰는 곳:신규채용, 승진임용#b']],'인사혁신처장이 능력과 자질 기준을 정하고, 평가 결과를 채용과 승진에 씁니다.',[{a:'국회의장'},'고위공무원의 능력과 자질 기준은 인사혁신처장이 정합니다.'],[{b:'쓰지 않고 보관만 함'},'평가 결과는 신규채용과 승진임용 같은 인사관리에 활용합니다.']);
+K_('2016 문16 ②','서랍 정리',1,'국가공무원 기록을 서랍 두 칸에 나눠 담았습니다.',[['b','첫째 서랍','이름표:경력직','담은 것:일반직, 특정직#a'],['c','둘째 서랍','이름표:특수경력직','담은 것:정무직, 별정직#b']],'경력직은 일반직과 특정직, 특수경력직은 정무직과 별정직입니다.',[{a:'일반직, 별정직',b:'정무직, 특정직'},'특정직은 경력직, 별정직은 특수경력직입니다. 둘이 바뀌었습니다.'],[{a:'일반직, 정무직',b:'특정직, 별정직'},'정무직은 특수경력직, 특정직은 경력직입니다. 둘이 바뀌었습니다.']);
+K_('2016 문16 ③','안에서도 지원할래요',0,'저는 이미 이 기관 공무원인데요, 개방형직위에 지원해도 되나요?',[['c','모집 공고','자리:감사담당관','종류:개방형직위','지원할 수 있는 사람:민간인과 공무원 모두#a'],['b','접수 결과서','지원자:{A} (내부 공무원)','결과:접수 완료#b']],'개방형직위에는 바깥 사람도, 안에 있는 공무원도 임용할 수 있습니다.',[{b:'접수 거부 (내부인이라서)'},'개방형직위에는 내부 적격자도 임용할 수 있습니다.'],[{a:'민간인만'},'개방형직위는 바깥 사람만의 자리가 아닙니다. 내부 공무원도 지원할 수 있습니다.']);
+K_('2016 문16 ④','다른 부처의 인재',1,'환경부 장관이 다른 부처 사람을 국장으로 추천했습니다.',[['a','임용제청서','제청한 사람:환경부 장관','추천받은 사람:{A} (산업부 소속)','자리:고위공무원단 일반직 국장'],['b','검토 의견서','제청해도 되나:가능#a','이유:다른 기관 사람도 추천할 수 있음#b']],'소속 장관은 자기 기관에 속하지 않은 공무원도 임용제청할 수 있습니다.',[{a:'불가',b:'다른 기관 사람은 추천할 수 없음'},'고위공무원단 일반직은 소속 장관이 다른 기관 공무원도 임용제청할 수 있습니다.']);
+K_('2017 상반기 문20 ①','두 사람의 사업 계획',2,'장관과 30년 차 국장에게 사업 계획을 따로 받았습니다. 이름이 바뀌지 않았는지 봐 주세요.',[['a','장관의 계획','신분:정무직','일하는 기간:짧음','보는 눈:임기 안에 성공하는지#a'],['b','국장의 계획','신분:직업관료','일하는 기간:정년까지','보는 눈:오랜 뒤에도 괜찮은지#b']],'정무직은 재임기간이 짧아 단기로, 직업관료는 신분이 보장되어 장기로 봅니다.',[{a:'오랜 뒤에도 괜찮은지',b:'임기 안에 성공하는지'},'서로 바뀌었습니다. 정무직은 단기, 직업관료는 장기로 보는 경향이 있습니다.']);
+K_('2017 상반기 문20 ②','취임사와 퇴임사',2,'두 분의 연설문 요약입니다. 성향에 맞게 정리됐나요?',[['a','새 장관 취임사','신분:정무직','강조한 말:대통령의 정책비전에 맞춘 변화#a'],['b','국장 퇴임사','신분:직업관료','강조한 말:제도를 지키는 중립적 공공봉사#b']],'정무직은 변화를, 직업관료는 중립적 공공봉사를 중시합니다.',[{a:'제도를 지키는 중립적 공공봉사',b:'대통령의 정책비전에 맞춘 변화'},'서로 바뀌었습니다. 변화는 정무직, 중립적 공공봉사는 직업관료입니다.']);
+K_('2017 상반기 문20 ③','버스 노선을 보는 눈',2,'같은 버스 노선 문제를 두 분께 물었습니다. 어떤 눈으로 봤는지 정리했습니다.',[['a','장관 면담 기록','신분:정무직','문제를 보는 기준:정치적 이념#a'],['b','국장 면담 기록','신분:직업관료','문제를 보는 기준:직업적 전문성#b']],'정무직은 정치적 이념, 직업관료는 직업적 전문성으로 문제를 봅니다.',[{a:'직업적 전문성',b:'정치적 이념'},'안경이 서로 바뀌었습니다. 정무직은 정치적 이념, 직업관료는 직업적 전문성입니다.']);
+K_('2017 상반기 문20 ④','청사 이사, 어디로?',2,'새 청사 후보지를 고른 이유를 두 분께 들었습니다.',[['a','장관 의견서','신분:정무직','가장 중요한 것:국민과 정치권의 반응#a'],['b','국장 의견서','신분:직업관료','가장 중요한 것:우리 기관의 이익#b']],'정무직은 정치적 반응, 직업관료는 자기 기관의 이익을 중시하는 경향이 있습니다.',[{a:'우리 기관의 이익',b:'국민과 정치권의 반응'},'서로 바뀌었습니다. 정치적 반응은 정무직, 소속 기관의 이익은 직업관료입니다.']);
+K_('2018 문17 ①','시의회 전문위원',0,'시의회에서 의원님들을 돕고 있어요. ‘전문’이 붙으니 특별한 직종이겠죠?',[['a','임용장','성명:{A}','직위:한울시의회 전문위원','하는 일:안건을 검토해 의원을 도움'],['c','인사기록카드','성명:{A}','직종:별정직#k']],'지방의회 전문위원은 별정직 또는 일반직이며, 특정직이 아닙니다.',[{k:'특정직'},'지방의회 전문위원은 특정직이 아닙니다. 의원을 돕는 자리로 별정직 또는 일반직입니다.']);
+K_('2018 문17 ②','장학사의 전근',0,'교육청에서 장학사로 일합니다. 직종 칸을 확인해 주세요.',[['a','임용장','성명:{A}','직위:장학사 (교육전문직원)','소속:교육감'],['c','인사기록카드','성명:{A}','직종:특정직#k']],'교육감 소속 교육전문직원은 특정직입니다.',[{k:'일반직'},'교육감 소속 교육전문직원은 일반직이 아니라 특정직입니다.'],[{k:'별정직'},'교육감 소속 교육전문직원은 별정직이 아니라 특정직입니다.']);
+K_('2018 문17 ③','자치경찰 신분증',0,'신분증을 새로 받으러 왔습니다. 띠 색이 이게 맞나요?',[['c','신분증 띠 색 규칙','일반직:파랑','특정직:초록','별정직:노랑'],['a','신분증 발급서','성명:{A}','소속:자치경찰단','직종:특정직#k','띠 색:초록#g']],'자치경찰공무원은 특정직이니 초록 띠가 맞습니다.',[{k:'일반직',g:'파랑'},'자치경찰공무원은 특정직입니다. 초록 띠를 받아야 합니다.'],[{g:'노랑'},'특정직의 띠는 초록입니다. 규칙표와 다릅니다.']);
+K_('2018 문17 ④','직종별 인원 집계',1,'우리 시 지방공무원 집계표입니다.',[['c','부서별 인원','교육전문직원:12명','자치경찰:30명','지방소방:58명'],['a','직종 집계표','특정직에 넣은 사람:교육, 자치경찰, 지방소방#a','특정직 합계:100명#b']],'셋 다 특정직이고 합계도 맞습니다.',[{a:'교육, 자치경찰 (지방소방은 일반직)',b:'42명'},'지방소방공무원도 특정직입니다. 빼면 안 됩니다.'],[{b:'110명'},'12 + 30 + 58은 100명입니다. 합계가 틀렸습니다.']);
+// ── 3일차
+K_('2017 상반기 문10 ①','연봉제 적용 명단',1,'고위공무원 두 사람의 보수 방식을 정했습니다.',[['c','고위공무원 명단','{A}:환경부 국장 (일반직)','{B}:대통령경호처 (별정직)'],['a','보수 방식표','{A}:직무성과급적 연봉제#a','{B}:호봉제#b']],'대통령경호처의 별정직 고위공무원은 예외로 호봉제를 적용합니다.',[{b:'직무성과급적 연봉제'},'고위공무원단 모두에게 적용하는 것이 아닙니다. 대통령경호처 별정직은 호봉제입니다.'],[{a:'호봉제'},'일반직 고위공무원에게는 직무성과급적 연봉제를 적용합니다.']);
+K_('2017 상반기 문10 ②','국장님의 연봉 통지서',0,'연봉 통지서를 받았는데 계산이 맞는지 봐 주세요.',[['b','연봉 통지서','성명:{A}','기준급:7,000만 원','직무급:1,000만 원','기본연봉:8,000만 원#s'],['c','계산 방법','기본연봉은:기준급 + 직무급#f']],'기본연봉은 기준급과 직무급을 더한 것입니다.',[{f:'기준급 + 가족수당'},'기본연봉은 기준급과 직무급으로 이루어집니다.'],[{s:'7,000만 원'},'기준급에 직무급도 더해야 합니다. 8,000만 원입니다.']);
+K_('2017 상반기 문10 ③','기준급 정하기',1,'새 국장의 기준급 산정 자료입니다.',[['c','인사기록','성명:{A}','경력:24년','쌓아 온 성과:우수'],['a','산정 근거서','정하는 것:기준급','반영한 것:개인 경력과 누적성과#w']],'기준급은 ‘나’를 봅니다. 개인의 경력과 누적성과를 반영합니다.',[{w:'맡은 일의 어려움과 책임'},'일의 어려움과 책임은 직무급에 반영합니다. 기준급은 경력과 누적성과입니다.'],[{w:'나이와 고향'},'기준급은 개인의 경력과 누적성과를 반영해 정합니다.']);
+K_('2017 상반기 문10 ④','두 국장의 직무급',1,'자리가 다른 두 국장의 직무급을 정했습니다.',[['c','직무등급표','{A}의 자리:가 등급 (더 어렵고 책임 큼)','{B}의 자리:나 등급'],['a','직무급 결정서','정한 기준:직무등급#w','{A}:1,200만 원#a','{B}:600만 원#b']],'직무급은 일의 어려움과 책임에 따른 직무등급으로 정합니다.',[{a:'600만 원',b:'1,200만 원'},'더 어렵고 책임이 큰 가 등급 자리가 직무급도 많아야 합니다.'],[{w:'근속연수'},'직무급은 근속연수가 아니라 직무의 곤란성과 책임에 따른 직무등급으로 정합니다.']);
+K_('2018 문19 ㄱ','역량 사전 만들기',1,'‘역량이란 무엇인가’ 사전을 만들고 있습니다.',[['c','관찰한 사람들','인원:20명','누구:우수한 성과를 낸 사람#a'],['a','역량 사전 초안','적을 내용:그들의 행동특성과 태도#b']],'역량은 우수 성과자의 행동특성과 태도입니다.',[{a:'평균적인 성과를 낸 사람'},'역량은 평균이 아니라 우수한 성과를 내는 사람의 행동특성입니다.'],[{b:'그들의 키와 출신 학교'},'역량은 키나 학교가 아니라 행동특성과 태도입니다.']);
+K_('2018 문19 ㄴ','역량평가 하는 날',1,'오늘 치른 역량평가 실시 보고서입니다.',[['c','평가자 명단','인원:9명#a','평가 훈련:모두 마침#b'],['a','실시 보고서','평가 방법:역할을 맡겨 행동을 관찰','결과 정하기:평가자들이 합의#c']],'훈련받은 여러 평가자가 관찰하고 합의하여 결과를 냅니다.',[{a:'1명'},'역량평가는 여러 명의 평가자가 합니다.'],[{b:'받지 않음'},'평가자는 훈련을 받은 사람이어야 합니다.'],[{c:'한 사람이 혼자 결정'},'평가자들이 서로 합의하여 결과를 냅니다.']);
+K_('2018 문19 ㄷ','역량평가 채점표',1,'고위공무원단 역량평가 채점표를 인쇄하려고 합니다.',[['c','인쇄 주문서','이름:고위공무원단 역량평가','항목 수:6가지'],['a','채점표','1~3번:문제인식, 전략적 사고, 성과지향#a','4~6번:변화관리, 고객만족, 조정·통합#b']],'여섯 가지 역량이 모두 맞습니다. 문·전·성·변·고·조!',[{b:'변화관리, 외국어, 조정·통합'},'외국어는 6가지에 없습니다. 고객만족이 들어가야 합니다.'],[{a:'문제인식, 암기력, 성과지향'},'암기력은 6가지에 없습니다. 전략적 사고가 들어가야 합니다.']);
+K_('2018 문19 ㄹ','후보자 등록하러 왔어요',0,'교육도 역량평가도 다 했습니다. 고위공무원단 후보자로 등록해 주세요.',[['b','후보자 교육과정 수료증','성명:{A}','마친 날:2026. 3. 10.#a'],['a','역량평가 결과서','성명:{A}','평가한 날:2026. 4. 20.#b','결과:통과#c']],'교육과정을 먼저 마치고 역량평가를 통과했습니다.',[{a:'2026. 4. 20.',b:'2026. 3. 10.'},'순서가 거꾸로입니다. 후보자 교육과정을 먼저 이수하고 역량평가를 통과해야 합니다.'],[{c:'통과하지 못함'},'교육을 마친 뒤 역량평가까지 통과해야 후보자가 됩니다.']);
+K_('2021 문12 ①','국장 자리의 주인',1,'국장 자리 후보 두 사람 중 한 명을 골랐습니다.',[['c','후보 비교표','{A}:역량평가 최우수','{B}:역량평가 미흡, 나이 가장 많음'],['a','선정 결과서','뽑은 사람:{A}#a','이유:역량이 뛰어남#b']],'고위공무원단은 역량 중심으로 사람을 관리합니다.',[{a:'{B}',b:'나이가 가장 많음'},'고위공무원단은 나이가 아니라 역량 중심으로 관리합니다.']);
+K_('2021 문12 ②','새 인사카드 서식',1,'고위공무원단용 인사카드 서식을 새로 만들었습니다.',[['c','제도 안내','대상:고위공무원단','목표:부처 구분 없이 한 팀으로 관리'],['a','새 인사카드 서식','관리 기준:맡은 직무#a','옮길 때 볼 것:일에 알맞은 능력#b']],'계급을 없애고 맡은 일(직무)을 중심으로 관리합니다.',[{a:'1급, 2급 계급'},'고위공무원단은 계급 중심이 아닙니다. 맡은 직무를 중심으로 관리합니다.'],[{b:'같은 계급인지 여부'},'계급을 기준으로 삼지 않습니다. 맡을 일에 알맞은지를 봅니다.']);
+K_('2021 문12 ③','목표를 못 채운 실장',1,'실장 한 명의 한 해 성과 점검표입니다.',[['b','성과 점검표','성명:{A}','올해 목표:민원 절반 줄이기','결과:목표의 40%만 달성'],['a','후속 조치안','평가:성과 결과를 그대로 반영#a','책임:결과에 책임을 짐#b']],'고위공무원단은 성과와 책임 중심으로 관리합니다.',[{b:'높은 자리라 책임을 묻지 않음'},'높은 자리일수록 성과에 책임을 집니다.'],[{a:'결과와 상관없이 최고 등급'},'성과 중심이므로 실제 결과를 평가에 반영해야 합니다.']);
+K_('2021 문12 ④','실장 모집 공고',1,'실장 자리 모집 공고를 내려고 합니다.',[['c','제도 안내','대상:고위공무원단 직위','목표:가장 알맞은 인재 찾기'],['a','모집 공고','지원할 수 있는 사람:다른 부처와 민간 포함#a','뽑는 방법:경쟁으로 선발#b']],'고위공무원단은 개방과 경쟁 중심입니다.',[{a:'우리 부처 사람만, 앞으로도 계속'},'고위공무원단은 문을 여는 개방이 원칙입니다.'],[{b:'경쟁 없이 친한 순서로 선발'},'고위공무원단은 경쟁을 중심으로 사람을 뽑습니다.']);
+// ── 5일차
+K_('2016 문18 ①','위원회가 정하는 나라',1,'해외 인사기관을 조사한 출장 보고서입니다.',[['c','하얀나라 인사기관','위치:행정부에서 독립','정하는 방법:위원 5명이 합의'],['a','출장 보고서','유형:독립합의형#k','좋은 점:엽관주의를 막고 실적제 발전#a','아쉬운 점:책임소재가 흐릿함#b']],'독립합의형은 실적제 발전에 유리하지만 책임소재가 불분명해질 수 있습니다.',[{b:'책임이 한 사람에게 너무 분명함'},'여럿이 합의하면 누구 책임인지 흐릿해질 수 있습니다.'],[{k:'비독립단독형'},'독립했고 여럿이 합의하니 독립합의형입니다.']);
+K_('2016 문18 ②','한 사람이 정하는 나라',1,'두 번째 나라의 출장 보고서입니다.',[['c','노란나라 인사기관','위치:총리 아래 집행부','정하는 방법:처장 1명이 결정'],['a','출장 보고서','유형:비독립단독형#k','좋은 점:책임이 분명하고 빠름#a','아쉬운 점:정실화를 막기 어려움#b']],'비독립단독형은 책임이 분명하고 빠르지만 정실화를 막기 어렵습니다.',[{a:'정실화를 완벽히 막음',b:'없음'},'혼자 정하고 독립도 안 되어 있어 아는 사람을 앉히는 정실화를 막기 어렵습니다.'],[{k:'독립합의형'},'집행부 아래에서 한 사람이 정하니 비독립단독형입니다.']);
+K_('2016 문18 ③','세계 인사기관 지도',1,'세계 인사기관 지도에 유형 스티커를 붙였습니다.',[['c','스티커 설명','독립단독형:독립합의형과 비독립단독형을 섞은 모양','비독립단독형:집행부 아래 한 사람이 결정'],['a','지도','미국 인사관리처:비독립단독형#a','영국 공무원 장관실:비독립단독형#b','우리나라 인사혁신처:비독립단독형#c']],'미국, 영국, 우리나라 모두 비독립단독형입니다.',[{a:'독립단독형',b:'독립단독형'},'독립단독형이 섞인 모양인 것은 맞지만, 미국 인사관리처와 영국 공무원 장관실은 비독립단독형입니다.'],[{c:'독립합의형'},'우리나라 인사혁신처는 총리 아래에서 처장이 정하는 비독립단독형입니다.']);
+K_('2016 문18 ④','커진 정부의 고민',1,'정부가 커졌을 때를 대비한 건의서입니다.',[['b','정부 규모 변화','30년 전:직원 5만 명','지금:직원 50만 명'],['a','건의서','이유:전략적 인적자원관리가 더 중요해짐#a','건의:중앙인사기관의 기능을 키움#b']],'정부가 커질수록 전략적 인적자원관리와 중앙인사기관이 중요해집니다.',[{b:'중앙인사기관을 없앰'},'정부가 커지면 중앙인사기관의 설치와 기능이 더 중요해집니다.'],[{a:'사람 관리는 이제 중요하지 않음'},'정부가 커질수록 전략적 인적자원관리가 강조됩니다.']);
+K_('2024 문4 ①','복지 일이 하고 싶어요',0,'행정 일을 하다가 사회복지 직렬로 옮기게 됐어요!',[['c','인사기록카드','성명:{A}','지금 직렬:행정','직급:7급'],['a','발령장','성명:{A}','새 직렬:사회복지#a','발령 종류:전직#k']],'직렬을 달리하는 임명은 전직입니다.',[{k:'전보'},'직렬이 행정에서 사회복지로 바뀌었으니 전보가 아니라 전직입니다.'],[{a:'행정 (그대로)'},'직렬이 그대로인데 전직이라고 적었습니다. 전직은 직렬이 바뀌어야 합니다.','k']);
+K_('2024 문4 ②','총무과에서 세무과로',0,'자리를 옮기게 됐습니다. 직급도 직렬도 그대로예요.',[['c','인사기록카드','성명:{A}','직렬·직급:행정 7급','지금 자리:총무과'],['a','발령장','성명:{A}','새 자리:세무과','직급:7급#g','발령 종류:전보#k']],'같은 직급 안에서 보직만 바뀌면 전보입니다.',[{k:'전직'},'직렬은 그대로이고 자리만 바뀌었으니 전직이 아니라 전보입니다.'],[{g:'8급'},'전보는 같은 직급 안에서 자리만 바꾸는 것입니다. 직급이 내려가면 안 됩니다.','k']);
+K_('2024 문4 ③','내려갈 자리가 없다면',1,'강임 대상자의 자리를 찾은 검토서입니다.',[['c','상황 보고','대상자:{A} (7급)','사정:맡은 자리가 없어짐','같은 직렬의 8급 자리:없음'],['a','강임 검토서','다른 직렬 8급으로 강임:가능#a','발령할 직급:8급#b']],'같은 직렬에 하위 직급이 없으면 다른 직렬의 하위 직급으로 강임할 수 있습니다.',[{a:'불가능'},'같은 직렬에 하위 직급이 없으면 다른 직렬의 하위 직급으로도 강임할 수 있습니다.'],[{b:'6급'},'강임은 아래 직급으로 내려가는 것입니다. 6급은 더 높은 직급입니다.']);
+K_('2024 문4 ④','푸름시에서 한울시로',0,'푸름시에서 한울시로 옮기고 싶어요. 서류는 다 챙겨 왔습니다.',[['b','전입 요청서','성명:{A}','지금 소속:푸름시청','옮길 곳:한울시청'],['a','동의서','동의한 사람:푸름시장#w','내용:{A}의 전입에 동의함']],'전입시키려면 지금 소속된 지방자치단체 장의 동의가 필요합니다.',[{w:'{A} 본인 (시장 동의는 없음)'},'본인의 뜻만으로는 안 됩니다. 지금 소속된 푸름시장의 동의를 받아야 합니다.'],[{w:'한울시장'},'받는 쪽이 아니라 지금 소속된 푸름시장의 동의가 필요합니다.']);
+K_('2026 문12 ①','토목 담당 나누기',1,'토목 일을 분야별로 나눈 이름표입니다.',[['c','묶음 내용','일반토목:도로와 다리','농업토목:논의 물길','같은 점:모두 토목 직렬 안에 있음'],['a','이름표','나눈 기준:담당 분야#a','묶음 이름:직류#k']],'같은 직렬 안에서 담당 분야가 같은 묶음이 직류입니다.',[{k:'직군'},'한 직렬 안에서 담당 분야로 나눈 것은 직류입니다. 직군은 직렬들의 큰 묶음입니다.'],[{a:'책임과 어려움'},'직류는 담당 분야가 같은 직무의 묶음입니다.']);
+K_('2026 문12 ②','가장 큰 상자',1,'비슷한 직렬들을 한 상자에 담았습니다.',[['c','상자 안','첫째:행정 직렬','둘째:세무 직렬','셋째:사회복지 직렬'],['a','상자 이름표','담은 까닭:직무의 성질이 비슷함#a','묶음 이름:직군#k']],'직무의 성질이 비슷한 직렬의 묶음이 직군입니다.',[{k:'직류'},'직렬 여러 개를 묶은 것은 직군입니다. 직류는 직렬보다 작은 묶음입니다.'],[{k:'직급'},'직렬 여러 개를 묶은 것은 직군입니다.']);
+K_('2026 문12 ③','이번 달 발령 대장',1,'이번 달 발령 세 건을 대장에 적었습니다.',[['c','발령 내용','{A}:총무과 7급 → 세무과 7급','{B}:고위공무원단 국장 → 다른 국장 자리','{C}:행정 직렬 → 세무 직렬'],['a','발령 대장','{A}:전보#a','{B}:전보#b','{C}:전직#c']],'보직만 바뀌면 전보(고위공무원단 직위 간 이동 포함), 직렬이 바뀌면 전직입니다.',[{a:'전직',b:'전직'},'같은 직급 안의 보직 변경과 고위공무원단 직위 간 보직 변경은 전직이 아니라 전보입니다.'],[{c:'전보'},'직렬이 바뀌었으니 전보가 아니라 전직입니다.']);
+K_('2026 문12 ④','행정 사다리',1,'9급부터 5급까지 이어지는 사다리 그림입니다.',[['c','사다리 그림','9급:민원서류 접수','7급:사업 담당','5급:과를 이끎'],['a','그림 설명','일의 종류:서로 비슷함','책임과 어려움:칸마다 다름#a','묶음 이름:직렬#k']],'일의 종류는 비슷하고 책임과 곤란성이 다른 직급의 묶음이 직렬입니다.',[{a:'모든 칸이 똑같음'},'직렬은 책임과 곤란성의 정도가 서로 다른 직급의 묶음입니다.'],[{k:'직류'},'9급부터 5급까지 직급이 한 줄로 이어진 묶음은 직렬입니다.']);
+// ── 6일차
+K_('2021 문11 ①','붉은나라 사절단: 임용 기록',2,'우리 붉은나라는 선거에서 도운 사람에게 자리를 줍니다. 기록을 정리해 주세요.',[['b','붉은나라 임용 기록','뽑힌 사람:{A}','뽑힌 이유:선거에서 이긴 정당을 도움#a'],['a','제도 분류표','제도 이름:엽관주의#k','임용 기준:정당에 대한 충성#b']],'선거를 도운 사람에게 공직을 주는 것이 엽관주의입니다.',[{b:'능력, 적성, 기술'},'능력·적성·기술을 기준으로 삼는 것은 실적주의입니다. 엽관주의는 정당 충성이 기준입니다.'],[{k:'실적주의'},'선거를 도운 사람에게 공직을 주는 것은 엽관주의입니다.']);
+K_('2021 문11 ②','붉은나라 사절단: 대통령의 힘',2,'같은 편이 공직을 맡으니 대통령의 힘이 어떻게 될까요?',[['b','붉은나라 상황','제도:엽관주의','공직자:모두 대통령과 같은 정당'],['a','효과 분석서','국정 지도력:강해짐#a','국민에 대한 대응성:높아짐#b']],'엽관주의는 정치지도자의 국정 지도력을 강화하고 대응성을 높입니다.',[{a:'약해짐'},'같은 편이 함께 일하니 정치지도자의 국정 지도력은 강해집니다.'],[{b:'낮아짐'},'선거 결과가 바로 반영되므로 대응성은 높아집니다.']);
+K_('2021 문11 ③','시험으로 뽑은 나라의 고민',1,'실적주의 채용을 하는 우리나라의 자가 진단표입니다.',[['c','현재 상황','제도:실적주의','신분:선거 결과와 상관없이 보장'],['a','진단표','기회균등:높음','국민에 대한 대응성:낮아질 수 있음#a']],'신분이 보장되는 만큼 국민의 새 요구에 느리게 움직일 수 있습니다.',[{a:'엽관주의보다 높아짐'},'대응성을 높이는 것은 엽관주의입니다. 실적주의는 대응성이 낮아질 수 있습니다.']);
+K_('2021 문11 ④','아는 사람이 없는데요',0,'저는 높은 분을 한 명도 모르는데, 공무원 시험을 볼 수 있나요?',[['c','채용 공고','채용 원칙:실적주의','응시할 수 있는 사람:누구나#a'],['b','원서 접수증','성명:{A}','결과:접수 완료#b']],'실적주의는 공직 임용의 기회를 누구에게나 똑같이 줍니다.',[{b:'접수 거부 (추천인이 없어서)'},'실적주의는 기회의 균등을 보장합니다. 아는 사람이 없어도 응시할 수 있습니다.'],[{a:'집권당 당원만'},'당원에게만 기회를 주는 것은 실적주의에 어긋납니다.']);
+K_('2026 문3 ①','원서 접수 마감',1,'오늘 들어온 원서 접수 대장입니다.',[['c','채용 원칙','제도:실적주의','약속:모두에게 같은 기회'],['b','접수 대장','{A} (도시 출신):접수#a','{B} (섬 출신):접수#b','{C} (정당 활동 없음):접수#c']],'출신이나 정당과 상관없이 모두에게 기회를 주었습니다.',[{b:'거부 (섬 출신이라서)'},'실적주의의 장점은 공직 취임 기회의 균등 보장입니다. 출신으로 막으면 안 됩니다.'],[{c:'거부 (정당 활동이 없어서)'},'실적주의에서는 정당 활동과 상관없이 똑같은 기회를 줍니다.']);
+K_('2026 문3 ②','빨라진 민원실',1,'실력으로 뽑기 시작한 뒤의 민원실 변화입니다.',[['b','민원실 기록','바꾸기 전:하루 20건 처리','바꾼 뒤:같은 인원으로 하루 32건'],['a','효과 보고서','바꾼 제도:실적주의 채용#k','행정의 능률성:높아짐#a']],'능력 있는 사람을 뽑는 실적주의는 행정의 능률성을 높입니다.',[{a:'낮아짐'},'같은 인원으로 더 많이 처리했습니다. 실적주의는 능률성을 높입니다.'],[{k:'엽관주의 채용'},'실력으로 뽑아 능률을 높이는 것은 실적주의의 장점입니다.']);
+K_('2026 문3 ③','시장이 바뀐 다음 날',0,'시장님이 바뀌었다고 제가 그만둬야 하나요? 시험 보고 들어왔는데요.',[['c','인사기록카드','성명:{A}','들어온 방법:공개경쟁시험','제도:실적주의'],['a','새 시장의 인사 계획','{A}의 자리:그대로 근무#a','새 직원 뽑는 기준:시험 점수 순서#b']],'실적주의는 행정의 공정성과 안정성을 지켜 줍니다.',[{a:'바로 교체'},'실적주의에서는 선거 결과로 사람을 갈아 치우지 않습니다. 그래야 행정이 안정됩니다.'],[{b:'시장의 친척 먼저'},'친척을 먼저 뽑으면 공정하지 않습니다. 실적주의는 공정성을 지킵니다.']);
+K_('2026 문3 ④','인사제도 포스터 두 장',1,'복도에 붙일 인사제도 포스터 시안입니다.',[['b','실적주의 포스터','장점 1:공직 기회의 균등','장점 2:능률성','장점 3:공정성과 안정성#a'],['c','엽관주의 포스터','장점 1:국정 지도력 강화','장점 2:정당정치 발달#b']],'정당정치 발달은 엽관주의의 장점입니다. 포스터가 맞습니다.',[{a:'정당정치 발달에 기여'},'정당정치 발달은 실적주의가 아니라 엽관주의의 장점입니다.'],[{b:'공직 기회의 균등'},'공직 기회의 균등은 엽관주의가 아니라 실적주의의 장점입니다.']);
+K_('2019 문2 ①','두 단계 기대 효과',1,'대표관료제를 하면 생길 일을 두 단계로 정리했습니다.',[['c','1단계','일어나는 일:여러 집단 출신을 골고루 뽑음','이름:소극적 대표#a'],['a','2단계','일어나는 일:그 집단을 위해 나서서 일함','이름:적극적 대표#b','1단계와의 관계:1단계가 2단계를 촉진#c']],'소극적 대표가 적극적 대표를 촉진한다고 가정합니다.',[{a:'적극적 대표',b:'소극적 대표'},'구성이 닮은 것은 소극적 대표, 나서서 돕는 것은 적극적 대표입니다.'],[{c:'1단계가 2단계를 막음'},'소극적 대표가 적극적 대표를 촉진한다고 가정합니다.']);
+K_('2019 문2 ②','대표관료제 도입 이유서',1,'대표관료제 도입 이유서입니다. 배경과 걱정거리를 적었습니다.',[['c','현재 상황','뽑는 방법:시험 점수만 봄','문제:형편 좋은 집안 출신만 많아짐'],['a','도입 이유서','도입 배경:실적주의의 부족함을 보완#a','걱정되는 점:역차별이 생길 수 있음#b']],'대표관료제는 실적주의의 한계를 보완하려고 나왔고, 역차별 논란이 있습니다.',[{a:'엽관주의의 폐단을 고침',b:'없음 (역차별이 줄어듦)'},'엽관주의의 폐단을 고치려 나온 것은 실적주의입니다. 대표관료제는 역차별을 일으킬 수 있습니다.'],[{b:'없음 (역차별이 줄어듦)'},'대표관료제는 역차별을 줄이는 것이 아니라 일으킬 수 있습니다.']);
+K_('2019 문2 ③','얼마나 닮았나요',1,'우리 사회와 공무원 구성을 비교한 표입니다.',[['b','출신 지역 비교','사회 전체:도시 60%, 농촌 40%','공무원:도시 58%, 농촌 42%#n'],['a','판정서','공무원 구성:사회와 닮음#a','이름:소극적 대표성#k']],'사회의 인구 구성을 공무원 구성에 반영하는 것이 소극적 대표성입니다.',[{n:'도시 97%, 농촌 3%'},'사회는 농촌이 40%인데 공무원은 3%입니다. 닮았다고 할 수 없습니다.','a'],[{k:'적극적 대표성'},'구성이 닮은 것은 소극적 대표성입니다. 적극적 대표성은 행동으로 대변하는 것입니다.']);
+K_('2019 문2 ④','지원을 받을 수 있나요',0,'형편이 어려워 저소득층 전형으로 지원했습니다. 결과가 맞나요?',[['c','균형인사제도 안내','돕는 사람:장애인, 지방인재, 저소득층 등','목적:공직에 들어오도록 지원'],['a','심사 결과서','성명:{A} (저소득층)','지원 대상:맞음#a']],'우리나라는 균형인사제도로 장애인·지방인재·저소득층의 공직 진출을 돕습니다.',[{a:'아님 (저소득층은 제외)'},'저소득층도 균형인사제도의 지원 대상입니다.']);
+K_('2023 문12 ①','제도의 뿌리 찾기',1,'우리나라 제도가 어떤 생각에서 나왔는지 선을 이었습니다.',[['c','우리나라 제도','첫째:양성채용목표제','둘째:장애인 의무고용제'],['a','뿌리가 된 생각','이름:대표관료제#k','뜻:공직을 사회의 모습과 닮게 함#a']],'양성채용목표제와 장애인 의무고용제는 대표관료제의 논리를 반영합니다.',[{k:'엽관주의'},'이 제도들은 사회를 닮은 공직을 만들려는 대표관료제의 논리에서 나왔습니다.'],[{a:'선거를 도운 사람에게 자리를 줌'},'그것은 엽관주의입니다. 대표관료제는 사회의 모습을 닮게 하는 것입니다.','k']);
+K_('2023 문12 ②','토론회 발표문',2,'대표관료제 토론회에서 이렇게 발표하려고 합니다. 검토해 주세요.',[['c','발표 주제','제도:대표관료제','특징:여러 집단을 골고루 뽑음'],['a','발표문','실적주의와의 관계:서로 부딪칠 수 있음#a','까닭:점수만으로 뽑지 않기 때문#b']],'대표관료제는 실력만으로 뽑자는 실적주의와 부딪칠 수 있습니다.',[{a:'실적주의 이념에 꼭 맞음',b:'여러 집단의 이익을 반영하기 때문'},'집단을 고려해 뽑는 대표관료제는 실적주의 이념과 부딪칩니다.']);
+K_('2023 문12 ③','91점의 눈물',0,'제 점수가 더 높은데 떨어졌어요! 답변서가 이게 맞습니까?',[['b','할당제 합격자 명단','{A}:91점, 불합격','{B}:88점, 할당제로 합격'],['a','답변서','대표관료제의 문제:역차별이 생길 수 있음#a','까닭:자리를 집단별로 나누는 할당제#b']],'대표관료제는 할당제를 강요하고 역차별을 일으킬 수 있습니다.',[{a:'역차별은 절대 생기지 않음'},'점수가 높은 사람이 떨어졌습니다. 할당제는 역차별 문제를 일으킬 수 있습니다.']);
+K_('2023 문12 ④','섬마을 출신 공무원',1,'대표관료제가 믿는 가정을 연구한 보고서입니다.',[['c','사례','{A}:섬마을에서 자라 공무원이 됨','기대:섬 주민을 위해 일할 것'],['a','연구 보고서','가정:임용 전에 배운 것이 임용 후 행동을 자동으로 보장#a']],'임용 전 사회화가 임용 후 행태를 자동으로 보장한다고 가정합니다.',[{a:'임용 전에 배운 것은 임용 후 행동과 관계없음'},'대표관료제는 자라며 배운 것(사회화)이 임용 후 행동을 자동으로 보장한다고 가정합니다.']);
+// ── 7일차
+K_('2017 하반기 문8 ①','줄 세우기 평가',1,'서열법으로 직무평가를 해 보겠다는 계획서입니다.',[['c','작업 방법','이름:서열법','방법:일과 일을 통째로 비교해 순위 매김'],['a','장단점 검토서','평가자의 주관:끼어들기 쉬움#a','비용:적게 듦#b']],'서열법은 간단하고 비용이 적게 들지만 주관이 끼기 쉽습니다.',[{a:'완전히 없앨 수 있음',b:'많이 듦'},'반대입니다. 서열법은 주관이 끼기 쉽고 비용은 적게 듭니다.'],[{b:'가장 많이 듦'},'서열법은 간단해서 비용이 적게 듭니다.']);
+K_('2017 하반기 문8 ②','점수 더하기',1,'점수법으로 직무 하나를 평가한 결과입니다.',[['b','직무평가표','지식:30점','책임:40점','근무환경:20점','총점:90점#s'],['a','작업 일지','방법:점수법','시간과 노력:많이 듦#a']],'점수법은 요소마다 점수를 매겨 더하므로 시간과 노력이 많이 듭니다.',[{a:'거의 들지 않음'},'점수법은 평가표를 만들고 하나하나 매겨야 해서 시간과 노력이 많이 듭니다.'],[{s:'80점'},'30 + 40 + 20은 90점입니다. 점수법은 요소별 점수를 합계합니다.']);
+K_('2017 하반기 문8 ③','가장 인기 있는 방법?',1,'요소비교법을 소개하는 안내문입니다.',[['c','작업 방법','이름:요소비교법','방법:대표 직무와 항목마다 비교'],['a','소개문','난이도:복잡함#a','쓰이는 정도:널리 쓰이지는 않음#b']],'요소비교법은 복잡해서 널리 쓰이지 않습니다.',[{a:'단순하고 편리함',b:'가장 널리 쓰임'},'요소비교법은 단순하지 않습니다. 복잡해서 가장 널리 쓰인다고 할 수 없습니다.']);
+K_('2017 하반기 문8 ④','무엇이 먼저일까',1,'조직진단과의 분류법 일정표입니다.',[['c','등급기준표 작업','맡은 사람:{A}','완성하는 날:2026. 3. 31.#a'],['a','직무평가 일정표','방법:분류법','평가 시작:2026. 4. 10.#b']],'등급기준표를 완성한 뒤에 직무평가를 시작합니다.',[{b:'2026. 3. 2.'},'분류법에서는 등급기준표가 완성되기 전에 직무평가를 하면 안 됩니다.','a'],[{a:'만들지 않기로 함'},'등급기준표가 없으면 분류법으로 평가할 수 없습니다.','b']);
+K_('2024 문17 ①','상·중·하 상자',1,'일을 상·중·하 상자에 나눠 담는 평가입니다.',[['c','작업 방법','도구:미리 정한 등급기준표#a','하는 일:직무를 맞는 등급에 넣기'],['a','방법 분류표','이름:분류법#k','종류:숫자를 쓰지 않는 비계량적 방법#b']],'분류법은 미리 정한 등급기준표를 쓰는 비계량적 방법입니다.',[{b:'점수를 매기는 계량적 방법'},'분류법은 점수를 매기지 않는 비계량적 방법입니다.'],[{k:'점수법'},'등급기준표에 맞춰 넣는 방법은 분류법입니다.']);
+K_('2024 문17 ②','섬 출장소의 직무평가',1,'직무가 몇 개 없는 작은 출장소의 평가 계획입니다.',[['c','조직 현황','이름:섬마을 출장소','직무 수:6개#n'],['a','평가 계획서','방법:서열법#k','종류:비계량적 방법#b']],'서열법은 비계량적이고 직무 수가 적은 소규모 조직에 알맞습니다.',[{n:'2,000개 (본청 전체)'},'2,000개를 하나하나 줄 세우기는 어렵습니다. 서열법은 직무 수가 적은 작은 조직에 알맞습니다.','k'],[{b:'계량적 방법'},'서열법은 숫자를 쓰지 않는 비계량적 방법입니다.']);
+K_('2024 문17 ③','왜 하필 40점이죠?',0,'제 일의 ‘책임’이 왜 40점 만점인지 물었더니 이런 답을 받았습니다.',[['b','직무평가표','방법:점수법','책임:40점 만점','지식:30점 만점'],['a','답변서','배점을 정한 곳:평가위원회','배점의 근거:이론적으로 증명하기는 어려움#a']],'점수를 써도 배점은 사람이 정합니다. 이론적으로 증명되지는 않습니다.',[{a:'명확하고 객관적으로 이론적 증명이 됨'},'점수법은 숫자를 쓰지만 중요도를 사람이 정하므로 이론적 증명이 가능하다고 할 수 없습니다.']);
+K_('2024 문17 ④','대표 일과 견주기',1,'대표가 되는 일을 정해 놓고 견주는 평가입니다.',[['c','기준직무','정한 일:민원상담 (조직의 대표 일)#a','평가할 일:축제 기획'],['a','평가 계획서','이름:요소비교법#k','방법:두 일의 평가요소를 서로 비교#b']],'기준직무와 평가요소를 비교해 상대적 가치를 판단하는 것이 요소비교법입니다.',[{a:'정하지 않음'},'요소비교법은 기준직무(key job)를 먼저 정해야 합니다.'],[{k:'서열법'},'기준직무를 두고 평가요소끼리 비교하는 것은 요소비교법입니다.']);
+K_('2019 문5 ①','자리마다 이름표',1,'시청의 모든 자리를 새로 분류했습니다.',[['c','분류 작업','나눈 기준:직무의 종류와 수준#a','한 일:공직을 분류해 체계를 세움'],['a','제도 소개서','이름:직위분류제#k']],'직무의 종류와 수준에 따라 공직을 분류해 체계화한 것이 직위분류제입니다.',[{a:'일하는 사람의 나이와 학력'},'직위분류제는 사람이 아니라 직무의 종류와 수준으로 나눕니다.'],[{k:'계급제'},'직무를 기준으로 나누는 것은 계급제가 아니라 직위분류제입니다.']);
+K_('2019 문5 ②','어려운 일, 쉬운 일',1,'직위분류제에 따라 두 자리의 보수를 정했습니다.',[['c','업무 난이도','{A}의 일:재난 상황 지휘 (매우 어려움)','{B}의 일:청사 길 안내 (쉬움)'],['b','보수 결정서','정한 기준:업무 난이도#w','{A}:340만 원#a','{B}:220만 원#b']],'직위분류제에서는 업무 난이도에 따라 보상이 결정됩니다.',[{a:'220만 원',b:'340만 원'},'더 어려운 일을 맡은 사람의 보수가 많아야 합니다.'],[{w:'근속연수'},'직위분류제에서는 근속연수가 아니라 업무 난이도로 보상을 정합니다.']);
+K_('2019 문5 ③','분석팀과 평가팀',1,'두 팀이 할 일을 나눴습니다. 팀 이름이 맞나요?',[['c','첫째 팀','하는 일:무슨 일을 하는지 내용과 종류 조사','팀 이름:직무분석#a'],['a','둘째 팀','하는 일:곤란성과 책임성으로 상대적 가치 정하기','팀 이름:직무평가#b']],'일의 종류를 알아보면 직무분석, 상대적 가치를 정하면 직무평가입니다.',[{a:'직무평가',b:'직무분석'},'팀 이름이 바뀌었습니다. 곤란성·책임성으로 상대적 가치를 정하는 것은 직무평가입니다.']);
+K_('2019 문5 ④','분류했더니 좋은 점',1,'직위분류제를 어디에 쓸지 정리한 활용 계획서입니다.',[['c','지금 상황','한 일:자리마다 할 일을 적어 둠','제도:직위분류제'],['a','활용 계획서','교육훈련:자리마다 필요한 교육을 파악#a','정원관리:필요한 인원을 알맞게 조정#b']],'직위분류제는 교육훈련 수요 파악과 정원관리 개선에 도움을 줍니다.',[{a:'필요한 교육을 알 수 없음'},'자리마다 할 일이 적혀 있으니 어떤 교육이 필요한지 파악하기 쉽습니다.'],[{b:'정원관리에는 쓸 수 없음'},'자리마다 일이 분명하므로 정원관리를 개선하는 데 도움이 됩니다.']);
+K_('2020 문12 ①','신호등만 10년',1,'직위분류제에서 10년 동안 한 가지 일을 한 직원의 평가입니다.',[['c','업무 기록','성명:{A}','맡은 일:10년째 교통신호 관리','제도:직위분류제'],['a','제도 평가서','전문성:높아짐 (장점)#a']],'한 가지 일을 계속 맡으니 전문성이 높아집니다.',[{a:'없어짐 (단점)'},'전문성 결여는 직위분류제의 단점이 아닙니다. 오히려 전문성이 높아집니다.']);
+K_('2020 문12 ②','방역 일손이 모자라요',1,'급한 방역 일에 통계 담당을 보내려고 합니다.',[['c','직무기술서','성명:{A}','할 일:통계 작성만','제도:직위분류제'],['a','배치 검토서','방역으로 바로 옮기기:어려움#a','이유:인력 배치의 신축성이 부족함#b']],'직위분류제는 자리마다 일이 정해져 있어 인력 배치의 신축성이 부족합니다.',[{a:'아주 쉬움',b:'인력 배치가 자유로움'},'직위분류제의 단점은 인력 배치의 신축성 부족입니다. 바로 옮기기 어렵습니다.']);
+K_('2020 문12 ③','계급이 낮다고 무시해요',0,'제 계급이 낮다고 의견을 듣지도 않아요. 원인을 바르게 적었나요?',[['b','직원 의견서','성명:{A}','불만:계급이 낮으면 차별받음'],['a','원인 분석서','이런 단점이 있는 제도:계급제#k']],'계급 간 차별은 사람을 계급으로 나누는 계급제의 단점에 가깝습니다.',[{k:'직위분류제'},'계급 간 차별은 직위분류제가 아니라 계급제의 단점에 가깝습니다.']);
+K_('2020 문12 ④','이건 누구 일인가요',1,'직위분류제로 만든 업무분장표입니다.',[['c','업무분장표','{A}:민원 접수만','{B}:민원 심사만'],['a','제도 평가서','직무의 경계:분명함 (장점)#a']],'자리마다 할 일이 정해져 있어 직무경계가 분명합니다.',[{a:'흐릿함 (단점)'},'직위분류제에서는 직무경계가 분명합니다. 불명확성은 단점이 아닙니다.']);
+// ── 8일차
+K_('2019 문18 ①','새 평정표 서식',1,'내년에 쓸 근무성적평정표 서식입니다.',[['a','평정표 서식','근무실적:평가함','직무수행능력:평가함','적성·근무태도:평가함#a'],['c','서식 설명','목적:공무원의 일하는 모습을 두루 살핌']],'근무실적과 능력은 물론 적성과 근무태도도 평가합니다.',[{a:'평가하지 않음'},'근무성적평정에서는 적성과 근무태도 등도 평가합니다.']);
+K_('2019 문18 ②','사건 수첩의 주인',1,'중요사건기록법으로 평정한 자료입니다.',[['c','사건 수첩','내용:3월 2일, 길 잃은 어르신을 도움','적은 사람:평정자인 팀장#a'],['a','평정 보고서','평정대상자:{A}','방법:중요사건기록법#k']],'평정자가 중요한 사건을 적어 두는 것이 중요사건기록법입니다.',[{a:'평정대상자 {A} 본인'},'본인이 스스로 보고하는 것은 자기평정법입니다. 중요사건기록법은 평정자가 적습니다.','k'],[{k:'자기평정법'},'평정자인 팀장이 사건을 적었으니 자기평정법이 아니라 중요사건기록법입니다.','a']);
+K_('2019 문18 ③','앞사람 때문에',1,'평정자의 혼잣말과 오류 진단서입니다.',[['c','평정자의 혼잣말','“앞사람이 너무 못해서 {A} 씨는 훨씬 훌륭해 보이네.”:{A}에게 최고점'],['a','오류 진단서','오류 이름:대비오차#k','까닭:다른 평정대상자와 비교함#a']],'다른 평정대상자와 비교해서 생기는 오류가 대비오차입니다.',[{k:'연쇄효과'},'한 항목이 다른 항목에 번진 것이 아니라 앞사람과 비교한 것입니다. 대비오차입니다.'],[{k:'총계적 오류'},'기준이 오락가락한 것이 아니라 앞사람과 비교한 것입니다. 대비오차입니다.']);
+K_('2019 문18 ④','8급인데 성과계약?',0,'저는 8급인데 평가 안내문을 받았습니다. 저한테 온 게 맞나요?',[['c','인사기록카드','성명:{A}','급수:8급#g'],['a','평가 안내문','받는 사람:{A}','평가 종류:근무성적평가#k']],'5급 이하 공무원은 근무성적평가를 받습니다.',[{k:'직무성과계약제'},'직무성과계약제는 4급 이상 높은 자리에 적용합니다. 8급은 근무성적평가를 받습니다.','g']);
+K_('2020 문4 ①','최고 대학을 나왔으니까',1,'평정자의 메모에서 오류를 찾아 적었습니다.',[['c','평정자의 메모','평정대상자:{A}','적힌 말:국내 최고 대학을 나왔으니 일도 잘했겠지','점수:최고 등급'],['a','오류 진단서','오류 이름:선입견에 의한 오류#k']],'학력 같은 고정관념으로 미리 짐작한 선입견입니다.',[{k:'대비오차'},'다른 사람과 비교한 것이 아니라 학력으로 짐작했습니다. 선입견입니다.'],[{k:'총계적 오류'},'기준이 오락가락한 것이 아니라 학력으로 짐작했습니다. 선입견입니다.']);
+K_('2020 문4 ②','모두 보통입니다',1,'한 부서의 평정 결과와 진단서입니다.',[['b','평정 결과','적힌 말:잘 몰라서 안전하게 주었음#m','점수:열 명 모두 ‘보통’#n'],['a','오류 진단서','오류 이름:집중화 경향#k']],'모두 가운데 점수로 몰렸으니 집중화 경향입니다.',[{m:'{A} 씨는 최고 대학을 나와서 잘했을 것',n:'{A}만 최고 등급'},'가운데로 몰린 것이 아닙니다. 학력으로 짐작했으니 선입견입니다.','k'],[{k:'엄격화 경향'},'모두 낮은 점수가 아니라 가운데 점수입니다. 집중화 경향입니다.','n']);
+K_('2020 문4 ③','무서운 팀장님',1,'이 부서는 점수가 모두 낮습니다. 진단이 맞을까요?',[['b','평정 결과','적힌 말:나는 원래 점수를 짜게 준다#m','점수:열 명 모두 ‘미흡’#n'],['a','오류 진단서','오류 이름:엄격화 경향#k']],'모두 낮은 점수로 몰렸으니 엄격화 경향입니다.',[{m:'{A} 씨는 최고 대학을 나와서 잘했을 것',n:'{A}만 최고 등급'},'점수가 낮게 몰린 것이 아닙니다. 학력으로 짐작했으니 선입견입니다.','k'],[{k:'관대화 경향'},'관대화는 모두 높은 점수입니다. 모두 낮으면 엄격화 경향입니다.','n']);
+K_('2020 문4 ④','첫날의 기억',1,'1년 평정인데 메모가 조금 이상합니다.',[['b','평정자의 메모','평정대상자:{A}','적힌 말:1월 첫 주에 정말 잘했지. 그래서 최고 등급!#m'],['a','오류 진단서','오류 이름:첫머리 효과#k']],'처음의 실적만 기억하고 평가했으니 첫머리 효과입니다.',[{m:'최고 대학을 나왔으니 잘했겠지. 그래서 최고 등급!'},'처음 실적을 본 것이 아니라 학력으로 짐작했습니다. 선입견입니다.','k'],[{k:'대비오차'},'다른 사람과 비교한 것이 아니라 처음 실적만 본 것입니다. 첫머리 효과입니다.','m']);
+K_('2023 문15 ①','부임 사흘째 과장님',1,'새로 온 과장의 평정에서 생길 수 있는 문제를 미리 짚었습니다.',[['c','상황','평정자:온 지 3일 된 과장','직원들을:잘 모름'],['a','위험 예측서','생기기 쉬운 오류:집중화 경향#k','까닭:모르니 무난한 점수를 줌#a']],'평정자가 피평정자를 잘 모르면 집중화 경향이 생길 수 있습니다.',[{k:'대비오차'},'잘 모르는 사람에게 무난한 가운데 점수를 주는 것은 집중화 경향입니다.']);
+K_('2023 문15 ②','오늘은 후하게, 내일은 짜게',1,'한 평정자의 일주일 기록입니다.',[['b','평정 기록','월요일:후하게 줌','화요일:짜게 줌#a','수요일:다시 후하게 줌'],['a','오류 진단서','평정기준:일정하지 않음#b','오류 이름:총계적 오류#k']],'평정기준이 일정하지 않아 생기는 것이 총계적 오류입니다.',[{k:'규칙적 오류'},'규칙적 오류는 언제나 똑같은 버릇이 있을 때입니다. 들쭉날쭉하면 총계적 오류입니다.','b'],[{b:'늘 일정함'},'월·화·수의 기준이 다릅니다. 일정하지 않아서 총계적 오류가 생겼습니다.']);
+K_('2023 문15 ③','인사를 잘하니 다 잘해',1,'평정자의 말과 오류 진단서를 맞춰 주세요.',[['b','평정자의 말','평정대상자:{A}','적힌 말:인사성이 좋으니 업무능력도 책임감도 만점#m'],['a','오류 진단서','오류 이름:연쇄효과#k']],'한 항목의 평가가 다른 항목에 번지는 것이 연쇄효과입니다.',[{m:'지난달에 잘한 것만 기억나니 만점'},'최근 실적만 본 것은 시간적 오류입니다. 연쇄효과는 한 항목이 다른 항목에 번지는 것입니다.','k'],[{k:'시간적 오류'},'초기나 최근만 본 것이 아닙니다. 인사성이 다른 항목에 번졌으니 연쇄효과입니다.','m']);
+K_('2023 문15 ④','모두가 최고점',1,'직원 90%가 최고점을 받아서 대책을 세웠습니다.',[['b','평정 결과','최고점:직원의 90%','문제 이름:관대화 경향#a'],['a','대책 보고서','쓸 방법:강제배분법#k','내용:등급마다 인원 비율을 미리 정함#b']],'관대화 경향의 폐단은 강제배분법으로 막을 수 있습니다.',[{k:'자기평정법',b:'본인이 자기 점수를 정함'},'스스로 점수를 정하면 더 후해질 수 있습니다. 강제배분법으로 막아야 합니다.'],[{a:'엄격화 경향'},'점수가 모두 높으니 엄격화가 아니라 관대화 경향입니다.']);
+// ── 9일차
+K_('2019 문11 ①','평생 함께할 사람',1,'직업공무원제 채용 홍보물을 만들었습니다.',[['c','제도 안내','이름:직업공무원제','목표:공직을 평생의 직업으로'],['a','홍보물','찾는 사람:젊고 우수한 인재#a','일하는 기간:일생을 바쳐 정년까지#b']],'젊고 우수한 인재가 공직을 직업으로 택해 일생 동안 성실히 일하는 제도입니다.',[{b:'2년 뒤 모두 교체'},'직업공무원제는 공직을 평생 직업으로 삼게 하는 제도입니다.'],[{a:'선거를 도운 사람'},'직업공무원제는 젊고 우수한 인재를 찾습니다. 선거를 도운 사람은 엽관주의입니다.']);
+K_('2019 문11 ②','문 닫힌 조직의 건강검진',1,'직업공무원제를 오래 한 조직의 진단서입니다.',[['c','조직 상태','뽑는 방법:맨 아래로만 들어옴 (폐쇄적)','바깥 전문가:20년 동안 0명'],['a','조직 진단서','분위기:하던 대로만 함 (보수화)#a','자라는 사람:일반행정가#b']],'폐쇄적 임용은 보수화를 불러오고, 두루 아는 일반행정가를 기릅니다.',[{a:'보수화가 예방됨',b:'전문행정가'},'문을 닫으면 고입니다. 폐쇄적 임용은 보수화를 부르고 전문행정가를 기르기도 어렵습니다.'],[{b:'전문행정가'},'여러 부서를 도는 직업공무원제는 일반행정가를 기릅니다.']);
+K_('2019 문11 ③','30년 근속 표창',1,'30년 근속 직원들이 조직에 준 효과를 정리했습니다.',[['c','조직 현황','제도:직업공무원제','평균 근속:30년'],['a','효과 보고서','행정:안정됨#a','행동규범:높은 수준을 유지#b']],'직업공무원제는 행정의 안정성과 높은 수준의 행동규범에 도움이 됩니다.',[{a:'자주 흔들림'},'사람이 자주 바뀌지 않으니 행정이 안정됩니다.'],[{b:'지켜지지 않음'},'평생 직업이라는 자부심이 높은 행동규범을 유지하게 합니다.']);
+K_('2019 문11 ④','언제쯤 승진하나요',0,'7급에서 12년째입니다. 위에 자리가 안 나요.',[['b','승진 현황','비어 있는 6급 자리:1개','기다리는 7급:40명'],['a','전망 보고서','승진:적체가 심해짐#a','직원들의 불만:커질 수 있음#b']],'승진적체가 심해지면 직원들의 불만이 커질 수 있습니다.',[{b:'모두 사라짐'},'한 자리를 40명이 기다립니다. 승진적체로 불만이 커질 수 있습니다.'],[{a:'매우 빨라짐'},'한 자리를 40명이 기다리니 승진이 밀리는 적체가 생깁니다.']);
+K_('2020 문10 ①','새 물 넣기',1,'고인 조직에 새 바람을 넣자는 개선안입니다.',[['c','문제점','제도:직업공무원제','고칠 점:바깥 사람이 못 들어와 보수화됨'],['a','개선안','이름:개방형 인사제도','방법:바깥 전문가를 중간 자리에도 뽑음#a']],'개방형 인사제도는 문을 열어 직업공무원제의 단점을 보완합니다.',[{a:'바깥 사람은 절대 뽑지 않음'},'개방형은 바깥 사람에게 문을 여는 제도입니다. 닫으면 단점이 그대로입니다.']);
+K_('2020 문10 ②','3년 계약서',1,'긴장감 없는 조직을 바꿔 보려는 개선안입니다.',[['c','문제점','제도:직업공무원제','고칠 점:평생 보장이라 긴장감이 없음'],['a','개선안','이름:계약제 임용제도','방법:기간을 정해 계약#a']],'계약제 임용제도는 직업공무원제의 단점을 보완합니다.',[{a:'평생 일하기로 보장'},'평생을 보장하면 계약제가 아닙니다. 기간을 정해 계약해야 단점을 보완합니다.']);
+K_('2020 문10 ③','계급마다 정해진 시간',1,'계급정년제를 들여오자는 개선안입니다.',[['c','문제점','제도:직업공무원제','고칠 점:승진이 막혀 조직이 고임'],['a','개선안','이름:계급정년제','방법:한 계급에서 정해진 기간 안에 승진 못 하면 퇴직#a']],'계급정년제는 사람이 흐르게 해 직업공무원제의 단점을 보완합니다.',[{a:'승진하지 못해도 60세까지 그대로 근무'},'계급정년제는 한 계급에 머물 수 있는 기간을 정해 두는 제도입니다.']);
+K_('2020 문10 ④','약점 보완책 세 가지',1,'직업공무원제의 약점을 고칠 방법 세 가지를 골랐습니다.',[['c','고칠 약점','첫째:문이 닫혀 있음','둘째:긴장감이 없음','셋째:위가 막혀 고임'],['a','보완책 목록','첫째:개방형 인사제도#a','둘째:계약제 임용제도#b','셋째:계급정년제#c']],'개방형, 계약제, 계급정년제. 개·계·계가 모두 맞습니다.',[{c:'정치적 중립 강화'},'정치적 중립 강화는 신분을 더 지켜 주는 원칙이지 단점을 보완하는 방법이 아닙니다.'],[{b:'정치적 중립 강화'},'정치적 중립은 좋은 원칙이지만 긴장감을 만들지는 못합니다. 보완책이 아닙니다.']);
+K_('2023 문1 ①','사람에게 붙는 띠',1,'계급제를 설명하는 안내판 문구입니다.',[['c','비유 그림','그림:태권도 띠','설명:띠는 사람에게 붙어 다님'],['a','안내판','제도 이름:계급제#k','공직을 나누는 기준:사람의 자격과 능력#a']],'계급제는 사람을 중심으로 공직을 나눕니다.',[{a:'직무의 속성'},'직무의 속성으로 나누는 것은 직위분류제입니다. 계급제는 사람을 봅니다.','k']);
+K_('2023 문1 ②','맨 아래부터 올라오기',1,'계급제를 쓰는 기관의 채용 원칙입니다.',[['c','기관 소개','제도:계급제','특징:안에서 승진해 올라감'],['a','채용 원칙','충원 방식:폐쇄형#k','새 사람의 자리:가장 아래 계급부터#a']],'계급제는 폐쇄형 충원방식을 원칙으로 합니다.',[{k:'개방형',a:'모든 계급에 바깥 사람 채용'},'계급제는 폐쇄형이 원칙입니다. 개방형은 직위분류제의 특징입니다.']);
+K_('2023 문1 ③','두루두루 다 해 본 사람',0,'계급제 기관에서 총무, 복지, 세무를 다 거쳤습니다. 저는 어떤 행정가인가요?',[['c','경력증명서','성명:{A}','1~5년:총무과','6~10년:복지과','11~15년:세무과'],['a','경력 평가서','제도:계급제','자라난 모습:일반행정가#k']],'계급제는 여러 일을 두루 아는 일반행정가 양성을 지향합니다.',[{k:'전문행정가'},'여러 부서를 두루 거쳤습니다. 계급제가 기르는 것은 일반행정가입니다.']);
+K_('2023 문1 ④','산불이 났어요',1,'산불 현장에 직원을 보내려는 긴급 배치안입니다.',[['c','지금 상황','제도:계급제','필요한 것:여러 부서에서 20명'],['a','긴급 배치안','다른 부서 직원 보내기:쉬움#a','인사관리:탄력적#b']],'계급제는 사람을 이리저리 옮기기 쉬워 탄력적 인사관리에 용이합니다.',[{a:'거의 불가능',b:'굳어 있음'},'계급제에서는 자리를 옮기기 쉽습니다. 굳어 있는 쪽은 직위분류제입니다.']);
+K_('2025 문1 ㄱ','자리를 바꿔 주세요',0,'직위분류제 기관에서 일해요. 다른 부서로 옮겨 달라고 했더니 답이 왔습니다.',[['b','이동 신청서','성명:{A}','지금 일:수질 검사만','바라는 일:문화 행사'],['a','답변서','제도:직위분류제','인사의 탄력성과 융통성:낮은 편#a']],'직위분류제는 일이 자리에 묶여 있어 인사의 탄력성과 융통성이 낮습니다.',[{a:'매우 높음'},'탄력성과 융통성이 높은 것은 계급제입니다. 직위분류제는 낮습니다.']);
+K_('2025 문1 ㄴ','일이 먼저, 사람이 먼저',1,'직위분류제로 새 자리를 만드는 순서입니다.',[['c','제도 안내','이름:직위분류제','비유:극장 좌석표'],['a','작업 순서','먼저:자리에서 할 일을 정함#a','나중:그 일에 맞는 사람을 찾음#b']],'직위분류제는 사람보다 일을 기준으로 공직을 분류합니다.',[{a:'사람을 먼저 뽑음',b:'그 사람에 맞춰 일을 만듦'},'순서가 거꾸로입니다. 직위분류제는 사람보다 일이 기준입니다.']);
+K_('2025 문1 ㄷ','같은 버스, 같은 월급',1,'똑같은 일을 하는 두 사람의 보수표입니다.',[['c','맡은 일','{A} (55세):버스 배차','{B} (28세):버스 배차','일의 어려움:똑같음'],['b','직위분류제 보수표','{A}:260만 원#a','{B}:260만 원#b']],'동일직무에 동일보수를 주는 것이 직위분류제의 장점입니다.',[{a:'380만 원'},'나이가 많아도 같은 일이면 같은 보수입니다. 동일직무 동일보수가 장점입니다.','b']);
+K_('2025 문1 ㄹ','사라진 자리',1,'직위분류제 기관에서 맡은 일이 없어졌을 때의 설명서입니다.',[['c','상황','없어진 일:종이 지도 제작','제도:직위분류제'],['a','제도 설명서','신분 보장:약한 편#a','직업공무원제를 세우기에:불리함#b']],'직위분류제는 신분 보장이 약해 직업공무원제 확립에 불리합니다.',[{a:'매우 강함',b:'유리함'},'신분이 강하게 보장되어 직업공무원제에 유리한 것은 계급제입니다.']);
+// ── 10일차
+K_('2018 문20 ①','유연근무 안내책',1,'유연근무제도 안내책의 차례입니다.',[['c','책 소개','제목:유연근무제도','장 수:3장'],['a','차례','1장:시간선택제 전환근무제#a','2장:탄력근무제#b','3장:원격근무제#c']],'시간선택제 전환근무제, 탄력근무제, 원격근무제가 유연근무제도입니다.',[{c:'질병휴직'},'휴직은 유연근무제도가 아닙니다. 원격근무제가 들어가야 합니다.'],[{a:'명예퇴직'},'명예퇴직은 유연근무제도가 아닙니다. 시간선택제 전환근무제가 들어가야 합니다.']);
+K_('2018 문20 ②','집과 스마트워크센터',1,'원격근무 신청 두 건을 유형별로 적었습니다.',[['c','신청 내용','{A}:집에서 근무','{B}:집 근처 스마트워크센터에서 근무'],['a','원격근무 대장','{A}:재택근무형#a','{B}:스마트워크 근무형#b']],'원격근무제는 재택근무형과 스마트워크 근무형으로 나뉩니다.',[{a:'스마트워크 근무형',b:'재택근무형'},'두 유형이 바뀌었습니다. 집은 재택근무형, 스마트워크센터는 스마트워크 근무형입니다.'],[{b:'집약근무형'},'집약근무형은 탄력근무제입니다. 스마트워크센터는 스마트워크 근무형입니다.']);
+K_('2018 문20 ③','비밀 문서를 집에서?',0,'저도 집에서 일하고 싶습니다. 신청 결과를 봐 주세요.',[['b','온라인 원격근무 신청서','성명:{A}','맡은 일:국가 비밀문서 암호 관리','보안위험:매우 심각할 것으로 예상'],['a','심사 결과서','원격근무:허가하지 않음#a']],'심각한 보안위험이 예상되는 업무는 온라인 원격근무를 할 수 없습니다.',[{a:'허가함'},'심각한 보안위험이 예상되는 업무는 온라인 원격근무를 할 수 없습니다.']);
+K_('2018 문20 ④','재택근무일의 수당',1,'재택근무자의 시간외근무수당 정산서입니다.',[['c','근무 기록','성명:{A}','그날 근무:재택근무','긴급 초과근무 명령:없음'],['b','그날의 수당 정산','정액분:지급#a','실적분:지급하지 않음#b']],'재택근무일에 정액분은 줄 수 있지만 실적분은 원칙적으로 주지 않습니다.',[{b:'지급'},'재택근무일에는 원칙적으로 실적분을 지급하지 않습니다. 긴급 명령도 없었습니다.']);
+K_('2022 문14 ①','자격증이 있으면',1,'전기기사를 데려오려고 보수 방식을 정했습니다.',[['c','채용 목표','찾는 사람:자격증을 갖춘 유능한 인재','맡길 일:청사 전기 안전'],['a','보수 방식 제안서','이름:직능급#k','주는 기준:일할 수 있는 능력#a']],'직능급은 자격증을 갖춘 유능한 인재를 확보하기에 유리합니다.',[{k:'연공급'},'능력을 기준으로 주는 것은 직능급입니다. 연공급은 근속연수가 기준입니다.'],[{a:'오래 다닌 햇수'},'햇수를 보는 것은 연공급입니다. 직능급은 능력을 봅니다.','k']);
+K_('2022 문14 ②','젊은 기술자가 안 와요',1,'전문기술자가 지원하지 않는 이유를 분석했습니다.',[['b','지원자의 말','{A} (28세, 전문기술자):“신입이라 너무 적게 주네요.”','기관의 보수 방식:연공급'],['a','원인 분석서','연공급의 기준:근속연수','전문기술인력 확보:불리함#a']],'연공급은 햇수가 짧으면 적게 주므로 전문기술인력 확보에 불리합니다.',[{a:'유리함'},'연공급은 근속연수가 기준이라 새로 오는 전문기술인력에게 적게 줍니다. 확보에 불리합니다.']);
+K_('2022 문14 ③','같은 일을 하는 두 사람',1,'직무급을 적용한 두 사람의 보수표입니다.',[['c','맡은 일','{A} (근속 20년):민원 접수','{B} (근속 1년):민원 접수'],['b','직무급 보수표','{A}:250만 원#a','{B}:250만 원#b','원칙:동일노동 동일임금#w']],'직무급은 같은 일이면 같은 임금을 줍니다.',[{a:'400만 원'},'같은 일인데 보수가 다릅니다. 직무급은 동일노동 동일임금입니다.','b w'],[{w:'오래 다닌 순서대로'},'오래 다닌 순서는 연공급입니다. 직무급의 원칙은 동일노동 동일임금입니다.']);
+K_('2022 문14 ④','작년엔 많고 올해는 적고',0,'작년보다 성과급이 줄었어요. 설명이 맞나요?',[['b','성과급 내역','성명:{A}','작년:성과 최우수, 500만 원','올해:성과 보통, 200만 원'],['a','설명서','중요하게 보는 것:일한 결과#a','돈의 성격:변동급#b']],'성과급은 결과를 중시하고, 결과에 따라 달라지는 변동급입니다.',[{b:'고정급'},'성과에 따라 해마다 달라지니 고정급이 아니라 변동급입니다.'],[{a:'오래 다닌 햇수'},'성과급은 햇수가 아니라 일한 결과를 중시합니다.']);
+K_('2022 문19 ①','집에서 일하는 날',1,'근무표를 보고 유연근무 유형을 적었습니다.',[['c','근무표','성명:{A}','일하는 곳:자기 집#p','근무:하루 8시간, 주 5일#d'],['a','유형 확인서','유형:재택근무형#k']],'집에서 일하는 것은 원격근무제의 재택근무형입니다.',[{p:'시청 사무실',d:'하루 10시간, 주 4일'},'사무실에서 주 4일로 몰아 일하는 것은 탄력근무제의 집약근무형입니다.','k']);
+K_('2022 문19 ②','월화수목만 출근',0,'하루에 길게 일하고 금요일은 쉬려고 해요. 유형을 맞게 썼나요?',[['c','근무표','성명:{A}','근무:하루 10시간','출근하는 날:주 4일#d'],['a','유형 확인서','큰 분류:탄력근무제#g','유형:집약근무형#k']],'하루 8시간에 매이지 않고 주 3.5~4일 일하는 것은 집약근무형입니다.',[{k:'시차출퇴근형'},'시차출퇴근형은 하루 8시간을 지킵니다. 하루 10시간씩 주 4일은 집약근무형입니다.'],[{g:'원격근무제'},'집약근무형은 장소를 옮기는 원격근무제가 아니라 탄력근무제의 한 유형입니다.']);
+K_('2022 문19 ③','열 시에 출근해요',0,'아이를 데려다주고 10시에 출근하려고 합니다.',[['c','근무표','성명:{A}','근무:10시~19시, 하루 8시간#t','출근하는 날:주 5일#d'],['a','유형 확인서','유형:시차출퇴근형#k']],'하루 8시간은 지키고 출퇴근 시각만 바꾸면 시차출퇴근형입니다.',[{t:'8시~19시, 하루 10시간',d:'주 4일'},'하루 8시간이 아니고 주 4일입니다. 시차출퇴근형이 아니라 집약근무형입니다.','k'],[{k:'재택근무형'},'집에서 일하는 것이 아니라 출근 시각만 바꾼 것입니다. 시차출퇴근형입니다.']);
+K_('2022 문19 ④','월요일은 길게, 화요일은 짧게',0,'요일마다 일하는 시간을 다르게 짰습니다. 일주일 40시간은 채웠어요.',[['c','근무표','성명:{A}','월·목:하루 10시간#t','화·수·금:합쳐서 20시간#u','출근하는 날:주 5일#d'],['a','유형 확인서','유형:근무시간선택형#k']],'하루 8시간에 매이지 않고 주 5일을 지키면 근무시간선택형입니다.',[{t:'하루 10시간',u:'화·수 하루 10시간, 금 쉼',d:'주 4일'},'주 4일로 몰아서 일하면 근무시간선택형이 아니라 집약근무형입니다.','k'],[{k:'집약근무형'},'주 5일을 나오니 집약근무형이 아니라 근무시간선택형입니다.','d']);
+// ── 11일차
+K_('2017 하반기 문10 ①','아이가 줄어들면 내 연금은',0,'일할 사람이 줄어든다는데 제 연금은 괜찮을까요?',[['c','연금 안내','모으는 방법:적립방식 (미리 저금)','걱정거리:인구 감소, 경기 변동'],['a','상담 답변서','적립방식이 받는 영향:부과방식보다 덜 받음#a']],'적립방식은 미리 모아 두므로 인구구조와 경기 변동의 영향을 덜 받습니다.',[{a:'부과방식보다 훨씬 크게 흔들림'},'인구와 경기에 크게 흔들리는 것은 부과방식입니다. 적립방식은 영향을 덜 받습니다.']);
+K_('2017 하반기 문10 ②','과자값이 두 배',0,'물가가 두 배로 올랐어요! 제가 모은 연금의 가치는 그대로인가요?',[['c','지금 상황','모으는 방법:적립방식','물가:두 배로 오름 (인플레이션)'],['a','상담 답변서','연금의 실질가치:떨어질 수 있음#a','실질가치를 지키기 쉬운 방식:부과방식#b']],'적립방식은 인플레이션에 약합니다. 실질가치를 지키기 쉬운 쪽은 부과방식입니다.',[{a:'그대로 유지됨'},'모아 둔 돈은 물가가 오르면 실질가치가 떨어집니다. 유지하기 쉬운 쪽은 부과방식입니다.'],[{b:'적립방식'},'인플레이션에도 실질가치를 지키기 쉬운 것은 부과방식입니다.']);
+K_('2017 하반기 문10 ③','연금 통장의 건강',1,'적립방식 연금의 재정 점검표입니다.',[['b','기금 장부','모으는 방법:적립방식','미리 모아 둔 돈:충분함'],['a','점검표','연금재정:안정적#a','주는 급여:안정적#b']],'적립방식은 연금재정과 급여의 안정성을 꾀할 수 있습니다.',[{a:'매우 불안정'},'미리 모아 두므로 연금재정이 안정적인 것이 적립방식의 장점입니다.']);
+K_('2017 하반기 문10 ④','기금이 벌어 온 30억',1,'기금을 굴려서 번 돈을 어디에 쓸지 정했습니다.',[['b','기금 운용 결과','모으는 방법:적립방식','올해 번 돈:30억 원'],['a','사용 계획서','쓸 곳:앞으로의 연금 비용 부담 덜기#a','기대 효과:제도의 안정적 운영#b']],'기금 수익으로 장기 비용부담을 덜어 제도를 안정적으로 운영할 수 있습니다.',[{a:'연금에는 쓸 수 없으니 선물 구입'},'기금 수익은 장기 비용부담을 더는 데 쓰입니다. 적립방식의 장점입니다.']);
+K_('2022 문10 ①','받는 비율 고치기',1,'2015년 개혁에 맞춰 연금 시스템의 지급률을 고쳤습니다.',[['c','바꿀 항목','항목:퇴직연금 지급률 (받는 비율)','바꾸기 전:1.9%'],['a','수정 내역','바꾼 뒤:1.7%#a','바꾸는 방법:단계적으로 인하#b']],'지급률을 1.7%로 단계적으로 내렸습니다.',[{a:'2.1%'},'더 받는 것이 아니라 덜 받는 개혁입니다. 지급률은 1.7%로 내렸습니다.'],[{b:'하루 만에 한꺼번에 인하'},'지급률은 한꺼번에가 아니라 단계적으로 인하합니다.']);
+K_('2022 문10 ②','12년 일했는데 연금은',0,'12년 일하고 퇴직합니다. 연금을 받을 수 있나요?',[['b','퇴직자 기록','성명:{A}','재직기간:12년#y','기준:2015년 개혁 이후'],['a','심사 결과서','필요한 재직기간:10년#a','연금을 받을 자격:있음#b']],'수급 재직요건이 20년에서 10년으로 완화되어 12년이면 자격이 있습니다.',[{a:'20년',b:'없음'},'2015년 개혁으로 20년에서 10년으로 완화되었습니다. 12년이면 자격이 있습니다.'],[{y:'7년'},'10년이 되지 않았는데 자격이 있다고 적었습니다.','b']);
+K_('2022 문10 ③','이번 달 기여금',1,'2015년 개혁이 모두 반영된 기여금 계산서입니다.',[['c','공무원 정보','성명:{A}','기준소득월액:300만 원'],['b','기여금 계산서','기여율:9%#a','내는 돈:27만 원#b']],'기여율은 기준소득월액의 9%로 올랐습니다. 300만 원의 9%는 27만 원입니다.',[{a:'7%',b:'21만 원'},'7%는 개혁 전 기여율입니다. 단계적으로 올라 9%가 되었습니다.'],[{b:'17만 원'},'300만 원의 9%는 27만 원입니다.']);
+K_('2022 문10 ④','무엇을 평균 낼까',1,'퇴직급여를 계산하는 기준을 설명한 자료입니다.',[['c','설명할 것','항목:퇴직급여 산정 기준','비유:몇 년 치 성적을 평균 낼까'],['a','설명 자료','지금 기준:전 재직기간 평균 기준소득월액#a','이렇게 바뀐 때:2009년 개혁#b']],'2009년 개혁 때 전 재직기간 평균으로 바뀌었습니다.',[{a:'퇴직 전 3년 평균보수월액',b:'2015년 개혁'},'퇴직 전 3년 평균은 옛 기준입니다. 이미 2009년 개혁 때 전 재직기간 평균으로 바뀌었습니다.'],[{b:'2015년 개혁'},'산정 기준이 전 재직기간 평균으로 바뀐 것은 2015년이 아니라 2009년 개혁 때입니다.']);
+K_('2025 문3 ①','누구를 도울까',1,'균형인사정책의 지원 대상 명단입니다.',[['c','정책 안내','이름:균형인사정책','주요 대상:다섯 갈래'],['a','지원 대상 명단','첫째 줄:장애인, 지방·지역인재#a','둘째 줄:양성평등, 이공계#b','셋째 줄:저소득층#c']],'장애인, 지방·지역인재, 양성평등, 이공계, 저소득층이 주요 대상입니다.',[{c:'고위공무원의 자녀'},'고위공무원의 자녀는 대상이 아닙니다. 저소득층이 들어가야 합니다.'],[{b:'양성평등, 정당 당원'},'정당 당원은 대상이 아닙니다. 이공계가 들어가야 합니다.']);
+K_('2025 문3 ②','균형인사 연표',1,'복도에 걸 균형인사 제도 연표입니다.',[['c','연표 제목','내용:균형인사 제도가 도입된 순서','계단:2003, 2005, 2007'],['a','연표','첫째:양성평등채용목표제#a','둘째:전국 지역인재추천채용제#b','셋째:지방인재채용목표제#c']],'양성평등(2003), 지역인재추천(2005), 지방인재(2007) 순서입니다.',[{a:'지방인재채용목표제',b:'전국 지역인재추천채용제',c:'양성평등채용목표제'},'거꾸로입니다. 양성평등이 가장 먼저, 지방인재가 가장 나중입니다.','b'],[{b:'지방인재채용목표제',c:'전국 지역인재추천채용제'},'둘째와 셋째가 바뀌었습니다. 지역인재추천이 2005년, 지방인재가 2007년입니다.']);
+K_('2025 문3 ③','장애인 구분모집',0,'장애인 구분모집에 지원했습니다. 공고와 접수증을 봐 주세요.',[['c','모집 공고','이름:장애인 구분모집','떼어 둔 인원:100명 중 7명','응시할 수 있는 사람:장애인만#a'],['b','접수증','성명:{A}','장애인 등록:되어 있음#b','결과:접수 완료']],'선발예정인원의 일정 규모를 장애인만 응시하도록 구분하여 시험을 봅니다.',[{a:'누구나'},'구분모집은 장애인만 응시할 수 있게 따로 떼어 실시하는 시험입니다.'],[{b:'되어 있지 않음'},'장애인만 응시할 수 있는 시험인데 등록되지 않은 사람을 접수했습니다.']);
+K_('2025 문3 ④','정책의 이름표',1,'사회적 소수집단을 돕는 정책에 설명을 붙였습니다.',[['c','정책 내용','돕는 사람:사회적 소수집단','하는 일:공직에 들어오도록 지원'],['a','설명문','적용한 이론:대표관료제#k','기대하는 모습:사회를 닮은 공직#a']],'소수집단의 공직 진출 지원은 대표관료제의 적용사례입니다.',[{k:'엽관주의'},'선거를 도운 사람을 뽑는 엽관주의가 아니라 대표관료제의 적용사례입니다.']);
+
+C.forEach(c=>{const r=RAW[c[5]];if(r)(CASES[c[0]]=CASES[c[0]]||[]).push(r)});
+Object.values(CASES).flat().forEach(k=>{const c=C.find(c=>c[5]==k.src);k.x=c[3];k.pg=c[6];k.o=ORG[k.src];k.q=QH[k.src.slice(0,-2)]});
+/* 기출 문제의 물음 */
+const QS={"2016 문16": "국가공무원법상 우리나라 인사제도에 대한 설명으로 옳지 않은 것은?",
+"2016 문18": "중앙인사기관에 대한 설명으로 옳지 않은 것은?",
+"2017 상반기 문4": "공무원의 사기관리에 대한 설명으로 옳은 것은?",
+"2017 상반기 문10": "공무원보수규정상 고위공무원단 소속 공무원에 적용되는 직무성과급적 연봉제에 대한 설명으로 옳지 않은 것은?",
+"2017 상반기 문20": "정무직 공무원과 직업관료 간의 일반적인 성향 차이에 대한 내용으로 옳지 않은 것은?",
+"2017 하반기 문8": "직무평가 방법에 대한 설명으로 옳은 것은?",
+"2017 하반기 문9": "공무원의 구분에 대한 설명으로 옳은 것은?",
+"2017 하반기 문10": "공무원연금은 재원의 형성방식에 따라 부과방식과 적립방식으로 나눌 수 있다. 부과방식과 비교한 적립방식의 장점이 아닌 것은?",
+"2018 문12": "국가공무원법상 공무원 인사에 대한 설명으로 옳지 않은 것은?",
+"2018 문17": "지방공무원법상 특정직 지방공무원에 해당하지 않는 것은?",
+"2018 문19": "역량평가에 대한 설명으로 옳은 것만을 모두 고르면?",
+"2018 문20": "유연근무제도에 대한 설명으로 옳지 않은 것은?",
+"2019 문2": "대표관료제에 대한 설명으로 옳지 않은 것은?",
+"2019 문5": "직위분류제에 대한 설명으로 옳지 않은 것은?",
+"2019 문11": "직업공무원제에 대한 설명으로 옳지 않은 것은?",
+"2019 문18": "공무원의 근무성적평정에 대한 설명으로 옳은 것은?",
+"2020 문4": "국내 최고 대학을 졸업했기 때문에 일을 잘했을 것이라고 생각하여 피평정자에게 높은 근무성적평정 등급을 부여할 경우 평정자가 범하는 오류는?",
+"2020 문10": "직업공무원제의 단점을 보완하는 것으로 옳지 않은 것은?",
+"2020 문12": "직위분류제의 단점은?",
+"2021 문3": "공직 분류 체계에 대한 설명으로 옳은 것은?",
+"2021 문11": "엽관주의와 실적주의에 대한 설명으로 옳은 것은?",
+"2021 문12": "고위공무원단제도에 대한 설명으로 옳지 않은 것은?",
+"2022 문10": "2015년 공무원연금 개혁에 대한 설명으로 옳지 않은 것은?",
+"2022 문14": "공무원 보수의 유형에 대한 설명으로 옳지 않은 것은?",
+"2022 문19": "다음 설명에 해당하는 유연근무제의 유형은? (탄력근무제의 한 유형 / 1일 8시간에 구애받지 않음 / 주 3.5~4일 근무)",
+"2023 문1": "계급제에 대한 설명으로 옳지 않은 것은?",
+"2023 문12": "대표관료제에 대한 설명으로 옳지 않은 것은?",
+"2023 문15": "근무성적평정상의 오류에 대한 설명으로 옳지 않은 것은?",
+"2024 문4": "지방공무원법상 공무원 인사이동에 대한 설명으로 옳지 않은 것은?",
+"2024 문17": "직무평가 방법에 대한 설명으로 옳지 않은 것은?",
+"2025 문1": "직위분류제에 대한 설명으로 옳은 것만을 모두 고르면?",
+"2025 문3": "우리나라 균형인사정책에 대한 설명으로 옳지 않은 것은?",
+"2025 문19": "우리나라 공무원 구분에 대한 설명으로 옳은 것은?",
+"2026 문3": "실적주의의 장점으로 옳지 않은 것은?",
+"2026 문12": "지방공무원법상 용어의 정의로 옳지 않은 것은?",
+"2026 문16": "국가공무원법상 징계에 대한 설명으로 옳지 않은 것은?"};
+/* ── 원문 보기: 도장 찍기 전에는 ○✕를 알려 주지 않는다 ── */
+let OG=false;try{OG=localStorage.getItem('insa9_og')=='1'}catch(e){}
+function ogShow(){const p=$('#org'),on=OG&&CS;$('#ogb').setAttribute('aria-pressed',OG);$('#ogb').textContent=OG?'📜 원문 끄기':'📜 원문 보기';p.hidden=!on;if(!on)return;
+const k=CS.k;(innerWidth>800?$('.side'):$('main'))[innerWidth>800?'prepend':'append'](p);
+p.innerHTML=`<h3>▣ 이 사건의 기출 원문</h3><p class="qs"><small>${k.src.slice(0,-2)} · 문제</small>${QS[k.src.slice(0,-2)]}</p><p class="qo"><small>이 사건이 맡은 지문</small>${k.src.slice(-1)} ${k.o}</p><p class="qn">이 지문이 맞는 말인지 먼저 생각한 다음, 서류가 규정대로인지 보세요. 서류는 지문과 다르게 적혀 있을 수 있어요. ○✕는 도장을 찍은 뒤에 나옵니다.</p>`;p.appendChild(bkBtn(k.pg))}
+function ogTog(){OG=!OG;try{localStorage.setItem('insa9_og',OG?'1':'0')}catch(e){}ogShow();if(OG&&!CS)tip('켜 두었어요. 다음 서류부터 기출 원문이 함께 나옵니다.');if(OG&&CS&&innerWidth<=800)$('#org').scrollIntoView({behavior:'smooth',block:'end'})}
+/* ── 사건 진행 ── */
+let CS=null;
+const cnt=d=>CASES[d]?CASES[d].length:C.filter(c=>c[0]==d).length;
+const CN=['김민준','이서연','박지호','최유나','정도윤','한지우','오세린','강태양','윤하람','임소율','조은결','백시우'];
+function rnd(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mkCase(d,i,force){const c=CASES[d][i],r=rnd((S.seed||1)+i*7919),u=[];r();const pick=a=>a[Math.floor(r()*a.length)];
+let v=r()<(c.x?.45:.3)?0:r()<(c.x?0:.4)?1:1+Math.floor(r()*(c.n-1));if(c.src=='2018 문12 ④')v=Math.floor(r()*4);if(force!==undefined)v=force;
+const R={pick,name(){let n;do n=pick(CN);while(u.includes(n));u.push(n);return n},pay:()=>pick([2400000,2700000,3000000,3300000])};
+if(c.mk)return{...c,v,...c.mk(v,R)};
+const nm={A:R.name(),B:R.name(),C:R.name()},f=s=>s.replace(/\{([ABC])\}/g,(_,k)=>nm[k]),b=v?c.bad[v-1]:[{},c.ok];
+return{...c,v,say:f(c.say),docs:c.docs.map(d=>[d[0],d[1],d[2].map(w=>[f(w[0]),f(w[2]&&b[0][w[2]]!==undefined?b[0][w[2]]:w[1]),w[2]])]),bad:v?Object.keys(b[0]).concat(b[2]?b[2].split(' '):[]):[],why:f(b[1])}}
+const FACE={'2017 하반기 문9 ②':'🧑‍🚒','2021 문3 ①':'🧑‍🚒','2017 하반기 문9 ④':'🕵️','2018 문17 ②':'🧑‍🏫','2018 문17 ③':'👮','2021 문11 ①':'🤵','2021 문11 ②':'🤵','2021 문11 ④':'🧑‍🎓','2022 문14 ②':'🧑‍🔧'};
+const esc1=x=>String(x);
+function spawnCase(i){const k=mkCase(S.day,i);done=false;P=null;cur=[S.day,k.t,k.docs.map(d=>d[0]).join(' + '),k.bad.length?0:1,k.why,k.src,k.pg];CS={k,sel:null,z:10,els:[]};
+NP=document.createElement('div');NP.className='av';NP.textContent=k.in==1?'🗂️':FACE[k.src]||['🧑‍💼','👩‍💼','👨‍💼','🧑‍💻','👩‍💻'][i%5];NP.style.left='-80px';$('#wn').appendChild(NP);$('.ctr').textContent=['접수 창구','결재함','면담실'][k.in|0];
+$('#desk').classList.add('cm');$('#tb').textContent='틀린 곳을 찾으면 눌러서 동그라미 → 반려. 문제가 없으면 → 승인.';
+$('#sp').style.opacity=0;setTimeout(()=>NP&&(NP.style.left='56px'),30);setTimeout(()=>{say(k.in==1?k.say:'“'+k.say+'”');$('#sp').style.opacity=1},500);
+const dk=$('#desk'),W=dk.clientWidth,n=k.docs.length,small=W<560,w=small?Math.min(250,W-70):n>2?212:300,gap=(W-w*n)/(n+1);
+if(small)scrollTo({top:dk.getBoundingClientRect().top+scrollY-4});
+k.docs.forEach((d,j)=>{const e=document.createElement('div');e.className='doc k'+d[1]+(n>2&&!small?' nr':'');e.style.width=w+'px';e.style.zIndex=small?n-j+4:5+j;
+e.innerHTML=`<h4>${d[0]}</h4>`+d[2].map(r=>`<div class="rw${r[2]?'':' pl'}" data-id="${r[2]||'_'+j+r[0]}" role="button" tabindex="0"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+const x=small?10+(n-1-j)*((W-w-20)/Math.max(1,n-1)):gap+j*(w+gap),y=small?128+(n-1-j)*46:140+(j%2)*14;
+e.style.left='20px';e.style.top='60px';e.style.opacity=0;dk.appendChild(e);CS.els.push(e);setTimeout(()=>{e.style.left=x+'px';e.style.top=y+'px';e.style.opacity=1},700+j*180);setTimeout(()=>e.classList.add('rdy'),1500+j*180);dragDoc(e)});hud();ogShow()}
+function pickRow(r){if(done||!CS)return;const on=r.classList.contains('sel');document.querySelectorAll('.rw.sel').forEach(x=>x.classList.remove('sel'));CS.sel=on?null:r.dataset.id;if(!on)r.classList.add('sel')}
+function dragDoc(e){e.addEventListener('keydown',k=>{const r=k.target.closest('.rw');if(r&&(k.key=='Enter'||k.key==' ')){k.preventDefault();pickRow(r)}});
+e.addEventListener('pointerdown',p=>{if(!CS)return;p.preventDefault();e.classList.add('rdy');const back=+e.style.zIndex<Math.max(...CS.els.map(x=>+x.style.zIndex)),ov0=back&&CS.els.some(x=>x!=e&&+x.style.zIndex>+e.style.zIndex&&hit(x,e));e.style.zIndex=++CS.z;const x0=p.clientX,y0=p.clientY,l=e.offsetLeft,t=e.offsetTop;let mv=0;const r=p.target.closest('.rw');
+const m=q=>{const a=q.clientX-x0,b=q.clientY-y0;if(Math.hypot(a,b)>6)mv=1;if(mv){const D=$('#desk');e.style.left=Math.max(40-e.offsetWidth,Math.min(D.clientWidth-40,l+a))+'px';e.style.top=Math.max(0,Math.min(D.clientHeight-36,t+b))+'px'}};
+const end=q=>{removeEventListener('pointermove',m);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);if(!mv&&r&&!ov0&&q.type=='pointerup')pickRow(r)};addEventListener('pointermove',m);addEventListener('pointerup',end);addEventListener('pointercancel',end)})}
+const hit=(a,b)=>{const p=a.getBoundingClientRect(),q=b.getBoundingClientRect();return p.left<q.right-8&&q.left<p.right-8&&p.top<q.bottom-8&&q.top<p.bottom-8};
+function tip(x){const f=$('#fb');f.className='tip';f.textContent=x;f.style.display='block';clearTimeout(tip.t);tip.t=setTimeout(()=>{if(!done)f.style.display='none'},2600)}
+function dropCase(v,e){if(done)return;const T=CS.els.filter(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(!T)return;
+if(!v&&!CS.sel)return tip('반려하려면 먼저 틀린 곳을 눌러 동그라미를 치세요.');if(v&&CS.sel)return tip('동그라미 친 곳이 있어요. 지우고 승인하거나, 반려하세요.');
+done=true;clearTimeout(tip.t);$('#fb').style.display='none';$('#fb').className='';closeBook();const k=CS.k,ok=!k.bad.length,spot=k.bad.includes(CS.sel),good=ok?!!v:!v&&spot,half=!ok&&!v&&!spot;
+const r=T.getBoundingClientRect(),m=document.createElement('div');m.className='mk '+(v?'ok':'no');m.textContent=v?'승인':'반려';m.style.left=e.clientX-r.left+'px';m.style.top=e.clientY-r.top+'px';T.appendChild(m);T.classList.add('shake');
+setTimeout(()=>{let h=half?'<b style="color:#8a5a00">△ 반려는 맞지만 이유가 틀렸어요 (급여·경고 없음)</b><br>'+k.why:grade(good,v,cur);
+k.bad.forEach(id=>document.querySelectorAll(`.rw[data-id="${id}"]`).forEach(x=>x.classList.add('ans')));
+if(!good){S.ms=S.ms||[];S.ms.push([k.t,'기출 원문: '+(k.q?k.q+' — ':'')+'“'+k.o+'” → '+(k.x?'맞는 지문':'틀린 지문')+'<br>이번 서류: '+cur[2],cur[3],k.why,k.src,k.pg]);if(S.ms.length>80)S.ms.shift()}
+react(good);say(v?(k.in==1?'결재했습니다.':'감사합니다!'):k.in==1?'담당 부서로 돌려보냅니다.':'다시 준비해서 올게요…');lg((good?'✔ ':half?'△ ':'✘ ')+k.t+' · '+k.src);S.i++;save();hud();
+const f=$('#fb');f.className='cs';f.innerHTML=h+`<div class="og"><small>이 장면의 기출 지문 · ${k.src}</small>${k.q?'<i>'+k.q+'</i>':''}“${k.o}”<b class="${k.x?'y':'n'}">${k.x?'○ 맞는 지문':'✕ 틀린 지문'}</b></div>`;f.style.display='block';f.appendChild(bkBtn(k.pg));
+const b=document.createElement('span');b.className='b';b.textContent='다음 서류';b.onclick=()=>{f.style.display='none';f.className='';leave(v,()=>{clearCase();(S.warn>=3)?over():next()})};f.appendChild(b)},700)}
+function leave(v,cb){const bt=$('#bth');CS.els.forEach((e,j)=>{e.classList.remove('rdy');setTimeout(()=>{e.style.left=bt.offsetLeft+10+'px';e.style.top=bt.offsetTop+40+'px';e.style.transform='scale(.35)';e.style.opacity=0},j*70)});
+setTimeout(()=>{if(NP){NP.classList.add('walk',v?'happy':'sad');NP.style.left=v?'200px':'-90px'}},380);setTimeout(()=>{$('#sp').style.opacity=0},900);setTimeout(cb,1750)}
+function clearCase(){if(!CS)return;CS.els.forEach(e=>e.remove());CS=null;ogShow();if(NP)NP.remove();$('#sp').style.opacity=0;$('#desk').classList.remove('cm');$('.ctr').textContent='접수 창구';$('#tb').textContent='검토대 — 서류를 끌어 놓고 도장을 찍으세요'}
+function pickDay(){ov('<h2>근무일 골라 연습</h2><p>저장된 근무 기록은 그대로 두고, 원하는 날만 연습합니다.</p>',D.map((d,i)=>[d.t,()=>trial(i)]).concat([['처음 화면',()=>location.reload()]]))}
+function trial(day){S={day,i:0,pay:0,warn:0,trial:1};brief()}
+const N=['김민준','이서연','박지호','최유나','정도윤','한지우','오세린','강태양'];
+const K='insa9_v3',$=s=>document.querySelector(s);
+let S={day:0,i:0,pay:0,warn:0},P=null,open=false,done=false,cur=null;
+const save=()=>{if(S.trial)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+/* ───────── 꾸미기: 사면 화면이 실제로 바뀐다 ─────────
+   [이름표, 자리, 이름, 설명, 값, 견본 배경]  자리(slot)마다 하나씩 쓰고, 소품(prop)은 여러 개를 함께 놓는다 */
+const LOOK=[
+['pink','theme','벚꽃 핑크','화면 전체가 분홍색으로',150000,'linear-gradient(135deg,#ffe3ec 50%,#f3b3c8 50%)'],
+['sky','theme','맑은 하늘색','화면 전체가 하늘색으로',150000,'linear-gradient(135deg,#e3f3ff 50%,#a9d3ee 50%)'],
+['lav','theme','라벤더','화면 전체가 연보라색으로',150000,'linear-gradient(135deg,#efe8ff 50%,#c8b9ee 50%)'],
+['lemon','theme','레몬 크림','화면 전체가 크림색으로',150000,'linear-gradient(135deg,#fff8de 50%,#ecd68d 50%)'],
+['navy','theme','한밤 남색','화면 전체가 짙은 남색으로',150000,'linear-gradient(135deg,#1b2750 50%,#3d4d8c 50%)'],
+['wood','desk','원목 책상','나뭇결이 보이는 책상',200000,'repeating-linear-gradient(0deg,#c08d57 0 9px,#a87443 9px 10px)'],
+['marble','desk','대리석 책상','하얗고 반질반질한 책상',250000,'linear-gradient(120deg,#f6f5f2 40%,#c9c7c4 44%,#f6f5f2 50%,#e3e1dd 72%,#f6f5f2 76%)'],
+['check','desk','체크 식탁보','알록달록 체크무늬 천',120000,'repeating-linear-gradient(0deg,#e8556d66 0 6px,transparent 6px 12px),repeating-linear-gradient(90deg,#e8556d66 0 6px,#fff8f3 6px 12px)'],
+['mat','mat','초록 커팅매트','어느 책상 위에나 겹쳐 깔 수 있는 모눈 매트',100000,'linear-gradient(#cfe9dd55 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,#cfe9dd55 1px,transparent 1px) 0 0/7px 7px,#1f5a4c'],
+['night','win','야경 창밖','별과 달이 뜬 밤하늘',200000,'radial-gradient(circle at 72% 30%,#f6ecc0 0 5px,transparent 6px),linear-gradient(#131c3d,#3c4470)'],
+['petal','win','벚꽃 창밖','꽃잎이 흩날려요',200000,'radial-gradient(ellipse,#ff8fb3 0 2px,transparent 3px) 0 0/13px 12px,#ffe6ee'],
+['snow','win','눈 오는 창밖','눈이 펑펑 내려요',200000,'radial-gradient(circle,#fff 0 1.6px,transparent 2.2px) 0 0/11px 10px,#7f97b5'],
+['sea','win','바다 창밖','파도가 넘실거려요',200000,'linear-gradient(#bfe8ff 52%,#2f8fc4 52%,#1c6d9e)'],
+['gold','stamp','금테 도장','도장에 금테가 둘러져요',200000,'linear-gradient(135deg,#f7dd8c,#c9972a)'],
+['paw','stamp','고양이 발도장','찍을 때마다 발자국이 함께 찍혀요',250000,'#fff8ea'],
+['party','fx','정답 꽃가루','맞힐 때마다 꽃가루가 터져요',250000,'radial-gradient(circle at 25% 30%,#e8556d 0 3px,transparent 4px),radial-gradient(circle at 70% 25%,#2f8fc4 0 3px,transparent 4px),radial-gradient(circle at 45% 70%,#e3b84a 0 3px,transparent 4px),radial-gradient(circle at 80% 75%,#3b9b5b 0 3px,transparent 4px),#fffaf0'],
+['awn','prop','줄무늬 차양','접수 창구 위에 가게처럼',100000,'repeating-linear-gradient(90deg,#d9483b 0 7px,#fff 7px 14px)'],
+['lamp','prop','책상 스탠드','책상에 따뜻한 불빛이 퍼져요',180000,'radial-gradient(circle at 50% 100%,#fff3b8,#e8b84a 45%,#7a5a1c)'],
+['plant','prop','초록 화분','책상 구석에 놓는 진짜 화분 그림',120000,'linear-gradient(#58a05f 62%,#b8633b 62%)'],
+['cat','prop','인사과 고양이','책상에 누워 지켜보다가 맞히면 좋아해요',400000,'radial-gradient(circle at 50% 60%,#f0a355 0 11px,transparent 12px),#fff3e0']];
+const SVG={
+cat:`<svg viewBox="0 0 150 84"><path class="tail" d="M122 62c22 2 26-18 14-30" fill="none" stroke="#d9853a" stroke-width="11" stroke-linecap="round"/><ellipse cx="84" cy="60" rx="48" ry="22" fill="#f0a355"/><path d="M78 39l5 11M92 38l4 11M106 41l2 10" stroke="#c9742c" stroke-width="5" stroke-linecap="round"/><path d="M16 22l5-19 15 11zM62 22L57 3 42 14z" fill="#f0a355"/><path d="M21 16l3-8 6 5zM57 16l-3-8-6 5z" fill="#f7c6c0"/><ellipse cx="39" cy="36" rx="27" ry="23" fill="#f0a355"/><path d="M39 14v8M31 15l2 7M47 15l-2 7" stroke="#c9742c" stroke-width="4" stroke-linecap="round"/><ellipse cx="39" cy="45" rx="13" ry="9" fill="#fff3e0"/><g class="slp" fill="none" stroke="#4a2a12" stroke-width="3" stroke-linecap="round"><path d="M22 35q5 5 10 0M46 35q5 5 10 0"/></g><g class="awk" fill="#4a2a12"><circle cx="27" cy="35" r="4"/><circle cx="51" cy="35" r="4"/></g><path d="M36 41h6l-3 4z" fill="#b5524a"/><path d="M39 45q-4 5-8 2M39 45q4 5 8 2" fill="none" stroke="#4a2a12" stroke-width="2"/><ellipse cx="46" cy="76" rx="14" ry="7" fill="#fff3e0"/><ellipse cx="74" cy="78" rx="13" ry="6" fill="#fff3e0"/></svg>`,
+plant:`<svg viewBox="0 0 80 110"><g fill="#3f8a4c"><path d="M40 74C8 66 4 40 8 26c18 4 32 20 32 48z"/><path d="M40 74c32-8 36-34 32-48-18 4-32 20-32 48z" fill="#56a862"/><path d="M40 76C26 48 30 18 40 4c10 14 14 44 0 72z" fill="#6dbd76"/></g><path d="M40 72V14M36 66C26 54 18 42 14 34M44 66c10-12 18-24 22-32" stroke="#2c6a38" stroke-width="2" fill="none"/><path d="M16 72h48l-6 36H22z" fill="#c26a40"/><path d="M12 68h56v11H12z" fill="#d98255"/></svg>`,
+lamp:`<svg viewBox="0 0 110 130"><path d="M40 124L28 72 66 34" fill="none" stroke="#3b3b46" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="28" cy="72" r="6" fill="#d9a92f"/><ellipse cx="42" cy="124" rx="28" ry="6" fill="#3b3b46"/><path d="M54 24l24-14 26 34-44 22z" fill="#c9403a"/><path d="M60 66l44-22c4 10-32 30-44 22z" fill="#fff0a8"/></svg>`};
+const SLOT={theme:'전체 색',desk:'책상',mat:'책상',win:'창밖',stamp:'도장·효과',fx:'도장·효과',prop:'소품'};
+let LK={own:[],on:{},prop:[]};try{const a=JSON.parse(localStorage.getItem('insa9_look'));if(a)LK=a;else{const o=JSON.parse(localStorage.getItem('insa9_desk'))||[];['gold','night','cat'].forEach(i=>o.includes(i)&&LK.own.push(i));if(o.includes('pot'))LK.own.push('plant');LK.own.forEach(i=>wear(i,1))}}catch(e){}
+const lookSave=()=>{try{localStorage.setItem('insa9_look',JSON.stringify(LK))}catch(e){}};
+function wear(i,on,L=LK){const s=LOOK.find(x=>x[0]==i)[1];if(s=='prop')L.prop=L.prop.filter(x=>x!=i).concat(on?[i]:[]);else if(on)L.on[s]=i;else delete L.on[s]}
+const worn=i=>LK.prop.includes(i)||Object.values(LK.on).includes(i);
+function deco(L=LK){const r=document.documentElement;['theme','desk','mat','win','stamp','fx'].forEach(s=>L.on[s]?r.dataset[s]=L.on[s]:delete r.dataset[s]);r.classList.toggle('awn',L.prop.includes('awn'));r.classList.toggle('props',L.prop.some(i=>SVG[i]));r.classList.toggle('lamp',L.prop.includes('lamp'));
+const d=$('#dec'),k=L.prop.filter(i=>SVG[i]).join();if(d.dataset.k!==k){d.dataset.k=k;d.innerHTML=L.prop.filter(i=>SVG[i]).map(i=>`<div class="p-${i}">${SVG[i]}</div>`).join('')}}
+/* 정답·오답 반응 */
+function react(good){const c=$('.p-cat'),D=$('#desk');if(c){c.className='p-cat '+(good?'joy':'jump');setTimeout(()=>c.className='p-cat',2200);if(good)for(let i=0;i<3;i++){const e=document.createElement('i');e.className='hrt';e.textContent='♥';e.style.left=14+i*16+'px';e.style.animationDelay=i*.18+'s';c.appendChild(e);setTimeout(()=>e.remove(),2000)}}
+if(good&&document.documentElement.dataset.fx=='party'){const col=['#e8556d','#2f8fc4','#e3b84a','#3b9b5b','#8d63c9'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cft';e.style.cssText=`left:${50+(Math.random()*16-8)}%;background:${col[i%5]};--x:${Math.random()*460-230}px;--y:${-60-Math.random()*190}px;--r:${Math.random()*900-450}deg;animation-delay:${Math.random()*.12}s`;D.appendChild(e);setTimeout(()=>e.remove(),2100)}}}
+/* ── 매점 ── */
+const IT=[['🔍','힌트 3회권','이상한 서류가 어느 것인지 알려 줘요',60000,()=>S.hint=(S.hint|0)+3],['🛡','감사 면제권','다음 오답 1회를 경고 없이 넘겨요',90000,()=>S.sh=(S.sh|0)+1],['🏅','모범공무원 표창','누적 경고 1회를 지워요',150000,()=>S.warn--,()=>S.warn<1?'지울 경고 없음':S.warn>2?'이미 해임':'']];
+let TAB='근무용';
+function buy(k){const it=IT[k];if(S.pay<it[3]||(it[5]&&it[5]()))return;S.pay-=it[3];it[4]();save();hud();shop(shop.f,it[1]+' 구매 완료!')}
+function buyLook(i){const d=LOOK.find(x=>x[0]==i);if(LK.own.includes(i)||S.pay<d[4])return;S.pay-=d[4];LK.own.push(i);wear(i,1);lookSave();save();hud();endPv();shop(shop.f,d[2]+' 적용했어요!')}
+function useLook(i){wear(i,!worn(i));lookSave();deco();shop(shop.f,' ')}
+function tabTo(t){TAB=t;shop(shop.f,' ')}
+/* 미리보기: 매점을 잠깐 닫고 화면에 입혀 본다 */
+function pv(i){const d=LOOK.find(x=>x[0]==i),L=JSON.parse(JSON.stringify(LK));wear(i,1,L);ov();deco(L);const p=$('#pv');p.innerHTML=`<b>${d[2]}</b> 미리보기<div><button onclick="buyLook('${i}')" ${S.pay<d[4]?'disabled':''}>${S.pay<d[4]?'돈이 모자라요':'사기'} ₩${d[4].toLocaleString()}</button><button class="bk" onclick="endPv();shop(shop.f,' ')">매점으로</button></div>`;p.hidden=false;
+const D=$('#desk').getBoundingClientRect();if(D.top<0||D.top>innerHeight*.6)$('#desk').scrollIntoView({block:'start'});if(i=='party'||i=='cat')setTimeout(()=>react(true),300);if(d[1]=='stamp'){const m=document.createElement('div');m.className='mk ok';m.id='pvm';m.textContent='승인';m.style.cssText='left:50%;top:60%;z-index:60;background:#f1e9d4';D&&$('#desk').appendChild(m)}}
+function endPv(){$('#pv').hidden=true;const m=$('#pvm');if(m)m.remove();deco()}
+function shop(first,m){if(!first&&!m&&!CS)return;if(!$('#pv').hidden)endPv();if(first==1&&!m){S.pay=Math.max(0,S.pay-60000);save();hud()}shop.f=first;m=m&&m.trim();
+const T=['근무용',...new Set(Object.values(SLOT))];
+ov(`<h2>${first?'일과 종료':'🏪 구내 매점'}</h2><p class="mny">${first?'오늘 월세와 식비 ₩60,000을 냈습니다.<br>':''}가진 돈 <b>₩${S.pay.toLocaleString()}</b>${m?` · <b class="msg">${m}</b>`:''}</p><div class="tabs">${T.map(t=>`<button class="${t==TAB?'on':''}" onclick="tabTo('${t}')">${t}</button>`).join('')}</div><div class="lst">${TAB=='근무용'?IT.map((i,k)=>{const w=i[5]?i[5]():'';return `<div class="it"><span class="em">${i[0]}</span><b>${i[1]}<small>${i[2]}</small></b><button onclick="buy(${k})" ${w||S.pay<i[3]?'disabled':''}>${w||'₩'+i[3].toLocaleString()}</button></div>`}).join(''):LOOK.filter(d=>SLOT[d[1]]==TAB).map(d=>{const o=LK.own.includes(d[0]),w=worn(d[0]);return `<div class="it"><span class="sw" style="background:${d[5]}">${d[0]=='paw'?'<i class="pw"></i>':''}</span><b>${d[2]}<small>${d[3]}</small></b>${o?`<button class="${w?'use':''}" onclick="useLook('${d[0]}')">${w?'사용 중':'쓰기'}</button>`:`<button class="bk" onclick="pv('${d[0]}')">미리보기<small>₩${d[4].toLocaleString()}</small></button>`}</div>`}).join('')}</div>`,[first?['다음 근무일',brief]:['닫기',()=>ov()]])}
+const hud=()=>{const n=cnt(S.day),d=D[Math.min(S.day,D.length-1)];$('#hud').innerHTML=`<div class="stat"><small>근무일</small><b>${Math.min(S.day+1,D.length)} / ${D.length}</b></div><div class="stat"><small>급여</small><b>₩${S.pay.toLocaleString()}</b><button class="shp" onclick="shop(0)">🏪 매점</button></div><div class="stat"><small>가진 물품</small><b>🔍 힌트 ${S.hint|0} · 🛡 면제 ${S.sh|0}</b></div><div class="stat${S.warn>1?' hot':''}"><small>누적 경고 (3회면 해임)</small><b>${S.warn} / 3</b></div>`;deco();$('#dir').textContent=d.g;const bc=BOOK[Math.min(S.day,BOOK.length-1)];$('#rbx').textContent='오늘 볼 곳: '+(BOOK.indexOf(bc)+1)+'장 '+bc.c;$('#pb').style.width=(n?Math.min(S.i/n,1)*100:0)+'%'};
+const LG=[],lg=x=>{LG.unshift(x);$('#log').innerHTML=LG.slice(0,30).map(y=>'<div>'+y+'</div>').join('')};
+function ov(h,b){$('#ov').scrollTop=0;const o=$('#ov');if(!h){o.style.display='none';return}o.innerHTML=h;(b||[]).forEach(([l,f])=>{const e=document.createElement('span');e.className='b';e.textContent=l;e.onclick=f;o.appendChild(e)});o.style.display='block'}
+function dr(el,end,ghost){el.addEventListener('pointerdown',e=>{e.preventDefault();const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;let g=el;if(ghost){g=el.cloneNode(true);g.className+=' gh';document.body.appendChild(g)}g.style.position='fixed';g.style.zIndex=50;const mv=m=>{g.style.left=m.clientX-dx+'px';g.style.top=m.clientY-dy+'px'};mv(e);const up=u=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(ghost)g.remove();else g.style.zIndex='';end(u)};addEventListener('pointermove',mv);addEventListener('pointerup',up)})}
+function place(){const d=$('#desk').getBoundingClientRect();P.style.left=d.left+(d.width-P.offsetWidth)/2+'px';P.style.top=(open?d.top+d.height*.38+(d.height*.62-P.offsetHeight)/2:d.top+118)+'px'}
+const AV=['🧑‍💼','👩‍💼','👨‍🔧','👩‍🏫','👮','🧑‍🚒','👨‍⚕️','🧑‍🎓'];let NP=null;
+const say=x=>{$('#sp').textContent=x};
+function spawn(c){done=false;open=false;cur=c;const k=S.day*8+S.i,bt=$('#bth').getBoundingClientRect();
+NP=document.createElement('div');NP.className='av';NP.textContent=AV[k%8];NP.style.left='-80px';$('#wn').appendChild(NP);
+$('#sp').style.opacity=0;setTimeout(()=>NP&&(NP.style.left='56px'),30);
+setTimeout(()=>{say(N[k%8]+': “'+c[1]+' 제출합니다. 확인 부탁드려요.”');$('#sp').style.opacity=1},900);
+P=document.createElement('div');P.className='paper fly';P.innerHTML=`<h3>${c[1]}</h3><div>제출자 <b>${N[k%8]}</b> · ${D[S.day].o}</div><p>${c[2]}</p>`;document.body.appendChild(P);
+P.style.opacity=0;P.style.left=bt.left+20+'px';P.style.top=bt.top+90+'px';
+setTimeout(()=>{place();P.style.opacity=1},1300);setTimeout(()=>P.classList.remove('fly'),2200);
+dr(P,e=>{const d=$('#desk').getBoundingClientRect();open=e.clientY>d.top+d.height*.4;place()});hud()}
+function out(cb){const bt=$('#bth').getBoundingClientRect();P.classList.add('fly');P.style.left=bt.left+20+'px';P.style.top=bt.top+90+'px';P.style.opacity=0;setTimeout(()=>{if(NP)NP.style.left='200px';$('#sp').style.opacity=0},500);setTimeout(()=>{P.remove();if(NP)NP.remove();cb()},1500)}
+/* ── 규정집 화면 ── */
+const PG=BOOK.flatMap((c,i)=>c.p.map(p=>({...p,ch:i})));let bi=0;
+const strip=x=>x.replace(/<[^>]+>/g,' ');
+PG.forEach(p=>p.q=strip([p.t,p.ez,p.st,p.b,p.tr,p.me,p.nt,(p.w||[]).flat().join(' ')].filter(Boolean).join(' ')).replace(/\s+/g,' '));
+const bkEl=()=>$('#book');
+function closeNote(){$('#bk').style.display='none'}
+function closeBook(){bkEl().hidden=true}
+function openDay(){const d=Math.min(S.day,BOOK.length-1);if(!bkEl().hidden&&PG[bi].ch==d&&!bkEl().dataset.find)return;bk(PG.findIndex(p=>p.ch==d))}
+function openPg(id){const i=PG.findIndex(p=>p.id==id);if(i>=0)bk(i)}
+function shell(inner,foot){const b=bkEl();b.innerHTML=`<header><b>📖 인사 규정집</b><input id="bq" type="search" placeholder="낱말 찾기 (예: 강임)" aria-label="규정집에서 낱말 찾기"><button onclick="closeBook()" aria-label="규정집 닫기">✕</button></header><nav>${BOOK.map((c,i)=>`<button class="${!b.dataset.find&&PG[bi].ch==i?'on':''}" onclick="bk(${PG.findIndex(p=>p.ch==i)})" title="${c.c}">${i+1}장</button>`).join('')}</nav><div class="pg" tabindex="0">${inner}</div>${foot||''}`;b.hidden=false;
+$('#bq').oninput=e=>find(e.target.value);const on=b.querySelector('nav .on'),n=b.querySelector('nav');if(on)n.scrollLeft=on.offsetLeft-n.clientWidth/2+20}
+function bk(i){bi=Math.max(0,Math.min(i,PG.length-1));const p=PG[bi],c=BOOK[p.ch];delete bkEl().dataset.find;
+shell(`<p class="cr">${p.ch+1}장 ${c.c}</p><h2>${p.t}</h2><p class="ez">${p.ez}</p><div class="st0"><b>쉽게 말하면</b>${p.st}</div><div class="bd">${p.b}</div>${p.tr?`<div class="tr0"><b>함정 주의</b>${p.tr}</div>`:''}${p.me?`<div class="me"><b>외우기</b>${p.me}</div>`:''}${p.nt?`<p class="nt">${p.nt}</p>`:''}${p.w?`<dl><dt class="h">낱말풀이</dt>${p.w.map(w=>`<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('')}</dl>`:''}`,
+`<footer><button onclick="bk(bi-1)" ${bi?'':'disabled'}>◀ 이전</button><span>${bi+1} / ${PG.length}쪽</span><button onclick="bk(bi+1)" ${bi<PG.length-1?'':'disabled'}>다음 ▶</button></footer>`);bkEl().querySelector('.pg').scrollTop=0}
+function find(q){q=q.trim();const b=bkEl();if(!q){bk(bi);$('#bq').focus();return}b.dataset.find=1;
+const esc=x=>x.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const r=PG.map((p,i)=>({p,i,k:p.q.indexOf(q),s:p.t.includes(q)?3:p.ez.includes(q)?2:1})).filter(x=>x.k>=0).sort((a,b)=>b.s-a.s);
+b.querySelectorAll('nav .on').forEach(x=>x.classList.remove('on'));const f=b.querySelector('footer');if(f)f.remove();
+b.querySelector('.pg').innerHTML=`<p class="cr">‘${esc(q)}’ 찾은 쪽 ${r.length}개</p>`+(r.length?r.map(x=>`<button class="hit" onclick="bk(${x.i})"><b>${x.p.t}</b><small>${x.p.ch+1}장 · …${esc(x.p.q.slice(Math.max(0,x.k-18),x.k))}<mark>${esc(q)}</mark>${esc(x.p.q.slice(x.k+q.length,x.k+q.length+32))}…</small></button>`).join(''):'<p>없는 낱말이에요. 더 짧게 적어 보세요.</p>')}
+function bkBtn(id){const e=document.createElement('span'),p=PG.find(x=>x.id==id);e.className='b';e.textContent='📖 규정집: '+p.t;e.onclick=()=>openPg(id);return e}
+const pgLink=x=>{const id=x[5]||(C.find(c=>c[5]==x[4])||[])[6];return id?`<button class="lk" onclick="closeNote();openPg('${id}')">규정집에서 보기</button>`:''};
+addEventListener('keydown',e=>{if(bkEl().hidden)return;if(e.key=='Escape')closeBook();else if(e.target.id!='bq'&&!bkEl().dataset.find){if(e.key=='ArrowLeft')bk(bi-1);if(e.key=='ArrowRight')bk(bi+1)}});
+function grade(good,v,c){let h;
+if(good){S.pay+=30000;h=`<b style="color:var(--ok)">✔ 정답 (+₩30,000)</b><br>${c[4]}`}
+else if(S.sh>0){S.sh--;h=`<b>🛡 감사 면제권 사용 — 이번 오답은 징계 없음</b><br>${c[4]}`}else{S.warn++;S.pay=Math.max(0,S.pay-20000);h=`<b style="color:var(--no)">✘ 오답 — ${v?'부적격 서류를 승인':'정당한 서류를 반려'} (경고 ${S.warn}/3 · -₩20,000)</b><br>${c[4]}`}
+return h}
+function judge(v,e){done=true;const r=P.getBoundingClientRect(),m=document.createElement('div');m.className='mk '+(v?'ok':'no');m.textContent=v?'승인':'반려';m.style.left=e.clientX-r.left+'px';m.style.top=e.clientY-r.top+'px';P.appendChild(m);P.classList.add('shake');
+setTimeout(()=>{const c=cur,good=(v==1)==(c[3]==1);let h;
+h=grade(good,v,c);
+if(!good){S.ms=S.ms||[];S.ms.push([c[1],c[2],c[3],c[4],c[5],c[6]]);if(S.ms.length>80)S.ms.shift()}say(good?'감사합니다!':'앗, 다시 확인해 볼게요…');lg((good?'✔ ':'✘ ')+c[1]+' · '+c[5]);h+=`<br><small>출처: ${c[5]} 기출</small><br>`;S.i++;save();hud();const f=$('#fb');f.innerHTML=h;f.style.display='block';f.appendChild(bkBtn(c[6]));
+const b=document.createElement('span');b.className='b';b.textContent='다음 서류';b.onclick=()=>{f.style.display='none';out(()=>{(S.warn>=3)?over():next()})};f.appendChild(b)},700)}
+document.querySelectorAll('.st').forEach(s=>dr(s,e=>{if(CS)return dropCase(+s.dataset.v,e);if(!P||done)return;const r=P.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;if(!open){const f=$('#fb');f.innerHTML='서류를 아래쪽 검토대로 먼저 끌어 놓으세요.';f.style.display='block';setTimeout(()=>f.style.display='none',1600);return}judge(+s.dataset.v,e)},true));
+function brief(){if(!S.seed||S.i==0)S.seed=1+Math.floor(Math.random()*1e9);save();hud();ov(`<h2>${D[S.day].t}</h2><p><i>${ST[S.day]}</i></p><p>${D[S.day].g}</p>${S.day==0||S.trial?'<p><b>근무 방법</b><br>① 서류 여러 장을 끌어서 나란히 놓고 비교<br>② 틀린 곳을 찾으면 눌러서 <b>동그라미</b>, 그다음 반려 도장<br>③ 문제가 없으면 바로 승인 도장<br>무엇을 묻는지 모르겠으면 <b>📜 원문 보기</b></p>':''}`,[['📖 오늘의 규정 읽기',()=>openDay()],['근무 시작',next]])}
+$('#ht').onclick=()=>{const f=$('#fb');if(!(P||CS)||done||!cur)return;if(!(S.hint>0)){f.innerHTML='힌트권이 없습니다. 🏪 매점에서 살 수 있어요.'}else{S.hint--;save();hud();f.innerHTML=`🔍 힌트: ${CS?(cur[3]?'서류끼리도, 규정과도 잘 맞아 보입니다':'‘'+CS.k.docs.find(d=>d[2].some(r=>CS.k.bad.includes(r[2])))[0]+'’에 이상한 곳이 있습니다'):cur[3]?'규정에 맞는 서류로 보입니다 (승인 쪽)':'규정과 어긋난 부분이 있습니다 (반려 쪽)'}<br><small>출처 ${cur[5]}</small>`}f.style.display='block';setTimeout(()=>{if(!done)f.style.display='none'},3500)};
+function rv(){const b=$('#bk'),m=S.ms||[];b.innerHTML=`<h2>📝 오답노트 (${m.length})</h2>`+(m.length?m.slice().reverse().map(x=>`<p class="tip"><b>${x[0]}</b> — ${x[1]}<br>정답: <b>${x[2]?'승인 (맞는 서류)':'반려 (틀린 서류)'}</b> · ${x[3]}<br><small>${x[4]} 기출</small> ${pgLink(x)}</p>`).join(''):'<p>아직 틀린 서류가 없어요!</p>')+'<div class="nav"><span class="b" onclick="closeNote()">닫기</span><span class="b" onclick="S.ms=[];save();rv()">비우기</span></div>';b.style.display='block'}
+function next(){ov();const cs=C.filter(c=>c[0]==S.day);if(S.i>=cnt(S.day)){if(S.trial)return trialEnd();S.day++;S.i=0;save();if(S.day>=D.length)return fin();shop(1);return}CASES[S.day]?spawnCase(S.i):spawn(cs[S.i])}
+function trialEnd(){ov(`<h2>${D[S.day].t}</h2><p>연습 근무를 마쳤습니다. 서류 묶음 ${cnt(S.day)}건에 기출 지문 ${cnt(S.day)}개가 모두 나왔어요.<br>급여 ₩${S.pay.toLocaleString()} · 경고 ${S.warn}회</p><p>다시 하면 이름, 금액, 틀린 곳이 바뀝니다.</p>`,[['다시 하기',()=>trial(S.day)],['다른 날 연습',pickDay],['처음 화면',()=>location.reload()]])}
+function fin(){try{localStorage.removeItem(K)}catch(e){}ov(`<h2>🎉 전 근무일 완료</h2><p>누적 급여 ₩${S.pay.toLocaleString()} · 경고 ${S.warn}회 · 꾸미기 ${LK.own.length}/${LOOK.length}개. 틀린 서류는 규정집으로 복습하고 다시 도전하세요.</p>`,[['처음부터',reset]])}
+function over(){const r={...S,i:0,warn:0,seed:0},why='경고 3회로 해임 처분되었습니다.';if(!S.trial)try{localStorage.setItem(K,JSON.stringify(r))}catch(e){}
+ov(`<h2>🚫 게임 오버</h2><p>${why}</p><p>소청심사를 청구하면 오늘 아침으로 돌아가 다시 근무할 수 있습니다.</p>`,[[`소청 청구 (${S.day+1}일차 다시)`,()=>{S=r;brief()}],S.trial?['처음 화면',()=>location.reload()]:['1일차부터 다시',reset]])}
+function reset(){S={day:0,i:0,pay:0,warn:0};save();brief()}
+addEventListener('resize',()=>{if(P)place();ogShow()});addEventListener('scroll',()=>{if(P)place()},true);
+let sv=null;try{sv=JSON.parse(localStorage.getItem(K))}catch(e){}
+hud();
+if(sv&&(sv.day||sv.i)){ov(`<h2>인사행정 심사관</h2><p>저장된 근무 기록이 있습니다. (${sv.day+1}일차)</p>`,[['이어하기',()=>{S=sv;if(CASES[S.day]&&!S.seed)S.i=0;hud();S.i?next():brief()}],['근무일 골라 연습',pickDay],['새로 시작',reset]])}
+else ov(`<h2>PERSONNEL, PLEASE</h2><p>🏛 푸른나라 한울시청 인사과. 당신은 오늘 첫 발령을 받은 신입 주무관입니다.</p><p><i>오 팀장: “여기선 서류 한 장이 누군가의 인생을 바꿔. 규정집을 옆에 두고, 확실할 때만 도장을 찍어.”</i></p><p>오답이 쌓이면 감사관의 징계가 기다립니다.</p>`,[['출근하기',reset],['근무일 골라 연습',pickDay]]);
+</script></body></html>
